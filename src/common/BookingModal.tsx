@@ -12,6 +12,10 @@ import { Button } from "@/components/ui/button";
 import { ClassNameType } from "@/utils/types";
 import { cn } from "@/lib/utils";
 
+export const BOOKING_URL =
+  "https://outlook.office365.com/owa/calendar/Procarma2@procarma.com/bookings/";
+export const BOOKING_TITLE = "Book a Walk-through";
+
 export function BookingModal({ className }: { className?: ClassNameType }) {
   return (
     <Dialog>
@@ -28,7 +32,7 @@ export function BookingModal({ className }: { className?: ClassNameType }) {
       <DialogContent className="max-w-5xl p-0 overflow-hidden border-4 border-[#00aeef] rounded-xl">
         <DialogHeader className="flex justify-between items-center p-4 bg-white border-b">
           <DialogTitle className="text-lg font-medium">
-            Book a Walk-through
+            {BOOKING_TITLE}
           </DialogTitle>
           {/* <DialogTrigger asChild>
             <button className="text-gray-500 hover:text-gray-800 transition">
@@ -38,7 +42,8 @@ export function BookingModal({ className }: { className?: ClassNameType }) {
         </DialogHeader>
         <div className="w-full h-[700px]">
           <iframe
-            src="https://outlook.office365.com/owa/calendar/Procarma2@procarma.com/bookings/"
+            src={BOOKING_URL}
+            title={BOOKING_TITLE}
             allowFullScreen
             className="w-full h-full"
           />

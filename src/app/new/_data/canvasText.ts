@@ -1,0 +1,32 @@
+import type { CanvasText } from "../_engine/types";
+
+/** Text drawn inside canvases (phone screens, deal panel, notifications, dealership sign, intro headline). */
+export const canvasText: CanvasText = {
+  intro: "Evolving Retention",
+  sign: "Northline Motors",
+  dealTitle: "New deal",
+  dealSub: "Protection and loyalty add-ons",
+  deal1: "Maintenance Plan",
+  deal2: "Loyalty Program",
+  deal3: "GPS + Recovery",
+  dealPending: "Pending",
+  dealAdded: "Added to contract",
+  dealReview: "In review",
+  dealSold: "Sold",
+  phoneTime: "9:41",
+  phoneDate: "Tuesday, June 10",
+  phoneHint: "Swipe up to open",
+  n1App: "Northline Service",
+  n1Title: "Oil change due",
+  n1Body: "Your coupe is ready for service.",
+  n1A1: "Book now",
+  n1A2: "Later",
+  n2App: "Northline Rewards",
+  n2Title: "+250 points",
+  n2Body: "Earned playing Road Rally.",
+  n2A1: "View rewards",
+  n3App: "Northline Rewards",
+  n3Title: "+500 loyalty points",
+  n3Body: "You've earned 500 points for your visit.",
+  n3A1: "View rewards",
+};

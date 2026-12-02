@@ -1,0 +1,1994 @@
+<!doctype html><html><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style></head><body>
+<title>Procarma Store Launch Guide</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wght@500;600;700&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap">
+<style>
+/* Layout: a field manual. Cover, a launch-sequence strip, then one chapter per program:
+   illustration plate + summary on the left, numbered setup steps on the right. */
+:root {
+  --bg: #f4f7f9;
+  --surface: #ffffff;
+  --ink: #0e1c28;
+  --muted: #566776;
+  --line: #dbe3ea;
+  --accent: #1588bf;
+  --accent-soft: #e3f2fa;
+  --amber: #FFC000;          /* secondary accent: marks, bars and fills only, never body text on white */
+  --amber-soft: #fff4cc;
+  --on-amber: #0e1c28;
+  --font-display: "Archivo", "Segoe UI", system-ui, sans-serif;
+  --font-body: "Inter", "Segoe UI", system-ui, sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, Consolas, monospace;
+  /* Hairline figure palette, driven from the page tokens */
+  --hairline-plate: #ffffff;
+  --hairline-hi: #1588bf;
+  --hairline-edge: #8f9aa5;
+  --hairline-mid: #b8c2cb;
+  --hairline-lo: #dde4ea;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --bg: #0a1117; --surface: #0f1820; --ink: #e2e9ef; --muted: #8e9eac; --line: #22313d;
+    --accent: #4db6e6; --accent-soft: #11283a; --amber-soft: #2e2608;
+    --hairline-plate: #0f1820; --hairline-hi: #4db6e6; --hairline-edge: #5f6f7c; --hairline-mid: #3a4955; --hairline-lo: #24323d;
+    color-scheme: dark;
+  }
+}
+:root[data-theme="dark"] {
+  --bg: #0a1117; --surface: #0f1820; --ink: #e2e9ef; --muted: #8e9eac; --line: #22313d;
+  --accent: #4db6e6; --accent-soft: #11283a; --amber-soft: #2e2608;
+  --hairline-plate: #0f1820; --hairline-hi: #4db6e6; --hairline-edge: #5f6f7c; --hairline-mid: #3a4955; --hairline-lo: #24323d;
+  color-scheme: dark;
+}
+/* amber accents */
+.cover h1 .mark { background: linear-gradient(transparent 84%, var(--amber) 84%, var(--amber) 96%, transparent 96%); -webkit-print-color-adjust: exact; print-color-adjust: exact; padding-inline: 2px; }
+.sequence li { border-top: 3px solid transparent; }
+.sequence li:nth-child(5) { border-top-color: var(--amber); background: var(--amber-soft); }
+.sequence .n { display: inline-block; justify-self: start; padding: 3px 6px; border-radius: 4px; background: var(--amber); color: var(--on-amber); }
+.chapter .side h2::after, .block > h2::after { content: ""; display: block; width: 44px; height: 4px; border-radius: 2px; background: var(--amber); margin-top: 14px; }
+.phase-label { display: flex !important; align-items: center; gap: 8px; }
+.steps-list li.phase-label::before { content: "" !important; counter-increment: none !important; grid-row: auto; width: 8px; height: 8px; border-radius: 2px; background: var(--amber); flex: none; }
+.signoff b::before { border-color: var(--amber) !important; background: var(--amber-soft); }
+.signoff div:nth-child(4) { border-color: var(--amber); }
+.plate .demo[aria-pressed="true"] { background: var(--amber) !important; color: var(--on-amber) !important; border-color: var(--amber) !important; }
+.toc tbody tr:hover td { background: var(--amber-soft); }
+.theme-switch button[aria-pressed="true"] { box-shadow: inset 0 -2px 0 var(--amber); }
+footer { border-top: 3px solid var(--amber); }
+@media print { .sequence li:nth-child(5) { -webkit-print-color-adjust: exact; print-color-adjust: exact; } }
+* { box-sizing: border-box; }
+body {
+  background: var(--bg); color: var(--ink);
+  font: 15px/1.6 var(--font-body);
+  -webkit-font-smoothing: antialiased;
+  padding-left: max(16px, env(safe-area-inset-left, 0px));
+  padding-right: max(16px, env(safe-area-inset-right, 0px));
+}
+.wrap { max-width: 1080px; margin: 0 auto; }
+h1, h2, h3 { font-family: var(--font-display); text-wrap: balance; margin: 0; letter-spacing: -0.01em; }
+p { margin: 0; }
+.eyebrow { font: 500 11.5px/1.2 var(--font-mono); letter-spacing: 0.08em; text-transform: uppercase; color: var(--accent); }
+.mono { font-family: var(--font-mono); }
+
+/* cover */
+.cover { padding-block: 40px 28px; display: grid; gap: 28px; }
+.brandbar { display: flex; justify-content: space-between; align-items: center; gap: 12px; flex-wrap: wrap; border-bottom: 1px solid var(--line); padding-bottom: 16px; }
+.brandbar img { height: 22px; width: auto; display: block; }
+.brandbar span { font: 12px var(--font-mono); color: var(--muted); }
+.topright { display: flex; align-items: center; gap: 14px; flex-wrap: wrap; }
+.theme-switch { display: inline-flex; border: 1px solid var(--line); border-radius: 999px; padding: 2px; background: var(--surface); }
+.theme-switch button { font: 500 11.5px/1 var(--font-mono); padding: 7px 12px; border: 0; border-radius: 999px; background: transparent; color: var(--muted); cursor: pointer; }
+.theme-switch button[aria-pressed="true"] { background: var(--ink); color: var(--surface); }
+.theme-switch button:focus-visible { outline: 1.5px solid var(--accent); outline-offset: 2px; }
+@media print { .theme-switch { display: none; } }
+.cover h1 { font-size: clamp(34px, 6vw, 58px); line-height: 1.02; font-weight: 700; max-width: 16ch; }
+.cover .lede { font-size: 18px; color: var(--muted); max-width: 62ch; }
+
+/* sequence strip */
+.sequence { display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 0; border: 1px solid var(--line); border-radius: 12px; background: var(--surface); overflow: hidden; }
+.sequence li { list-style: none; padding: 16px 14px; border-right: 1px solid var(--line); display: grid; gap: 6px; align-content: start; min-width: 0; }
+.sequence li:last-child { border-right: 0; }
+.sequence b { font: 600 14px/1.25 var(--font-display); }
+.sequence small { font-size: 12.5px; line-height: 1.45; color: var(--muted); }
+.sequence .n { font: 500 11px var(--font-mono); color: var(--accent); }
+ol.sequence { margin: 0; padding: 0; }
+
+/* contents table */
+.toc { margin-top: 8px; border-collapse: collapse; width: 100%; font-size: 14px; }
+.toc-wrap { overflow-x: auto; }
+.toc th { text-align: left; font: 500 11px var(--font-mono); letter-spacing: 0.06em; text-transform: uppercase; color: var(--muted); padding: 8px 10px; border-bottom: 1px solid var(--line); }
+.toc td { padding: 10px; border-bottom: 1px solid var(--line); vertical-align: top; }
+.toc td:first-child { font: 500 12px var(--font-mono); color: var(--accent); white-space: nowrap; }
+.toc a { color: var(--ink); font-weight: 600; text-decoration: none; }
+.toc a:hover { color: var(--accent); }
+.toc .steps { font-variant-numeric: tabular-nums; color: var(--muted); white-space: nowrap; }
+
+.block { padding-block: 36px; border-top: 1px solid var(--line); display: grid; gap: 18px; }
+.block > h2 { font-size: 26px; }
+
+/* chapters */
+.chapter { padding-block: 48px; border-top: 1px solid var(--line); display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 6fr); gap: 40px; align-items: start; }
+.chapter .side { display: grid; gap: 16px; position: sticky; top: calc(16px + env(safe-area-inset-top, 0px)); }
+.chapter h2 { font-size: clamp(26px, 3.4vw, 34px); line-height: 1.08; }
+.chapter .summary { color: var(--muted); }
+.mode { display: flex; flex-wrap: wrap; gap: 6px; }
+.chip { font: 500 11.5px/1 var(--font-mono); padding: 6px 9px; border-radius: 999px; border: 1px solid var(--line); color: var(--muted); background: var(--surface); }
+.chip.key { border-color: var(--accent); color: var(--accent); background: var(--accent-soft); }
+
+.plate { position: relative; background: var(--surface); border: 1px solid var(--line); border-radius: 14px; overflow: hidden; }
+.plate .tag { position: absolute; top: 12px; z-index: 1; font: 11px/1 var(--font-mono); color: var(--muted); pointer-events: none; }
+.plate .tag.l { left: 14px; }
+.plate .tag.r { right: 14px; color: var(--ink); font-variant-numeric: tabular-nums; }
+.plate .demo { position: absolute; bottom: 10px; right: 10px; z-index: 1; font: 11px/1 var(--font-mono); padding: 7px 10px; border-radius: 8px; border: 1px solid var(--line); background: var(--surface); color: var(--ink); cursor: pointer; }
+.plate .demo[aria-pressed="true"] { background: var(--ink); color: var(--surface); border-color: var(--ink); }
+.plate .demo:focus-visible { outline: 1.5px solid var(--accent); outline-offset: 2px; }
+.plate .hint { position: absolute; bottom: 14px; left: 14px; font: 11px var(--font-mono); color: var(--muted); pointer-events: none; }
+.stage { display: block; }
+
+.steps-list { list-style: none; margin: 0; padding: 0; display: grid; gap: 0; counter-reset: s; }
+.steps-list li { display: grid; grid-template-columns: 40px minmax(0, 1fr); gap: 4px 12px; padding-block: 14px; border-bottom: 1px solid var(--line); break-inside: avoid; }
+.steps-list li:first-child { padding-top: 0; }
+.steps-list li::before { counter-increment: s; content: counter(s, decimal-leading-zero); font: 500 12px/1.9 var(--font-mono); color: var(--accent); grid-row: span 2; }
+.steps-list h3 { font-size: 16px; font-weight: 600; line-height: 1.35; }
+.steps-list p { color: var(--muted); font-size: 14.5px; }
+.steps-list ul { grid-column: 2; margin: 6px 0 0; padding-left: 18px; color: var(--muted); font-size: 14px; columns: 2; column-gap: 24px; }
+.steps-list ul li { display: list-item; padding: 0; border: 0; break-inside: avoid; }
+.steps-list ul li::before { content: none; }
+.phase-label { font: 500 11px var(--font-mono); letter-spacing: 0.06em; text-transform: uppercase; color: var(--muted); padding-block: 18px 8px; border-bottom: 1px solid var(--line); margin-bottom: 14px; }
+.phase-label:first-child { padding-top: 0; }
+.steps-list li.phase-label { display: block; }
+.steps-list li.phase-label::before { content: none; }
+
+/* sign-off checklist */
+.signoff { display: grid; grid-template-columns: repeat(auto-fit, minmax(190px, 1fr)); gap: 12px; }
+.signoff div { background: var(--surface); border: 1px solid var(--line); border-radius: 10px; padding: 14px; display: grid; gap: 6px; align-content: start; }
+.signoff b { font: 600 15px/1.3 var(--font-display); display: flex; gap: 8px; align-items: baseline; }
+.signoff b::before { content: ""; flex: none; width: 11px; height: 11px; border: 1.5px solid var(--accent); border-radius: 3px; transform: translateY(1px); }
+.signoff p { font-size: 13.5px; color: var(--muted); }
+
+footer { padding-block: 32px 48px; border-top: 1px solid var(--line); color: var(--muted); font-size: 13px; display: flex; justify-content: space-between; gap: 12px; flex-wrap: wrap; }
+
+@media (max-width: 860px) {
+  .chapter { grid-template-columns: minmax(0, 1fr); gap: 24px; }
+  .chapter .side { position: static; }
+  .sequence { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .sequence li { border-bottom: 1px solid var(--line); }
+}
+@media (max-width: 480px) {
+  .steps-list ul { columns: 1; }
+}
+@media (prefers-reduced-motion: reduce) { * { scroll-behavior: auto !important; } }
+
+/* print / PDF */
+@page { size: Letter; margin: 0.55in 0.6in; }
+@media print {
+  :root { --bg: #ffffff; --surface: #ffffff; }
+  body { padding: 0; font-size: 12.5px; }
+  .demo, .hint, .plate .tag.r { display: none !important; }
+  .cover { padding-block: 0 20px; min-height: 9.4in; align-content: start; }
+  .cover h1 { font-size: 46px; margin-top: 1.2in; }
+  .block, .chapter { break-before: page; padding-block: 0; border-top: 0; }
+  .chapter { grid-template-columns: minmax(0, 1fr); gap: 18px; }
+  .chapter .side { position: static; grid-template-columns: 2.9in minmax(0, 1fr); gap: 8px 22px; align-items: start; }
+  .chapter .side .plate { grid-row: span 4; }
+  .chapter .side .eyebrow, .chapter .side h2, .chapter .side .mode, .chapter .side .summary { grid-column: 2; }
+  .chapter h2 { font-size: 26px; }
+  .summary { font-size: 12.5px; }
+  .steps-list { columns: 2; column-gap: 26px; display: block; }
+  .steps-list > li { padding-block: 8px; }
+  .steps-list > li:first-child { padding-top: 8px; }
+  .steps-list h3 { font-size: 13px; }
+  .steps-list p, .steps-list ul { font-size: 11.5px; }
+  .steps-list ul { columns: 1; }
+  .phase-label { column-span: all; padding-top: 10px; }
+  .sequence { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  .sequence li { border-bottom: 1px solid var(--line); }
+  footer { break-before: avoid; }
+}
+</style>
+
+<div class="wrap">
+
+<header class="cover">
+  <div class="brandbar">
+    <img src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAANkAAAAcCAYAAADsmxpxAAAACXBIWXMAAAsSAAALEgHS3X78AAAJsklEQVR4nO1cTXJaRxAeUtmLbMISfAKRE1g+gWAdqiAnsLIJS+MlK+MTCKrYI05gdIJIJzAsWeVxgpdq1fdUTdPz+0ZYSuWroiwLven56W+6p7vnNX79/a8rE49iv5w+hD7VGoy7xphmghzCdr+cbhOflf2gPtB4u/jwPm3x2eyX000OeRUaq6ILuR3I5dhUcst+M8s4G6tCruk2tu3GqmgqfQ1G2W9GzSHmSOrIQ9lvFql9UOahKPvNYL119C2qHSJZGSsUOEBBZj6lbA3G9P37RDmEnTHmDrKiFbE1GNNk3xhjrgMfOUDeJJXgUFKSOTLGtAMfuyeZsQoq5JJC/C3bLfvNqM0UCvottR/AI61Z2W/OA+RpOvJn2W/OUgRb+h89D2hrq6zhL6EbwE+xAhkuoLTfWoOxdxJrggb4kXa21mA8Cm2KLFdrML7DZIcSzGBsQ2PM99ZgPIntOhaYFuZTBMEMlOxbY1XcgaQpuNHabayKTmJ7dXBpjLltrIoHkD8W2lhCEawnLjRWRc+yhsHt/yz+Tzu4zwx2oYQcQ1Lo/XLaC5R7H/h3cmcjubetwdjsl1MnseEabrDQEo/4ju9EHbh0ckI/tQbjzn45DZrUxqqgv7tVvqosv5zfntJH2hA2RNYYdwnEtK3BTU2l3WHj8KGjzOElxtONdFvbeCbKxfPMQyxs605zGWRlJcke9sup15zijDUR1uGarIxP+QkhMpisHmRxRSSibWyunINgC58LCNdyIgg+BLGdRMOuJwlG5LpxuEwTWJmZmM9LuKwx7s1IbIBr1uaoJsnmZb8ZZNUxnkpe1R/6dx45HsNc7hj0FEMQDYyDrwmfzzY2Qa9rn+QuUtADVuuz+CratQqQVSnao/jKpTAzQTBS9D6RxHfGovMlNoGF+GoIwqvA7imJRH3u+M4ktLuX/Sa1/Yf46j0sYyj4nKxFfy4i20oGxjNRCBXqtvK17iW4znychxpDkfM1Eu0FzWedMxkp5ARuRIU2uVZ12rTIKRRSqT4+LNFQ/HoEssbIHClEc7kHM7F70rxEuXsgY9LGhXMgd9Puyn7zLkUpcgFunpzDEDeOr9VFjOsHEnMvJGrdBY42Lawlb28YsgHUIhkgB/EiB2wlgmmLVkpFWsQSjOFG2UROFNVyBhilhJ9hAXbYzf+McK9kv6oxc2v2IwIgcu5DrdKa/RyzOfC/fQw8R54AVp9vmnPxb3DfcpAsOY+RAOkyapBWLNmFhQWVz2u7qjwD3NcJw5f9JrmYdOCfhQQKQHI+7gUjuLS+dc5lKUjVD07OmM2BK32dqPeRywmvoMr/8Y3XO585SHZO8HPWTsqFq8ixzpDIljuxlgqQcl86pSEhd9Nn+SAp35zO6jImejZXmHfu6nqVWXOZE2RrLqdcT75xtZWk9xFykCy5KiAGipumhXXlYKOz+xKwZkcpB4XMWhXHOcEVcKdYUa4UZwuAACHrdgLl/BNyLuOy1jUqaCShpTcgyeucz1okQyif7+yH3CVJTI5voEbx93P1xacYR6mCXOVRIVCSpVpw5ocEQEBmbhGe3a5ASIvhi+7y71OtWFOe6+R64v/8zOgMgCSTDFFElxmtDZKBiouNOPM8WvJxL2VV5bnC5R6EJtpzwRbweIZiFV40AELuE1WtKDnDqPMxopP8WODaHPi5+BBSyhXQjnHotGzf6s7KZLQVIFWHVUbIAMMulWSKpdKqBiocMmbz3zS0ZKnDis7EmtWtAHkCyqWqtdOqgSosEusQ6Zkv+PmaLIYlassJmCtsf7C1RRa5sSp2TE9Htk0kyJKBBA+oAbxVCPak+Di/RAFtV8Wh1cdGMLIS3VxV+f8BWAMeEpFWIQggGF87jWCkG5/LfjNVnjdkrgQqUouKu8L1v/OkYXjfrO6sl2QIOEh3jYOSjZ2Yqy+s7a6nbYNF+mqM+Y0qMTwEO1c6wdWHswSCAK5wu4DzTrYACCOYbe2qPF8ntBxLA5TclzOTgZ/UgJcv4CERlDNzuosgwUg5+BeY4LuaVqWwuH5zZs0uICdk4h6E+5Tr3CHbkWM+iBq9FwcIYg1X43u56PJwPqqRbpBr15FnsNRrKgrmbF0vlaJh3o9UKyYDJ0dkZWVzrmQ6ubMd6bI7SQbFTrnUGQQQ9ISksJ78LtCcCB/gjsq2rjLlrHypgQfurpDbEBlFS4Ek0LNyOW4CSLzXlCIEeOboObhLnAx0N652Paty/nkuGlaiq9kDHiCY7UaHxMnZ7FUmo5EG4C5COzAyJUP2tQMkCPjwRdwpZM8u1xX9U84g9xVRRCAiBDkrQGQB7afEe2QabDkz/vO6xk1qqV9P8iIJZjSX8TVXfMgF+wj31QpYRl7dcBFzydMCqYSahZK/G9YJkWN3/t5YFXNLO7JPfPeuSPbZ8TkKgNS4IHoEKLhU1lzVL/I82VPKyZJkKZUiC2bdu1hf13zytM1JACQ4hH9ukLVAjuwLEz0PCCzMhKs0odvRiZHPDm5ky/aPQL57Y1U8it1ulmLRoDiVjCEI+064dLKujpdRhVz1N7i1bViVexYy0DkMSlZZ2ixuI42/sSruWbtybmMT3RzWXCOqZ5xFDcorH0a8jVddu7hfTmdil7j0vQ4ASeqjyvkUBcLFT7loC0egR/aLDsFRrhhzTfiuepT7clSHxyA4kZoI2V4ut5H3+0oQLdWKSWsYEqU9AgIk3IO65h7IWygQPlkwn9uoPEO3tjcgjhewYNIPP7iUEQuzFr/+0lgVQecjLEqIzODcmKOvW7l5ZTw7VUon78XlsJS8PKydg2Q55hOQ6/zc7qsnGSKcUQuG+2Nfxa/JzdiSJbRdLCXytgbjGaKFUtmvAlzOkXId5yO97YgskHb2IXKRO6XIJPSEFeuKgMdjjZzQS1uzmfAoLjHOZCjlYZVFrzMPrvNtDKxFw2/lqsvJggW4jTcKOS9wFqG3UBWwbtWnhF/9UbhjFcG8iwgl0F6V0MY58R8QboMP/f139EnK/KBU08cmS119nYvAUso1f1f7hWIlbjLUTGokSM2NyfB/cuU+xstvgT8HQN4EyWBB5IJ53Ua8HuGDdvcMSs1LuTSsY6tZGNEkwSu0PWVIT6VjkmBKstRaVxeBo3eA5K4JxRi4C31R121ULk2aGvOQy1W0Pf/U/pu5tKnkzkzIpODFOB28pEY+r2GHHYnKuJLqMYloiKa9M6chcw0HyCTrdWXZTWWy1FdXF4Jz3JqWqZjYlwNp4P1epMyDUlwdHfCQUDaApwBIoyxTXyD8dsFeG169irqyGtleCS4hXnvdRVnSNvXV0f/jjcAY8y84bHrWICViIgAAAABJRU5ErkJggg==" alt="Procarma">
+    <div class="topright">
+      <span>Store-level launch guide · 2026</span>
+      <div class="theme-switch" role="group" aria-label="Color theme">
+        <button type="button" id="theme-light" data-set="light" aria-pressed="true">Light</button>
+        <button type="button" id="theme-dark" data-set="dark" aria-pressed="false">Dark</button>
+      </div>
+    </div>
+  </div>
+  <p class="eyebrow">For dealership leadership and department managers</p>
+  <h1>How your Procarma program launches <span class="mark">at the store</span></h1>
+  <p class="lede">This guide walks your team through how each Procarma program is set up, integrated, trained and switched on at your store, and how we keep working with you after launch. Each program can run on its own or as part of one connected system, tied together by your dealership-branded app and a central analytics platform.</p>
+
+  <ol class="sequence" aria-label="Launch sequence">
+    <li><span class="n">01</span><b>Product selection</b><small>Choose the Procarma programs that fit your store's goals.</small></li>
+    <li><span class="n">02</span><b>Platform configuration</b><small>Build the branded app, kiosk, programs and customer workflows.</small></li>
+    <li><span class="n">03</span><b>Technical integration</b><small>Data feeds, F&amp;I menu connections, third-party links and reporting.</small></li>
+    <li><span class="n">04</span><b>Department training</b><small>Sales, F&amp;I, service, parts and office teams learn to run the programs.</small></li>
+    <li><span class="n">05</span><b>Launch &amp; activation</b><small>Final QA, your sign-off, and customer-facing go-live.</small></li>
+    <li><span class="n">06</span><b>Ongoing optimization</b><small>Monthly reviews, reporting, campaigns and engagement.</small></li>
+  </ol>
+
+  <div class="toc-wrap">
+    <table class="toc">
+      <thead><tr><th>Ch.</th><th>Program</th><th>How it's delivered</th><th>Teams trained</th><th>Steps</th></tr></thead>
+      <tbody>
+        <tr><td>01</td><td><a href="#gps">GPS · Theft recovery &amp; inventory</a></td><td>Two-step program, in-person install</td><td>F&amp;I, Sales, Service, Parts</td><td class="steps">12</td></tr>
+        <tr><td>02</td><td><a href="#maintenance">Maintenance Program</a></td><td>In-person</td><td>Office, Service advisors, Sales</td><td class="steps">10</td></tr>
+        <tr><td>03</td><td><a href="#loyalty">Loyalty Program</a></td><td>In-person</td><td>Service advisors, Sales</td><td class="steps">10</td></tr>
+        <tr><td>04</td><td><a href="#app">Dealer-branded app</a></td><td>Remote</td><td>All customer-facing staff</td><td class="steps">10</td></tr>
+        <tr><td>05</td><td><a href="#kiosk">In-store kiosk</a></td><td>Remote</td><td>Sales &amp; concierge</td><td class="steps">6</td></tr>
+        <tr><td>06</td><td><a href="#launch">Launch readiness &amp; sign-off</a></td><td>Joint review</td><td>Store leadership</td><td class="steps">5</td></tr>
+        <tr><td>07</td><td><a href="#followup">Follow-up meetings &amp; ongoing support</a></td><td>Ongoing partnership</td><td>Management &amp; marketing</td><td class="steps">6</td></tr>
+      </tbody>
+    </table>
+  </div>
+</header>
+
+<!-- ============ GPS ============ -->
+<section class="chapter" id="gps">
+  <div class="side">
+    <div class="plate" data-slot="gps"><span class="tag l">gps</span><span class="tag r"></span><div class="stage"></div><span class="hint">hover the lot</span><button class="demo" type="button" aria-pressed="false">play</button></div>
+    <p class="eyebrow">Chapter 01 · GPS Analytics</p>
+    <h2>GPS: theft recovery and inventory control</h2>
+    <div class="mode"><span class="chip key">Two-step program</span><span class="chip">In-person install</span><span class="chip">Department training</span></div>
+    <p class="summary">GPS works two ways at your store: as inventory management and vehicle security on the lot, and as a customer product that earns revenue and keeps the owner connected through your app. We launch it in two steps. First we build the inventory setup and controls, then we switch on the customer-facing sales and ownership experience.</p>
+  </div>
+  <ol class="steps-list">
+    <li class="phase-label">Step one · Product and integration</li>
+    <li><h3>Choose the GPS device</h3><p>We compare hardware options against your needs: vehicle compatibility, install method, connectivity, theft-recovery features and ongoing service.</p></li>
+    <li><h3>Set device cost and retail price</h3><p>Agree acquisition and install cost, recommended retail price, and how the product is positioned in F&amp;I and sales.</p></li>
+    <li><h3>Integrate with your F&amp;I menu</h3><p>We work with your menu provider to load the GPS product, pricing, descriptions and contracting flow, then confirm it presents correctly at purchase.</p></li>
+    <li><h3>Connect the sales and service feed</h3><p>Transaction feeds tie each device to the right vehicle, VIN, customer and dealership record. This is the base for tracking, activation and owner engagement.</p></li>
+    <li class="phase-label">In-store training</li>
+    <li><h3>F&amp;I training</h3><p>Product presentation, features and coverage, pricing, contracting, customer enrollment and the value of GPS protection.</p></li>
+    <li><h3>Sales training</h3><p>How the program protects inventory, what customers get, and how to introduce it during the sale and delivery.</p></li>
+    <li><h3>Service training</h3><p>Spotting GPS-equipped vehicles, reading the telematics data, and answering customer questions about GPS.</p></li>
+    <li><h3>Parts training</h3><p>Device identification, hardware inventory, replacement procedures, and working with the install team to keep every device accounted for.</p></li>
+    <li class="phase-label">Step two · Lot and go-live</li>
+    <li><h3>Preload devices on lot inventory</h3><p>Devices go into your inventory before vehicles are sold. We set the install procedure, device-to-VIN pairing, activation checks and inventory reconciliation.</p></li>
+    <li><h3>Set lot fences, curfews and geofence groups</h3><p>Store-specific boundaries, movement alerts, curfew windows and geofence categories show your staff when inventory moves, including unauthorized movement.</p></li>
+    <li><h3>Set the reporting cadence</h3><p>Decide how often inventory, activation, movement and performance reports go out, who receives them, and who acts on them.</p></li>
+    <li><h3>App training</h3><p>Show staff how GPS appears in your branded app so they can help customers use vehicle location, telematics, security and ownership features.</p></li>
+  </ol>
+</section>
+
+<!-- ============ MAINTENANCE ============ -->
+<section class="chapter" id="maintenance">
+  <div class="side">
+    <div class="plate" data-slot="maintenance"><span class="tag l">maintenance</span><span class="tag r"></span><div class="stage"></div><span class="hint">move across the bay</span><button class="demo" type="button" aria-pressed="false">play</button></div>
+    <p class="eyebrow">Chapter 02 · Maintenance Program</p>
+    <h2>Maintenance Program: prepaid service that brings customers back</h2>
+    <div class="mode"><span class="chip key">In-person</span><span class="chip">Required for preloaded kiosk stores</span></div>
+    <p class="summary">A prepaid maintenance program built around your service pricing, labor operations and goals. Setup covers what you offer and what it costs, how it's contracted in F&amp;I, how accounting handles it, and how your service drive redeems it, so the program is profitable and runs smoothly across sales, service and the office.</p>
+  </div>
+  <ol class="steps-list">
+    <li class="phase-label">Build the program</li>
+    <li><h3>Set up your program</h3><p>With your management team, decide the maintenance products, program structure, coverage terms, eligibility and admin settings.</p></li>
+    <li><h3>Price your services</h3><p>Review labor rates, parts cost, service intervals and target margin to set pricing for every covered service.</p></li>
+    <li><h3>Set up OP codes</h3><p>Assign the labor operation codes for each covered service so benefits are identified, tracked and redeemed accurately.</p></li>
+    <li><h3>Rate cards and point of sale</h3><p>Build store-specific rate cards and point-of-sale materials with accurate pricing, terms, coverage and disclosures.</p></li>
+    <li class="phase-label">Connect and test</li>
+    <li><h3>Integrate with your F&amp;I menu</h3><p>We work with your menu provider so the program and its pricing appear in the sales and contracting process.</p></li>
+    <li><h3>Connect the sales and service feed</h3><p>Data feeds let us see enrolled customers, program activity and service visits, and keep customer records accurate.</p></li>
+    <li><h3>Test contracting through the F&amp;I menu</h3><p>Test deals check presentation, pricing, contracting, customer details and data transfer. Any issues are fixed before go-live.</p></li>
+    <li class="phase-label">Train your teams</li>
+    <li><h3>Office training: reserves and claims payment</h3><p>Accounting and admin staff learn reconciliation, reserve tracking, remittance, claims processing and payment workflows.</p></li>
+    <li><h3>Redemption training for service advisors</h3><p>Advisors learn to find eligible customers, verify benefits, process covered services and redeem them in your service workflow.</p></li>
+    <li><h3>App training for sales</h3><p>Salespeople learn to introduce the program through your app, show customers their coverage, and present it as a reason to come back.</p></li>
+  </ol>
+</section>
+
+<!-- ============ LOYALTY ============ -->
+<section class="chapter" id="loyalty">
+  <div class="side">
+    <div class="plate" data-slot="loyalty"><span class="tag l">loyalty</span><span class="tag r"></span><div class="stage"></div><span class="hint">hover a stack</span><button class="demo" type="button" aria-pressed="false">play</button></div>
+    <p class="eyebrow">Chapter 03 · Loyalty Program</p>
+    <h2>Loyalty Program: points that reward repeat business</h2>
+    <div class="mode"><span class="chip key">In-person</span><span class="chip">Required for preloaded kiosk stores</span></div>
+    <p class="summary">A points program that rewards customers for buying, servicing, referring and engaging with your store. Setup defines how points are earned, what they're worth and how they're redeemed, so the program drives repeat visits and stays profitable.</p>
+  </div>
+  <ol class="steps-list">
+    <li class="phase-label">Design the points economy</li>
+    <li><h3>Set up points-earning events</h3><p>Choose the activities that earn points, such as vehicle purchases, service visits, maintenance purchases, referrals, F&amp;I products and promotional events.</p></li>
+    <li><h3>Points conversion</h3><p>Set what points are worth and the conversion rules, keeping rewards attractive and program economics sound.</p></li>
+    <li><h3>Points redemption</h3><p>Choose what points can be redeemed for, plus the rules, limits, expiration policy and department workflows.</p></li>
+    <li><h3>Points reporting</h3><p>Reports track points earned, redeemed and outstanding, along with customer engagement and program performance.</p></li>
+    <li class="phase-label">Connect and test</li>
+    <li><h3>Connect the sales and service feed</h3><p>Transaction feeds identify qualifying purchases and visits so points go to the right customer.</p></li>
+    <li><h3>Test contracting through the F&amp;I menu</h3><p>Confirm that qualifying F&amp;I purchases are captured and show up in the customer's points account.</p></li>
+    <li class="phase-label">Train and enroll</li>
+    <li><h3>Redemption training for service advisors</h3><p>Advisors learn to check balances, find eligible rewards, process redemptions and explain the program during service visits.</p></li>
+    <li><h3>App training for sales</h3><p>Salespeople learn to introduce loyalty at delivery and show customers how points build up and what they can earn.</p></li>
+    <li><h3>Service auto-enrollment setup</h3><p>Rules automatically enroll eligible service customers, so participation grows without relying only on manual sign-ups.</p></li>
+    <li><h3>Open World customer setup</h3><p>Lets customers who aren't in your purchase or service feeds still enroll, engage and take part in promotions.</p></li>
+  </ol>
+</section>
+
+<!-- ============ APP ============ -->
+<section class="chapter" id="app">
+  <div class="side">
+    <div class="plate" data-slot="app"><span class="tag l">app</span><span class="tag r"></span><div class="stage"></div><span class="hint">hover a tile</span><button class="demo" type="button" aria-pressed="false">play</button></div>
+    <p class="eyebrow">Chapter 04 · Dealer-branded app</p>
+    <h2>Your app: setup and launch</h2>
+    <div class="mode"><span class="chip key">Remote</span><span class="chip">iOS &amp; Android</span></div>
+    <p class="summary">Your fully branded iOS and Android app is your customers' home for service history, warranty coverage, loyalty rewards, maintenance benefits, GPS features, referrals and chat. Setup builds your digital presence and switches on the features, branding and integrations you'll have at launch.</p>
+  </div>
+  <ol class="steps-list">
+    <li class="phase-label">Build</li>
+    <li><h3>App Store and Google Play guidance</h3><p>We guide you through publishing requirements, developer accounts, permissions and submission, using Procarma's developer account or yours. Apple and Google make the final decision on publishing.</p></li>
+    <li><h3>Brand the app</h3><p>Your logo, colors, naming, icons, splash screens and other brand elements.</p></li>
+    <li><h3>Build out the app and QA</h3><p>Home screen, marketing tiles, navigation, external links, contact details, chat and the first-run experience, all reviewed for function, consistency and brand fit.</p></li>
+    <li><h3>Configure features</h3><p>We switch on the features you choose, which may include:</p>
+      <ul><li>Customer referrals</li><li>Games and Spin-to-Win</li><li>Loyalty points</li><li>Service-to-Win (S2W)</li><li>Service history</li><li>Trade-in tools</li><li>Warranty and coverage</li><li>GPS vehicle connectivity</li><li>Customer chat and support</li></ul></li>
+    <li><h3>Connect third-party integrations</h3><p>DMS, service, F&amp;I, GPS and other supported providers, set up to feed the features you selected.</p></li>
+    <li class="phase-label">Publish and launch</li>
+    <li><h3>Submit to the app stores</h3><p>We complete publishing and submission, and coordinate release once Apple and Google approve.</p></li>
+    <li><h3>Pre-launch QA</h3><p>Final testing with customer accounts and guest login: navigation, links, integrations, customer access and every feature.</p></li>
+    <li><h3>Customer walkthrough video</h3><p>A video made for your store that shows how customers use the app. Your staff can use it to introduce the app.</p></li>
+    <li><h3>Build the microsite</h3><p>A landing page for your app that explains its benefits and links customers straight to the download.</p></li>
+    <li><h3>Assign QR codes</h3><p>Store-specific QR codes that point to your microsite and app download, ready for signage, marketing and point-of-sale material.</p></li>
+  </ol>
+</section>
+
+<!-- ============ KIOSK ============ -->
+<section class="chapter" id="kiosk">
+  <div class="side">
+    <div class="plate" data-slot="kiosk"><span class="tag l">kiosk</span><span class="tag r"></span><div class="stage"></div><span class="hint">sweep across to spin</span><button class="demo" type="button" aria-pressed="false">play</button></div>
+    <p class="eyebrow">Chapter 05 · In-store kiosk</p>
+    <h2>Kiosk: launch and setup</h2>
+    <div class="mode"><span class="chip key">Remote</span><span class="chip">Sales &amp; service</span></div>
+    <p class="summary">Interactive kiosks engage customers during sales and service visits with Spin-to-Win games, rewards, promotions and concierge help. Procarma sets up the hardware, software, promotional content and staff workflows for both departments.</p>
+  </div>
+  <ol class="steps-list">
+    <li><h3>Choose kiosk types and quantity</h3><p>Based on your building, customer traffic and intended use, we recommend kiosk models, screen sizes, placement and quantity.</p></li>
+    <li><h3>Procurement and delivery</h3><p>We source, prepare and ship the kiosk hardware and any accessories to your store.</p></li>
+    <li><h3>Kiosk links and setup</h3><p>Each kiosk gets your branding, app links, customer workflows and department-specific functions.</p></li>
+    <li><h3>Set up Spin-to-Win prizes</h3><p>Your rewards, prizes, offers and redemption rules, configured to support engagement and your marketing goals.</p></li>
+    <li><h3>Set up kiosk inventory management</h3><p>Lets your staff track kiosk activity, promotional inventory and the customer engagement it creates.</p></li>
+    <li><h3>Sales and concierge training</h3><p>Staff learn how to:</p>
+      <ul><li>Introduce customers to the kiosk</li><li>Run sales and service spins</li><li>Explain rewards and promotions</li><li>Hand interested service customers to sales</li><li>Use the kiosk as a concierge tool</li></ul></li>
+  </ol>
+</section>
+
+<!-- ============ LAUNCH ============ -->
+<section class="block" id="launch">
+  <p class="eyebrow">Chapter 06 · Launch &amp; activation</p>
+  <h2>Launch readiness and sign-off</h2>
+  <p class="summary" style="max-width:66ch;color:var(--muted)">Installing the software doesn't finish implementation. Before launch, Procarma and your store confirm together that every configuration, integration, training session and QA check is complete.</p>
+  <div class="signoff">
+    <div><b>Technical sign-off</b><p>Functions, integrations, data feeds and platform access all confirmed.</p></div>
+    <div><b>Operational sign-off</b><p>Department workflows, staff training and program procedures confirmed.</p></div>
+    <div><b>Customer experience sign-off</b><p>App, kiosk, customer login, rewards and customer-facing features checked.</p></div>
+    <div><b>Launch authorization</b><p>Your store approves activation and the start of customer rollout.</p></div>
+    <div><b>Post-launch review</b><p>A follow-up review to close gaps, fix issues and tune early results.</p></div>
+  </div>
+</section>
+
+<!-- ============ FOLLOW-UP ============ -->
+<section class="chapter" id="followup">
+  <div class="side">
+    <div class="plate" data-slot="followup"><span class="tag l">follow-up</span><span class="tag r"></span><div class="stage"></div><span class="hint">hover a seat</span><button class="demo" type="button" aria-pressed="false">play</button></div>
+    <p class="eyebrow">Chapter 07 · Ongoing partnership</p>
+    <h2>Follow-up meetings with your store</h2>
+    <div class="mode"><span class="chip key">Monthly</span><span class="chip">Marketing liaison</span></div>
+    <p class="summary">Our work continues after launch. A Procarma marketing liaison works with your management and marketing staff on engagement strategy, promotions and customer communication, so participation and retention keep growing month after month.</p>
+  </div>
+  <ol class="steps-list">
+    <li><h3>Set the customer engagement cadence</h3><p>A communication calendar across push notifications, email, SMS and in-app messages, timed to ownership milestones, service intervals, expiring warranties, maintenance eligibility and loyalty activity.</p></li>
+    <li><h3>Monthly meetings</h3><p>A recurring meeting with your team to review performance, spot opportunities, work through challenges and set priorities for the month ahead.</p></li>
+    <li><h3>Reporting</h3><p>Reports and visuals on customer engagement, service retention, loyalty participation, maintenance use, GPS activity and overall program results.</p></li>
+    <li><h3>Kiosk and app specials planning</h3><p>Monthly promotions, seasonal campaigns, Spin-to-Win rewards, loyalty bonuses and app-only offers planned with your marketing team to bring customers in.</p></li>
+    <li><h3>Local and off-site event planning</h3><p>Store events, community initiatives, local promotions and off-site engagement, using the app and kiosk to reach beyond the showroom.</p></li>
+    <li><h3>Third-party integrations</h3><p>We evaluate and coordinate new partners, such as outside providers and local businesses, to add value to your customer program.</p></li>
+  </ol>
+</section>
+
+<footer>
+  <span>Procarma · Product launch &amp; implementation guide</span>
+  <span class="mono">Questions? Contact your Procarma implementation lead.</span>
+</footer>
+
+</div>
+
+<script id="hl-kernel">
+/* hairline kernel sha256:346b48bdef2cdfafd5343eba01494255cf75f9c078e6fcd1aafc62bab62980a1 */
+/*
+ * HL: everything a figure may call. Read this index; the code under it is the
+ * package's src/core, unchanged, and a figure should not need to read it.
+ *
+ * Every figure is drawn in a 400 × 320 viewBox. World space is x/y on the
+ * ground and z up. Plates are filled with the ground colour and painted back
+ * to front, so a nearer one covers a farther one: append in that order. At
+ * the default camera, Cam(45, 0.5, S), +x runs down to the right and +y down
+ * to the left, so the corner with the largest x and y is nearest the viewer:
+ * append by ascending x + y, from the far corner (smallest x and y) to it.
+ *
+ * Camera
+ *   Cam(azDeg, k, S)                       a camera: azimuth in degrees, k = sin(elevation) (0.5 is the 2:1 view), S = scale
+ *   fit(C, points, cx, cy)                 centres the box of [x, y, z] points on (cx, cy); call it once, before proj
+ *                                          it only centres, it never scales: choose S by trying values, with the most extreme pose in points.
+ *                                          The six figures use S 1.42 to 2.12; the boxes they fit come out 230 to 310 wide and 180 to 245 tall
+ *   proj(C)                                returns P(x, y, z), which gives [sx, sy]
+ *   unproj(C, sx, sy, z)                   the world [x, y] under a screen point, on the plane at height z
+ *   facing(C)                              returns front(sample): whether a ring sample faces the camera
+ * Rounded solids
+ *   rrect(u0, v0, u1, v1, r, n)            a rounded rectangle, as a ring of samples {u, v, nu, nv}
+ *   circ(R, n)                             a circle, as a ring
+ *   rings(x0, y0, x1, y1, r, b)            [ring, inner]: a rounded footprint and its crease ring, inset by b
+ *                                          r, the corner radius, is cut to half the shorter side. b, the crease's inset in world units
+ *                                          (0.6 to 2.2 in the figures), must stay under half the shorter side or the crease turns inside out
+ *   prism(P, front, ring, inner, z0, z1)   {sil, crease}: a solid standing from z0 to z1, as two path strings
+ *   ringAt(P, ring, z)                     the ring's points, projected at height z
+ *   run(ring, keep)                        the one cyclic run of samples that pass keep
+ *   hull(points)                           the convex hull of screen points
+ *   extremes(P, ring)                      [left, right, nearest] samples: where dashed drops fall from
+ *   fillet(points, radii, n)               rounds every vertex of a closed polygon; returns the new points
+ *                                          radii is an array, one radius per vertex, each cut to half its shorter edge; a single number gives NaN.
+ *                                          n is the steps round each corner, default 4: each vertex becomes n + 1 points
+ *   ghost(P, front, ring, z0, depth)       a reflection's path {d, y0, y1}; reflect() draws it for you
+ * Paths and numbers
+ *   poly(points)                           a closed path string
+ *   open(points)                           an open polyline string
+ *   seg(a, b)                              one segment between two screen points [sx, sy], as its own subpath; project world points with P first
+ *   clamp(v, a, b)
+ *   lerp(a, b, t)
+ *   rad(deg)
+ *   r2(n)                                  two decimals
+ * The continuous clock: one spring per moving number
+ *   spring(x, opts)                        at rest on x; write .t to retarget; opts {k, c, m, eps}, default k 100, c 18, m 1
+ *   stepS(sp, dt)                          advances by dt seconds; returns whether it is still moving
+ * The discrete clock: a 700ms tween on (.32, .72, 0, 1)
+ *   tween(v, dur)                          at rest on v; dur defaults to 700 (ms)
+ *   tset(tw, to, now, delay)               retargets from where it is, after delay ms: the stagger
+ *                                          the same target again does nothing, so calling it on every pointer move is safe
+ *   tval(tw, now)                          its value at now
+ *   tdone(tw, now)                         whether it has landed
+ *   bezier(x1, y1, x2, y2)                 a CSS cubic-bezier, as a function of progress
+ *   EASE_LIFT                              the lift curve itself
+ *   reducedMotion()                        true when the reader asked for less motion; springs and tweens already land at once
+ *   setReducedMotion(on)                   the loop's business, not a figure's
+ * Drawing
+ *   mk(tag, attrs, parent)                 one svg element: the only way a figure makes a node
+ *   solid(parent)                          {g, sil, cr}: a group holding a silhouette path and a crease path
+ *   put(solid, paths)                      writes prism()'s {sil, crease} into solid()'s {sil, cr}: sil into sil, crease into cr
+ *   flatDot(parent, C, r, cls)             a dot lying on the ground plane; cls is "dot", "dot m" or "dot off"
+ *   place(el, point)                       moves a dot or a circle to [sx, sy]
+ *   reflect(svg, parent, P, front, ring, z0, depth)   a fading mirror under a solid
+ *   fade(svg, y0, y1, a0)                  a vertical fade, as a mask; returns the value for a mask attribute
+ * Life
+ *   register(stage, tick)                  joins the one frame loop; tick(dt in seconds, now in ms) returns true to ask for another frame; gives {wake, unregister}
+ *   pointer(stage, handlers)               {move(point), down(point), leave()}, points in viewBox units; returns its disposer
+ *   disposer()                             {add, on, dispose}: collects tear-down, so destroy is bag.dispose
+ * The bench's business, not a figure's
+ *   css(lightDark)
+ *   inject(root)
+ *   tour(stage, stops, onStop)             an unseen pointer that walks the stops, [x, y] in viewBox units or null to leave, and gives way to a real one; onStop(i) on each arrival; returns {stop}
+ *   LAP                                    the default stops: a diamond around the centre, then a leave
+ *
+ * Classes, on path, polygon, ellipse and line. They are the whole palette; a
+ * figure sets no colour, width or fill of its own.
+ *     (none)   filled with the ground colour, medium stroke
+ *     sil      the silhouette's stroke        hi    the bright stroke: the only highlight
+ *     lo       the dim stroke                 nf    no fill        fo   fill only, no stroke
+ *     dash     a dashed guide
+ *     dot      a bright dot                   dot m   a medium dot     dot off   a dim dot
+ */
+var HL = (() => {
+  var __defProp = Object.defineProperty;
+  var __getOwnPropDesc = Object.getOwnPropertyDescriptor;
+  var __getOwnPropNames = Object.getOwnPropertyNames;
+  var __hasOwnProp = Object.prototype.hasOwnProperty;
+  var __export = (target, all) => {
+    for (var name in all)
+      __defProp(target, name, { get: all[name], enumerable: true });
+  };
+  var __copyProps = (to, from, except, desc) => {
+    if (from && typeof from === "object" || typeof from === "function") {
+      for (let key of __getOwnPropNames(from))
+        if (!__hasOwnProp.call(to, key) && key !== except)
+          __defProp(to, key, { get: () => from[key], enumerable: !(desc = __getOwnPropDesc(from, key)) || desc.enumerable });
+    }
+    return to;
+  };
+  var __toCommonJS = (mod) => __copyProps(__defProp({}, "__esModule", { value: true }), mod);
+
+  // packages/hairline/src/core/kernel.ts
+  var kernel_exports = {};
+  __export(kernel_exports, {
+    Cam: () => Cam,
+    EASE_LIFT: () => EASE_LIFT,
+    LAP: () => LAP,
+    bezier: () => bezier,
+    circ: () => circ,
+    clamp: () => clamp,
+    css: () => css,
+    disposer: () => disposer,
+    extremes: () => extremes,
+    facing: () => facing,
+    fade: () => fade,
+    fillet: () => fillet,
+    fit: () => fit,
+    flatDot: () => flatDot,
+    ghost: () => ghost,
+    hull: () => hull,
+    inject: () => inject,
+    lerp: () => lerp,
+    mk: () => mk,
+    open: () => open,
+    place: () => place,
+    pointer: () => pointer,
+    poly: () => poly,
+    prism: () => prism,
+    proj: () => proj,
+    put: () => put,
+    r2: () => r2,
+    rad: () => rad,
+    reducedMotion: () => reducedMotion,
+    reflect: () => reflect,
+    register: () => register,
+    ringAt: () => ringAt,
+    rings: () => rings,
+    rrect: () => rrect,
+    run: () => run,
+    seg: () => seg,
+    setReducedMotion: () => setReducedMotion,
+    solid: () => solid,
+    spring: () => spring,
+    stepS: () => stepS,
+    tdone: () => tdone,
+    tour: () => tour,
+    tset: () => tset,
+    tval: () => tval,
+    tween: () => tween,
+    unproj: () => unproj
+  });
+
+  // packages/hairline/src/core/iso.ts
+  var clamp = (v, a, b) => Math.max(a, Math.min(b, v));
+  var lerp = (a, b, t) => a + (b - a) * t;
+  var rad = (d) => d * Math.PI / 180;
+  var r2 = (n) => Math.round(n * 100) / 100;
+  var poly = (pts) => "M" + pts.map((p) => r2(p[0]) + " " + r2(p[1])).join("L") + "Z";
+  var seg = (a, b) => `M${r2(a[0])} ${r2(a[1])}L${r2(b[0])} ${r2(b[1])}`;
+  var open = (pts) => pts.length < 2 ? "" : "M" + pts.map((p) => r2(p[0]) + " " + r2(p[1])).join("L");
+  var Cam = (azDeg, k, S) => ({ az: rad(azDeg), k, S, ox: 0, oy: 0 });
+  function proj(C) {
+    const c = Math.cos(C.az), s = Math.sin(C.az), zf = Math.sqrt(1 - C.k * C.k);
+    return (x, y, z) => {
+      const X = x * c - y * s, Y = x * s + y * c;
+      return [C.ox + C.S * X, C.oy + C.S * (Y * C.k - z * zf)];
+    };
+  }
+  function unproj(C, sx, sy, z) {
+    const c = Math.cos(C.az), s = Math.sin(C.az), zf = Math.sqrt(1 - C.k * C.k);
+    const X = (sx - C.ox) / C.S, Y = ((sy - C.oy) / C.S + z * zf) / C.k;
+    return [X * c + Y * s, -X * s + Y * c];
+  }
+  function fit(C, pts, cx, cy) {
+    C.ox = 0;
+    C.oy = 0;
+    const P = proj(C);
+    let a = 1e9, b = -1e9, c = 1e9, d = -1e9;
+    for (const p of pts) {
+      const q = P(p[0], p[1], p[2]);
+      a = Math.min(a, q[0]);
+      b = Math.max(b, q[0]);
+      c = Math.min(c, q[1]);
+      d = Math.max(d, q[1]);
+    }
+    C.ox = cx - (a + b) / 2;
+    C.oy = cy - (c + d) / 2;
+  }
+  function rrect(u0, v0, u1, v1, r, n = 4) {
+    r = Math.max(0, Math.min(r, (u1 - u0) / 2, (v1 - v0) / 2));
+    const out = [];
+    for (const [cu, cv, a0] of [[u1 - r, v1 - r, 0], [u0 + r, v1 - r, 90], [u0 + r, v0 + r, 180], [u1 - r, v0 + r, 270]])
+      for (let k = 0; k <= n; k++) {
+        const a = rad(a0 + 90 * k / n), ca = Math.cos(a), sa = Math.sin(a);
+        out.push({ u: cu + r * ca, v: cv + r * sa, nu: ca, nv: sa });
+      }
+    return out;
+  }
+  function circ(R, n = 96) {
+    const out = [];
+    for (let k = 0; k < n; k++) {
+      const a = k / n * Math.PI * 2, ca = Math.cos(a), sa = Math.sin(a);
+      out.push({ u: R * ca, v: R * sa, nu: ca, nv: sa });
+    }
+    return out;
+  }
+  function hull(input) {
+    const pts = input.slice().sort((a, b) => a[0] - b[0] || a[1] - b[1]);
+    const x = (o, a, b) => (a[0] - o[0]) * (b[1] - o[1]) - (a[1] - o[1]) * (b[0] - o[0]);
+    const lo = [], up = [];
+    for (const p of pts) {
+      while (lo.length > 1 && x(lo[lo.length - 2], lo[lo.length - 1], p) <= 0) lo.pop();
+      lo.push(p);
+    }
+    for (let i = pts.length - 1; i >= 0; i--) {
+      const p = pts[i];
+      while (up.length > 1 && x(up[up.length - 2], up[up.length - 1], p) <= 0) up.pop();
+      up.push(p);
+    }
+    lo.pop();
+    up.pop();
+    return lo.concat(up);
+  }
+  var ringAt = (P, ring, z) => ring.map((q) => P(q.u, q.v, z));
+  var facing = (C) => {
+    const s = Math.sin(C.az), c = Math.cos(C.az);
+    return (q) => q.nu * s + q.nv * c >= -1e-6;
+  };
+  function run(ring, keep) {
+    const n = ring.length;
+    let s = -1;
+    for (let i = 0; i < n; i++) if (keep(ring[i]) && !keep(ring[(i + n - 1) % n])) {
+      s = i;
+      break;
+    }
+    if (s < 0) return keep(ring[0]) ? ring.slice() : [];
+    const out = [];
+    for (let k = 0; k < n && keep(ring[(s + k) % n]); k++) out.push(ring[(s + k) % n]);
+    return out;
+  }
+  function prism(P, front, ring, inner, z0, z1) {
+    return {
+      sil: poly(hull(ringAt(P, ring, z1).concat(ringAt(P, ring, z0)))),
+      crease: inner ? open(ringAt(P, run(inner, front), z1)) : ""
+    };
+  }
+  var rings = (x0, y0, x1, y1, r, b) => [
+    rrect(x0, y0, x1, y1, r),
+    rrect(x0 + b, y0 + b, x1 - b, y1 - b, Math.max(0.3, r - b))
+  ];
+  function extremes(P, ring) {
+    const pr = ring.map((q) => P(q.u, q.v, 0));
+    let a = 0, b = 0, c = 0;
+    pr.forEach((p, k) => {
+      if (p[0] < pr[a][0]) a = k;
+      if (p[0] > pr[b][0]) b = k;
+      if (p[1] > pr[c][1]) c = k;
+    });
+    return [ring[a], ring[b], ring[c]];
+  }
+  function fillet(pts, rs, n = 4) {
+    const m = pts.length, out = [];
+    for (let i = 0; i < m; i++) {
+      const a = pts[(i + m - 1) % m], p = pts[i], b = pts[(i + 1) % m];
+      const la = Math.hypot(a[0] - p[0], a[1] - p[1]), lb = Math.hypot(b[0] - p[0], b[1] - p[1]);
+      const t = Math.min(rs[i], la / 2, lb / 2);
+      const p1 = [p[0] + (a[0] - p[0]) / la * t, p[1] + (a[1] - p[1]) / la * t];
+      const p2 = [p[0] + (b[0] - p[0]) / lb * t, p[1] + (b[1] - p[1]) / lb * t];
+      for (let k = 0; k <= n; k++) {
+        const s = k / n, w = 1 - s;
+        out.push([w * w * p1[0] + 2 * w * s * p[0] + s * s * p2[0], w * w * p1[1] + 2 * w * s * p[1] + s * s * p2[1]]);
+      }
+    }
+    return out;
+  }
+  function ghost(P, front, ring, z0, depth) {
+    const f = run(ring, front), lowP = ringAt(P, f, z0 - depth);
+    return {
+      d: open(lowP) + [f[0], f[f.length - 1]].map((q) => seg(P(q.u, q.v, z0), P(q.u, q.v, z0 - depth))).join(""),
+      y0: Math.min(...ringAt(P, f, z0).map((p) => p[1])),
+      y1: Math.max(...lowP.map((p) => p[1])) + 2
+    };
+  }
+
+  // packages/hairline/src/core/motion.ts
+  var reduced = false;
+  var setReducedMotion = (on) => {
+    reduced = on;
+  };
+  var reducedMotion = () => reduced;
+  function spring(x, o = {}) {
+    return { x, v: 0, t: x, k: o.k ?? 100, c: o.c ?? 18, m: o.m ?? 1, eps: o.eps ?? 0.01 };
+  }
+  function stepS(sp, dt) {
+    if (reduced) {
+      sp.x = sp.t;
+      sp.v = 0;
+      return false;
+    }
+    const n = Math.max(1, Math.ceil(dt * 240)), h = dt / n;
+    for (let i = 0; i < n; i++) {
+      const a = (-sp.k * (sp.x - sp.t) - sp.c * sp.v) / sp.m;
+      sp.v += a * h;
+      sp.x += sp.v * h;
+    }
+    if (Math.abs(sp.x - sp.t) < sp.eps && Math.abs(sp.v) < sp.eps * 10) {
+      sp.x = sp.t;
+      sp.v = 0;
+      return false;
+    }
+    return true;
+  }
+  function bezier(x1, y1, x2, y2) {
+    const cx = 3 * x1, bx = 3 * (x2 - x1) - cx, ax = 1 - cx - bx;
+    const cy = 3 * y1, by = 3 * (y2 - y1) - cy, ay = 1 - cy - by;
+    const X = (u) => ((ax * u + bx) * u + cx) * u;
+    const Y = (u) => ((ay * u + by) * u + cy) * u;
+    const dX = (u) => (3 * ax * u + 2 * bx) * u + cx;
+    return (t) => {
+      if (t <= 0) return 0;
+      if (t >= 1) return 1;
+      let u = t;
+      for (let i = 0; i < 8; i++) {
+        const e = X(u) - t;
+        if (Math.abs(e) < 1e-5) break;
+        const d = dX(u);
+        if (Math.abs(d) < 1e-6) break;
+        u -= e / d;
+      }
+      if (!(u >= 0 && u <= 1) || Math.abs(X(u) - t) > 1e-4) {
+        let lo = 0, hi = 1;
+        u = t;
+        for (let i = 0; i < 24; i++) {
+          if (X(u) < t) lo = u;
+          else hi = u;
+          u = (lo + hi) / 2;
+        }
+      }
+      return Y(u);
+    };
+  }
+  var EASE_LIFT = bezier(0.32, 0.72, 0, 1);
+  var tween = (v, dur = 700) => ({ from: v, to: v, t0: -1e9, dur });
+  var tval = (tw, now) => {
+    const p = clamp((now - tw.t0) / tw.dur, 0, 1);
+    return tw.from + (tw.to - tw.from) * (reduced ? 1 : EASE_LIFT(p));
+  };
+  var tset = (tw, to, now, delay) => {
+    if (tw.to === to) return;
+    tw.from = tval(tw, now);
+    tw.to = to;
+    tw.t0 = now + delay;
+  };
+  var tdone = (tw, now) => reduced || now >= tw.t0 + tw.dur;
+
+  // packages/hairline/src/core/stage.ts
+  var NS = "http://www.w3.org/2000/svg";
+  function mk(tag, attrs, parent) {
+    const e = document.createElementNS(NS, tag);
+    if (attrs) for (const k in attrs) e.setAttribute(k, String(attrs[k]));
+    if (parent) parent.appendChild(e);
+    return e;
+  }
+  function solid(parent) {
+    const g = mk("g", {}, parent);
+    return { g, sil: mk("path", { class: "sil" }, g), cr: mk("path", { class: "nf lo" }, g) };
+  }
+  var put = (el, s) => {
+    el.sil.setAttribute("d", s.sil);
+    el.cr.setAttribute("d", s.crease);
+  };
+  var flatDot = (parent, C, r, cls) => mk("ellipse", { rx: r2(r * C.S), ry: r2(r * C.S * C.k), class: cls }, parent);
+  var place = (el, q) => {
+    el.setAttribute("cx", String(r2(q[0])));
+    el.setAttribute("cy", String(r2(q[1])));
+  };
+  var fid = 0;
+  function fade(svg, y0, y1, a0 = 0.7) {
+    const id = "hl-fd" + ++fid, defs = mk("defs", {}, svg);
+    const lg = mk("linearGradient", { id: id + "g", gradientUnits: "userSpaceOnUse", x1: 0, y1: r2(y0), x2: 0, y2: r2(y1) }, defs);
+    mk("stop", { offset: 0, "stop-color": "#fff", "stop-opacity": a0 }, lg);
+    mk("stop", { offset: 1, "stop-color": "#fff", "stop-opacity": 0 }, lg);
+    const m = mk("mask", { id, maskUnits: "userSpaceOnUse", x: 0, y: 0, width: 400, height: 320 }, defs);
+    mk("rect", { x: 0, y: 0, width: 400, height: 320, fill: `url(#${id}g)` }, m);
+    return `url(#${id})`;
+  }
+  function reflect(svg, parent, P, front, ring, z0, depth) {
+    const r = ghost(P, front, ring, z0, depth);
+    const gh = mk("g", { class: "ghost", mask: fade(svg, r.y0, r.y1) }, parent);
+    mk("path", { d: r.d }, gh);
+  }
+  var boards = [];
+  var byStage = /* @__PURE__ */ new Map();
+  var raf = 0;
+  var last = 0;
+  var io = null;
+  var rm = null;
+  function frame() {
+    const now = performance.now();
+    const dt = Math.min(0.05, Math.max(0, (now - last) / 1e3));
+    last = now;
+    let any = false;
+    for (const b of boards.slice()) if (b.vis && b.awake) {
+      try {
+        b.awake = !!b.tick(dt, now);
+      } catch (err) {
+        b.awake = false;
+        setTimeout(() => {
+          throw err;
+        });
+      }
+      any = any || b.awake;
+    }
+    raf = any ? requestAnimationFrame(frame) : 0;
+  }
+  function wake(b) {
+    b.awake = true;
+    if (!raf) {
+      last = performance.now();
+      raf = requestAnimationFrame(frame);
+    }
+  }
+  var onMotion = () => {
+    setReducedMotion(!!rm?.matches);
+    boards.forEach(wake);
+  };
+  function start() {
+    if (io) return;
+    io = new IntersectionObserver((es) => {
+      for (const e of es) {
+        const set = byStage.get(e.target);
+        if (!set) continue;
+        for (const b of set) {
+          b.vis = e.isIntersecting;
+          if (b.vis) wake(b);
+        }
+      }
+    }, { rootMargin: "80px" });
+    rm = matchMedia("(prefers-reduced-motion: reduce)");
+    setReducedMotion(rm.matches);
+    rm.addEventListener("change", onMotion);
+  }
+  function stop() {
+    if (raf) cancelAnimationFrame(raf);
+    raf = 0;
+    io?.disconnect();
+    io = null;
+    rm?.removeEventListener("change", onMotion);
+    rm = null;
+  }
+  function register(stage, tick) {
+    start();
+    const b = { stage, tick, vis: false, awake: true };
+    boards.push(b);
+    const peers = byStage.get(stage);
+    if (peers) {
+      for (const p of peers) b.vis = p.vis;
+      peers.add(b);
+      if (b.vis) wake(b);
+    } else {
+      byStage.set(stage, /* @__PURE__ */ new Set([b]));
+      io.observe(stage);
+    }
+    tick(0, performance.now());
+    let gone = false;
+    return {
+      wake: () => {
+        if (!gone) wake(b);
+      },
+      unregister: () => {
+        if (gone) return;
+        gone = true;
+        boards = boards.filter((x) => x !== b);
+        const set = byStage.get(stage);
+        if (set) {
+          set.delete(b);
+          if (!set.size) {
+            byStage.delete(stage);
+            io?.unobserve(stage);
+          }
+        }
+        if (!boards.length) stop();
+      }
+    };
+  }
+  var handlers = /* @__PURE__ */ new WeakMap();
+  var touring = /* @__PURE__ */ new WeakMap();
+  function pointer(stage, on) {
+    handlers.set(stage, on);
+    let tm = 0;
+    const pt = (e) => {
+      const r = stage.getBoundingClientRect();
+      return [(e.clientX - r.left) / r.width * 400, (e.clientY - r.top) / r.height * 320];
+    };
+    const move = (e) => {
+      clearTimeout(tm);
+      touring.get(stage)?.hold();
+      on.move(pt(e), e);
+    };
+    const down = (e) => {
+      clearTimeout(tm);
+      touring.get(stage)?.hold();
+      if (e.pointerType !== "mouse") stage.releasePointerCapture?.(e.pointerId);
+      if (on.down) on.down(pt(e), e);
+      else on.move(pt(e), e);
+    };
+    const leave = (e) => {
+      clearTimeout(tm);
+      tm = window.setTimeout(() => {
+        on.leave(e);
+        touring.get(stage)?.release();
+      }, e.pointerType === "mouse" ? 0 : 1400);
+    };
+    stage.addEventListener("pointermove", move);
+    stage.addEventListener("pointerdown", down);
+    stage.addEventListener("pointerleave", leave);
+    return () => {
+      clearTimeout(tm);
+      if (handlers.get(stage) === on) handlers.delete(stage);
+      stage.removeEventListener("pointermove", move);
+      stage.removeEventListener("pointerdown", down);
+      stage.removeEventListener("pointerleave", leave);
+    };
+  }
+  var LAP = [[128, 150], [200, 118], [272, 150], [200, 206], null];
+  var TRAVEL = 900;
+  var DWELL = 1200;
+  var REST = 1800;
+  var RESUME = 1200;
+  var STAGGER = 450;
+  var GHOST = { pointerType: "ghost" };
+  var started = 0;
+  function entry([x, y]) {
+    const dx = x - 200, dy = y - 160;
+    if (!dx && !dy) return [200, 320];
+    const k = Math.min(dx ? (dx > 0 ? 200 : -200) / dx : Infinity, dy ? (dy > 0 ? 160 : -160) / dy : Infinity);
+    return [200 + dx * k, 160 + dy * k];
+  }
+  function tour(stage, stops, onStop) {
+    let i = 0;
+    let wait = RESUME + STAGGER * (started++ % 4);
+    let t = -1;
+    let at = null;
+    let origin = [200, 320];
+    let hand = false, keys = stage.contains(stage.ownerDocument.activeElement);
+    let gone = false;
+    const leave = () => {
+      at = null;
+      t = -1;
+      handlers.get(stage)?.leave(GHOST);
+    };
+    const tick = (dt) => {
+      if (hand || keys || !stops.length) return false;
+      if (reducedMotion()) {
+        if (at) leave();
+        return false;
+      }
+      if (wait > 0) {
+        wait -= dt * 1e3;
+        return true;
+      }
+      const stop2 = stops[i];
+      if (stop2 === null) {
+        if (at) leave();
+        onStop?.(i);
+        i = (i + 1) % stops.length;
+        wait = REST;
+        return true;
+      }
+      const h = handlers.get(stage);
+      if (!h) return true;
+      if (t < 0) {
+        origin = at ?? entry(stop2);
+        t = 0;
+      }
+      t = Math.min(TRAVEL, t + dt * 1e3);
+      const k = EASE_LIFT(t / TRAVEL);
+      at = [origin[0] + (stop2[0] - origin[0]) * k, origin[1] + (stop2[1] - origin[1]) * k];
+      h.move(at, GHOST);
+      if (t < TRAVEL) return true;
+      onStop?.(i);
+      i = (i + 1) % stops.length;
+      t = -1;
+      wait = DWELL;
+      return true;
+    };
+    const take = () => {
+      at = null;
+      t = -1;
+    };
+    const give = () => {
+      if (hand || keys) return;
+      i = 0;
+      t = -1;
+      wait = RESUME;
+      board.wake();
+    };
+    const me = {
+      hold: () => {
+        hand = true;
+        take();
+      },
+      release: () => {
+        if (!hand) return;
+        hand = false;
+        give();
+      }
+    };
+    const focusIn = () => {
+      keys = true;
+      take();
+    };
+    const focusOut = (e) => {
+      if (keys && !stage.contains(e.relatedTarget)) {
+        keys = false;
+        give();
+      }
+    };
+    stage.addEventListener("focusin", focusIn);
+    stage.addEventListener("focusout", focusOut);
+    touring.set(stage, me);
+    const board = register(stage, tick);
+    return {
+      stop: () => {
+        if (gone) return;
+        gone = true;
+        board.unregister();
+        stage.removeEventListener("focusin", focusIn);
+        stage.removeEventListener("focusout", focusOut);
+        if (touring.get(stage) === me) touring.delete(stage);
+        if (at) leave();
+      }
+    };
+  }
+  function disposer() {
+    let fns = [];
+    return {
+      add: (fn) => {
+        fns.push(fn);
+      },
+      on: (target, type, fn, opts) => {
+        const h = fn;
+        target.addEventListener(type, h, opts);
+        fns.push(() => target.removeEventListener(type, h, opts));
+      },
+      dispose: () => {
+        const run2 = fns;
+        fns = [];
+        for (let i = run2.length - 1; i >= 0; i--) run2[i]();
+      }
+    };
+  }
+
+  // packages/hairline/src/core/styles.ts
+  var LIGHT = { plate: "#ffffff", hi: "#232327", edge: "#a4a4ac", mid: "#c3c3c9", lo: "#e0e0e4" };
+  var DARK = { plate: "#08090a", hi: "#d0d6e0", edge: "#5b5d64", mid: "#3e3e44", lo: "#29292d" };
+  var KEYS = ["plate", "hi", "edge", "mid", "lo"];
+  var vars = (p) => KEYS.map((k) => `--hl-${k}:var(--hairline-${k},${p[k]});`).join("");
+  var EASE = "cubic-bezier(0.5,0,0.1,1)";
+  var SVG = ":where([data-hairline]>svg)";
+  function css(lightDark) {
+    const both = Object.fromEntries(KEYS.map((k) => [k, `light-dark(${LIGHT[k]},${DARK[k]})`]));
+    return [
+      // the box, and the palette: light unless something below says otherwise
+      `:where([data-hairline]){display:block;position:relative;aspect-ratio:5/4;touch-action:pan-y;user-select:none;-webkit-user-select:none;--hl-sw:var(--hairline-stroke,0.9);${vars(LIGHT)}}`,
+      // the page's color-scheme
+      lightDark ? `:where([data-hairline]){${vars(both)}}` : "",
+      // an ancestor that says dark
+      `:where(.dark,[data-theme="dark"]) :where([data-hairline]){${vars(DARK)}}`,
+      // the figure's own theme option
+      `:where([data-hairline][data-hairline-theme="light"]){${vars(LIGHT)}}`,
+      `:where([data-hairline][data-hairline-theme="dark"]){${vars(DARK)}}`,
+      `:where([data-hairline]:focus-visible){outline:1.5px solid var(--hl-hi);outline-offset:2px}`,
+      `${SVG}{position:absolute;inset:0;width:100%;height:100%;display:block}`,
+      // Riffle's live region: read, not seen
+      `:where([data-hairline]>[data-hairline-live]){position:absolute;width:1px;height:1px;margin:-1px;padding:0;border:0;overflow:hidden;clip-path:inset(50%);white-space:nowrap}`,
+      // the drawing: plates are filled with the plate colour and painted back to front
+      `${SVG} :where(path,polygon,ellipse,line){fill:var(--hl-plate);stroke:var(--hl-mid);stroke-width:var(--hl-sw);vector-effect:non-scaling-stroke;stroke-linejoin:round;stroke-linecap:round;transition:stroke 260ms ${EASE}}`,
+      `${SVG} :where(.nf){fill:none}`,
+      `${SVG} :where(.fo){stroke:none}`,
+      `${SVG} :where(.sil){stroke:var(--hl-edge)}`,
+      `${SVG} :where(.hi){stroke:var(--hl-hi)}`,
+      `${SVG} :where(.lo){stroke:var(--hl-lo)}`,
+      `${SVG} :where(.dash){stroke-dasharray:1 3}`,
+      `${SVG} :where(.dot){stroke:none;fill:var(--hl-hi);transition:fill 260ms ${EASE}}`,
+      `${SVG} :where(.dot.m){fill:var(--hl-edge)}`,
+      `${SVG} :where(.dot.off){fill:var(--hl-lo)}`,
+      `${SVG} :where(.ghost path){fill:none;stroke:var(--hl-mid)}`
+    ].join("");
+  }
+  var done = /* @__PURE__ */ new WeakSet();
+  function inject(root) {
+    if (done.has(root)) return;
+    done.add(root);
+    const doc = root.nodeType === 9 ? root : root.ownerDocument;
+    const win = doc.defaultView;
+    const text = css(!!win?.CSS?.supports?.("color", "light-dark(#000,#fff)"));
+    if (win && "adoptedStyleSheets" in root) {
+      try {
+        const sheet = new win.CSSStyleSheet();
+        sheet.replaceSync(text);
+        root.adoptedStyleSheets = [...root.adoptedStyleSheets, sheet];
+        return;
+      } catch {
+      }
+    }
+    const style = doc.createElement("style");
+    style.setAttribute("data-hairline-style", "");
+    style.textContent = text;
+    (root.nodeType === 9 ? doc.head ?? doc.documentElement : root).appendChild(style);
+  }
+  return __toCommonJS(kernel_exports);
+})();
+/* /hairline kernel */
+</script>
+<script>
+/* Theme switch: light by default; a reader's own choice is remembered in this browser. */
+(() => {
+  const root = document.documentElement;
+  let saved = null;
+  try { saved = localStorage.getItem("procarma-theme"); } catch (e) {}
+  const apply = (t) => {
+    root.dataset.theme = t;
+    document.querySelectorAll(".theme-switch button").forEach((b) => b.setAttribute("aria-pressed", String(b.dataset.set === t)));
+  };
+  apply(saved === "dark" ? "dark" : "light");
+  document.querySelectorAll(".theme-switch button").forEach((b) => b.addEventListener("click", () => {
+    apply(b.dataset.set);
+    try { localStorage.setItem("procarma-theme", b.dataset.set); } catch (e) {}
+  }));
+})();
+</script>
+<script>
+/* Host for several Hairline figures on one page: each figure's script calls
+   hairline({...}); this mounts it into the plate whose data-slot matches its name. */
+(() => {
+  HL.inject(document);
+  window.hairline = (fig) => {
+    const plate = document.querySelector('[data-slot="' + fig.name + '"]');
+    if (!plate) return;
+    const stage = plate.querySelector(".stage"), tag = plate.querySelector(".tag.r"), btn = plate.querySelector(".demo");
+    stage.setAttribute("data-hairline", fig.name);
+    stage.setAttribute("role", "img");
+    stage.setAttribute("aria-label", fig.means);
+    const svg = HL.mk("svg", { viewBox: "0 0 400 320", "aria-hidden": "true" }, stage);
+    let text = null;
+    const read = {
+      get textContent() { return text; },
+      set textContent(v) { text = v == null ? "" : String(v); tag.textContent = text; },
+    };
+    fig.mount({ stage, svg, read }, fig.range[1]);
+    if (text === null) read.textContent = "rest";
+    let playing = null;
+    btn.addEventListener("click", () => {
+      if (playing) { playing.stop(); playing = null; btn.setAttribute("aria-pressed", "false"); btn.textContent = "play"; return; }
+      playing = HL.tour(stage, fig.tour || HL.LAP, () => {});
+      btn.setAttribute("aria-pressed", "true"); btn.textContent = "stop";
+    });
+  };
+})();
+</script>
+<script type="module">
+/**
+ * Lot: a rounded dealership lot inside a dashed geofence, holding six parked
+ * cars in two rows of three. Each car carries a GPS puck on its roof. The car
+ * under the pointer sends its location pin up a dashed guide and takes the
+ * bright stroke; its neighbours' pins rise less, staggered outward by distance.
+ * The slider is the stagger, in ms.
+ *
+ * The pattern: discrete items. Tweens, a stagger by grid distance, a falloff
+ * with a floor, and a hit test on the cars' resting roof plane.
+ */
+const {
+  Cam, clamp, facing, fit, hull, open, poly, prism, proj, ringAt, rings, rrect, run, seg, unproj,
+  tset, tval, tdone, tween, disposer, mk, place, pointer, register,
+} = HL;
+
+const ROWS = 2, COLS = 3, L = 48, WD = 20, PX = 64, PY = 31;
+const JIT = [0, 3, -2, 2, -3, 1];          // each car parked a little off its bay line
+const BODY0 = 2.5, BODY1 = 9, ROOF = 16, PUCK = 1, PIN = 8;
+const TOP = 38, FALL = [1, 0.4, 0.18, 0.07]; // pin lift, and its falloff by grid distance
+const X0 = -14, X1 = (ROWS - 1) * PX + L + 14, Y0 = -14, Y1 = (COLS - 1) * PY + WD + 14, PH = 7;
+const REST_CAR = 1, REST_K = 0.85;          // at rest, car 1·2 is already pinging
+
+/** Car i's origin on the lot, and its centre. */
+const at = (i) => {
+  const r = Math.floor(i / COLS), c = i % COLS;
+  return { r, c, ox: r * PX + JIT[i], oy: c * PY };
+};
+const centre = (i) => { const a = at(i); return [a.ox + L / 2, a.oy + WD / 2]; };
+
+/** A solid whose top differs from its foot (rule 09's taper): silhouette and crease. */
+function taper(P, front, foot, top, b, z0, z1) {
+  const inner = rrect(top.u0 + b, top.v0 + b, top.u1 - b, top.v1 - b, Math.max(top.r - b, 0.5), 5);
+  const f = rrect(foot.u0, foot.v0, foot.u1, foot.v1, foot.r, 5), t = rrect(top.u0, top.v0, top.u1, top.v1, top.r, 5);
+  return { sil: poly(hull(ringAt(P, f, z0).concat(ringAt(P, t, z1)))), crease: open(ringAt(P, run(inner, front), z1)) };
+}
+const box = (u0, v0, u1, v1, r) => ({ u0, v0, u1, v1, r });
+
+function mount({ stage, svg, read }, value) {
+  const bag = disposer();
+  let stag = value;
+
+  const C = Cam(45, 0.5, 1.72);
+  fit(C, [[X0, Y0, -PH], [X1, Y1, -PH], [X1, Y0, -PH], [X0, Y1, -PH], [0, 0, ROOF + PUCK + TOP + PIN], [X1, Y1, 0]], 200, 166);
+  const P = proj(C), front = facing(C);
+  const g = mk("g", {}, svg);
+  const shape = (parent, paths, cls) => {
+    const s = mk("g", {}, parent);
+    const sil = mk("path", { d: paths.sil, class: "sil" + (cls ? " " + cls : "") }, s);
+    const cr = mk("path", { d: paths.crease, class: "nf lo" }, s);
+    return { g: s, sil, cr };
+  };
+
+  // the lot: a plinth with a large round, a dashed geofence ring along its edge, and painted bay lines
+  const outer = rrect(X0, Y0, X1, Y1, 16, 14), inner = rrect(X0 + 1.6, Y0 + 1.6, X1 - 1.6, Y1 - 1.6, 14.4, 14);
+  shape(g, prism(P, front, outer, inner, -PH, 0));
+  mk("path", { d: poly(ringAt(P, rrect(X0 + 6, Y0 + 6, X1 - 6, Y1 - 6, 11, 14), 0)), class: "nf dash" }, g);
+  let bays = "";
+  for (let r = 0; r < ROWS; r++) for (let c = 0; c <= COLS; c++) {
+    const y = c * PY - 5, x0 = r * PX - 4, x1 = r * PX + L;
+    bays += seg(P(x0, y, 0), P(x1, y, 0));
+  }
+  mk("path", { d: bays, class: "nf lo" }, g);
+
+  // cars, back to front
+  const order = [...Array(ROWS * COLS).keys()].sort((a, b) => { const p = centre(a), q = centre(b); return p[0] + p[1] - q[0] - q[1]; });
+  const cars = [];
+  for (const i of order) {
+    const { r, c, ox, oy } = at(i), cg = mk("g", {}, g);
+    // wheels: far side first, the body covers all but their feet
+    for (const [wx, wy] of [[6, -0.9], [L - 15, -0.9], [6, WD - 4.1], [L - 15, WD - 4.1]]) {
+      const [ring, inn] = rings(ox + wx, oy + wy, ox + wx + 9, oy + wy + 5, 2.4, 0.8);
+      shape(cg, prism(P, front, ring, inn, 0, BODY0 + 2));
+    }
+    const [bring, binn] = rings(ox, oy, ox + L, oy + WD, 6, 1.4);
+    shape(cg, prism(P, front, bring, binn, BODY0, BODY1));
+    // the cabin, tapered: a narrower glasshouse set behind the bonnet
+    shape(cg, taper(P, front, box(ox + 12, oy + 1.6, ox + 36, oy + WD - 1.6, 4), box(ox + 16, oy + 3.4, ox + 30, oy + WD - 3.4, 3), 1, BODY1, ROOF));
+    const [cx, cy] = [ox + 23, oy + WD / 2];
+    const [pr, pin] = rings(cx - 2.4, cy - 2.4, cx + 2.4, cy + 2.4, 2.4, 0.6);
+    shape(cg, prism(P, front, pr, pin, ROOF, ROOF + PUCK));
+    const guide = mk("path", { class: "nf dash" }, cg);
+    const pinEl = shape(cg, { sil: "", crease: "" });
+    const dot = mk("circle", { r: 1.1, class: "dot off" }, cg);
+    cars[i] = { r, c, cx, cy, guide, pin: pinEl, dot, z: tween(0), last: -1 };
+  }
+
+  /** The pin at lift h above car i's puck. */
+  function draw(cd, h) {
+    if (Math.abs(h - cd.last) < 0.02) return;
+    cd.last = h;
+    const z = ROOF + PUCK + h, { cx, cy } = cd;
+    const t = taper(P, front, box(cx - 1.4, cy - 1.4, cx + 1.4, cy + 1.4, 1.4), box(cx - 4.6, cy - 4.6, cx + 4.6, cy + 4.6, 4.6), 1.1, z, z + PIN);
+    const up = h > 1.5; // a pin still seated in its puck is not drawn: the puck's light stands for it
+    cd.pin.sil.setAttribute("d", up ? t.sil : "");
+    cd.pin.cr.setAttribute("d", up ? t.crease : "");
+    cd.guide.setAttribute("d", up ? seg(P(cx, cy, ROOF + PUCK), P(cx, cy, z)) : "");
+    place(cd.dot, up ? P(cx, cy, z + PIN) : P(cx, cy, ROOF + PUCK));
+  }
+
+  const B = register(stage, (_dt, now) => {
+    let moving = false;
+    for (const cd of cars) { draw(cd, tval(cd.z, now)); if (!tdone(cd.z, now)) moving = true; }
+    return moving;
+  });
+  bag.add(B.unregister);
+
+  const dist = (a, b) => Math.hypot(cars[a].r - cars[b].r, cars[a].c - cars[b].c);
+  let act = -2;
+  /** Car a pings (-1 returns to rest, where car 1·2 pings a little lower). */
+  function setActive(a) {
+    if (a === act) return;
+    const now = performance.now(), from = a >= 0 ? a : act >= 0 ? act : REST_CAR;
+    const src = a >= 0 ? a : REST_CAR, k = a >= 0 ? 1 : REST_K;
+    act = a;
+    cars.forEach((cd, i) => {
+      const d = dist(i, src), f = a < 0 && i !== src ? 0 : FALL[clamp(Math.round(d * 1.4), 0, 3)];
+      tset(cd.z, TOP * k * f, now, dist(i, from) * stag);
+      cd.pin.sil.classList.toggle("hi", i === src);
+      cd.dot.setAttribute("class", "dot " + (i === src ? "" : "off"));
+    });
+    read.textContent = a < 0 ? "rest" : `car ${cars[a].r + 1}·${cars[a].c + 1}`;
+    B.wake();
+  }
+
+  /** Hit test on the cars' resting body top: the cell whose centre is nearest, inside its half-pitch. */
+  function hit([sx, sy]) {
+    const [x, y] = unproj(C, sx, sy, BODY1);
+    let best = -1, bd = Infinity;
+    cars.forEach((_cd, i) => {
+      const [cx, cy] = centre(i), dx = Math.abs(x - cx), dy = Math.abs(y - cy);
+      if (dx <= PX / 2 && dy <= PY / 2 && dx + dy < bd) { bd = dx + dy; best = i; }
+    });
+    return best;
+  }
+
+  setActive(-1);
+  bag.add(pointer(stage, { move: (p) => setActive(hit(p)), leave: () => setActive(-1) }));
+  bag.add(() => svg.replaceChildren());
+
+  return {
+    set: (v) => { stag = v; },
+    destroy: bag.dispose,
+  };
+}
+
+hairline({
+  name: "gps",
+  means: "A lot of tracked cars inside a geofence: the car under the pointer sends up its location ping, and its neighbours answer less.",
+  rules: [1, 2, 3, 4],
+  range: [0, 40, 90],
+  tour: [[277, 176], [110, 165], [215, 235], null],
+  mount,
+});
+</script>
+<script type="module">
+/**
+ * Maintenance: a service bay. A rounded floor plate, a two-post lift with a
+ * swing arm on each post, and one car resting on the arms. The pointer is put
+ * on the ground, and its place along the bay sets how high the lift raises the
+ * car, on a spring: toward the far end it rises, toward the near end it comes
+ * down. At rest the car stands part-way up, its silhouette bright, a drain pan
+ * waiting on the floor under it. The slider is the lift's top height.
+ *
+ * The pattern: one continuous number on a spring, picked on the ground plane
+ * (which never moves), clamped at both ends.
+ */
+const {
+  Cam, clamp, facing, fit, hull, open, poly, prism, proj, rings, ringAt, rrect, run,
+  unproj, spring, stepS, mk, pointer, put, register, disposer, solid,
+} = HL;
+
+const PX0 = -58, PX1 = 58, PY0 = -46, PY1 = 46, PB = 5;  // floor plate
+const POST = [5, 15], PY = 32, PW = 8, PH = 78;         // posts: x span, inner face, depth, height
+const BX = 42, BY = 16, BH = 12, WX = 27, WR = 7.5, Z0 = 5.5; // body, wheels, body bottom on the floor
+const REST = 0.42, SPAN = 30;                              // rest share of the top; ground run for 0 → 1
+
+/** A wheel standing in the x-z plane at (cx, zc), y0 to y1: its hull, and the face toward the camera. */
+function wheel(P, cx, y0, y1, zc, hub) {
+  const at = (y, r) => { const o = []; for (let k = 0; k < 24; k++) { const t = (k / 24) * Math.PI * 2; o.push(P(cx + r * Math.cos(t), y, zc + r * Math.sin(t))); } return o; };
+  const face = at(y1, WR);
+  return { sil: poly(hull(at(y0, WR).concat(face))), crease: poly(at(y1, WR - 1.2)) + (hub ? poly(at(y1, 2.6)) : "") };
+}
+
+function mount({ stage, svg, read }, value) {
+  const bag = disposer();
+  const C = Cam(45, 0.5, 1.5);
+  const top = (L) => Z0 + L + BH + 9;
+  fit(C, [[PX0, PY0, -PB], [PX1, PY1, -PB], [PX1, PY0, -PB], [PX0, PY1, -PB],
+    [POST[0], -PY - PW, PH], [POST[1], PY + PW, PH], [-BX, -BY, top(48)], [BX, BY, top(48)]], 200, 166);
+  const P = proj(C), front = facing(C);
+  let Lmax = value, over = null;
+
+  const g = mk("g", {}, svg);
+  // Back to front: plate, far post and its carriage, the two arms, the pan, far wheels, body, cabin, near wheels, near post and its carriage.
+  const [plR, plI] = rings(PX0, PY0, PX1, PY1, 10, 2.2);
+  put(solid(g), prism(P, front, plR, plI, -PB, 0));
+  const [fpR, fpI] = rings(POST[0], -PY - PW, POST[1], -PY, 2.4, 1);
+  put(solid(g), prism(P, front, fpR, fpI, 0, PH));
+  const sleeve = (y0, y1) => rings(POST[0] - 1.4, y0, POST[1] + 1.4, y1, 3, 1);
+  const carF = { r: sleeve(-PY - PW - 1.4, -PY + 1.4), el: solid(g) };
+  const arms = [rings(POST[0] + 1.5, -PY - 1, POST[1] - 1.5, -4, 2, 0.8), rings(POST[0] + 1.5, 4, POST[1] - 1.5, PY + 1, 2, 0.8)]
+    .map(([ring, inner]) => ({ ring, inner, el: solid(g) }));
+  const pan = rrect(14, -4, 32, 14, 9, 8), panI = rrect(15.6, -2.4, 30.4, 12.4, 7.4, 8);
+  put(solid(g), prism(P, front, pan, panI, 0, 2.6));
+  const far = [-WX, WX].map((cx) => ({ cx, y0: -BY - 2.5, y1: -BY + 2.5, hub: false, el: solid(g) }));
+  const [bR, bI] = rings(-BX, -BY, BX, BY, 8, 1.6);
+  const body = solid(g), cab = solid(g);
+  const foot = rrect(-21, -14.5, 13, 14.5, 6, 4), roof = rrect(-15, -11, 4, 11, 4, 4), roofI = rrect(-13.6, -9.6, 2.6, 9.6, 2.6, 4);
+  const near = [-WX, WX].map((cx) => ({ cx, y0: BY - 2.5, y1: BY + 2.5, hub: true, el: solid(g) }));
+  const [npR, npI] = rings(POST[0], PY, POST[1], PY + PW, 2.4, 1);
+  put(solid(g), prism(P, front, npR, npI, 0, PH));
+  const carN = { r: sleeve(PY - 1.4, PY + PW + 1.4), el: solid(g) };
+  const lift = arms.concat([carF, carN]);
+
+  const L = spring(REST * Lmax, { eps: 0.03 });
+  let drawn = NaN, lit = null;
+
+  function draw() {
+    const h = L.x;
+    if (h === drawn) return;
+    drawn = h;
+    const zb = Z0 + h, z1 = zb + BH;
+    for (const a of arms) put(a.el, prism(P, front, a.ring, a.inner, zb - 3, zb));
+    for (const c of [carF, carN]) put(c.el, prism(P, front, c.r[0], c.r[1], zb - 8, zb + 1));
+    for (const w of far.concat(near)) put(w.el, wheel(P, w.cx, w.y0, w.y1, zb + 2, w.hub));
+    put(body, prism(P, front, bR, bI, zb, z1));
+    put(cab, {
+      sil: poly(hull(ringAt(P, foot, z1).concat(ringAt(P, roof, z1 + 9)))),
+      crease: open(ringAt(P, run(roofI, front), z1 + 9)),
+    });
+  }
+  // One highlight: the car at rest, the carriages and arms while the pointer works the lift.
+  function light() {
+    const on = !!over;
+    if (on === lit) return;
+    lit = on;
+    body.sil.classList.toggle("hi", !on);
+    cab.sil.classList.toggle("hi", !on);
+    for (const a of lift) a.el.sil.classList.toggle("hi", on);
+  }
+
+  const B = register(stage, (dt) => { const m = stepS(L, dt); draw(); light(); return m; });
+  bag.add(B.unregister);
+
+  function retarget() {
+    if (over) {
+      const u = clamp((SPAN - over[0]) / (2 * SPAN), 0, 1);
+      L.t = u * Lmax;
+      read.textContent = `lift ${Math.round(u * 100)}`;
+    } else { L.t = REST * Lmax; read.textContent = "rest"; }
+    B.wake();
+  }
+
+  bag.add(pointer(stage, {
+    move: (p) => { over = unproj(C, p[0], p[1], 0); retarget(); },
+    leave: () => { over = null; retarget(); },
+  }));
+  bag.add(() => svg.replaceChildren());
+  retarget();
+
+  return {
+    set: (v) => { Lmax = clamp(v, 24, 48); retarget(); },
+    destroy: bag.dispose,
+  };
+}
+
+hairline({
+  name: "maintenance",
+  means: "A car on a two-post lift: the pointer's place along the bay raises it for service, and leaving sets it back part-way.",
+  rules: [1, 3, 5, 8, 9],
+  range: [24, 36, 48],
+  tour: [[230, 235], [184, 159], [200, 199], null],
+  mount,
+});
+</script>
+<script type="module">
+/**
+ * Loyalty: a rounded tray holding six stacks of coins that rise like a
+ * staircase, one per visit, the tallest one's top coin bright. The stack under
+ * the pointer grows by coins and takes the bright; its neighbours grow less,
+ * staggered outward by distance on the 700ms lift curve. The slider is the
+ * stagger, in ms.
+ *
+ * Hit test: each stack's REST column on screen (its centre x, from its foot
+ * to a little above its rest top). Growth never moves the hit areas.
+ */
+const {
+  Cam, clamp, circ, facing, fit, hull, open, poly, proj, ringAt, rrect, run,
+  tdone, tset, tval, tween, disposer, mk, pointer, reflect, register,
+} = HL;
+
+const N = 6, R = 10, T = 3.6, G = 24, BASE = 4, MAX = 16;
+const REST = [2, 3, 5, 6, 8, 11];       // coins per stack at rest: a staircase, uneven steps
+const GROW = [5, 3, 2, 1];              // coins added by distance from the pointer: a floor of 0 beyond
+const A0 = -78, A1 = 78, B0 = -25, B1 = 25, TR = 12, TB = 2.6;
+const SQ = Math.SQRT1_2;
+
+/** Row coordinates (a along the row, b toward the viewer) to world: the row runs level across the screen. */
+const rot = (q) => ({ u: (q.u + q.v) * SQ, v: (q.v - q.u) * SQ, nu: (q.nu + q.nv) * SQ, nv: (q.nv - q.nu) * SQ });
+const at = (ring, a, b) => ring.map((q) => rot({ ...q, u: q.u + a, v: q.v + b }));
+/** Stack i's place in the row: left to right, receding gently as it rises. */
+const spot = (i) => [(i - (N - 1) / 2) * G, 6 - i * 2.4];
+const coinsAt = (i, a) => (a < 0 ? REST[i] : clamp(REST[i] + (GROW[Math.abs(i - a)] || 0), 0, MAX));
+
+function mount({ stage, svg, read }, value) {
+  const bag = disposer();
+  let stag = value;
+
+  // fitted to the tray and the tallest stack grown to its cap, so no pose leaves the frame
+  const C = Cam(45, 0.5, 2.0);
+  const [la, lb] = spot(N - 1);
+  const tip = rot({ u: la, v: lb, nu: 0, nv: 0 });
+  const corner = (a, b, z) => { const q = rot({ u: a, v: b, nu: 0, nv: 0 }); return [q.u, q.v, z]; };
+  fit(C, [corner(A0, B0, 0), corner(A1, B0, 0), corner(A0, B1, -8), corner(A1, B1, -8), [tip.u, tip.v, BASE + MAX * T]], 200, 166);
+  const P = proj(C), front = facing(C);
+
+  const outer = at(rrect(A0, B0, A1, B1, TR, 6), 0, 0);
+  const inner = at(rrect(A0 + TB, B0 + TB, A1 - TB, B1 - TB, TR - TB, 6), 0, 0);
+
+  const g = mk("g", {}, svg);
+  reflect(svg, g, P, front, outer, 0, 14);
+  // the tray: a low plate, its lip's inner edge, and the floor seam along the near wall
+  mk("path", { d: poly(hull(ringAt(P, outer, 0).concat(ringAt(P, outer, BASE)))), class: "sil" }, g);
+  mk("path", { d: poly(ringAt(P, inner, BASE)), class: "nf lo" }, g);
+  mk("path", { d: open(ringAt(P, run(outer, front), BASE)), class: "nf lo" }, g);
+
+  const disc = circ(R, 40), rim = circ(R - 2.4, 40);
+  const stacks = [];
+  for (let i = 0; i < N; i++) {
+    const [a, b] = spot(i);
+    stacks.push({ i, ring: at(disc, a, b), rim: at(rim, a, b), h: tween(REST[i]), last: -1 });
+  }
+  // back to front: the stacks recede to the right, so the right one is painted first
+  const order = stacks.slice().reverse();
+  for (const s of order) {
+    s.g = mk("g", {}, g);
+    s.sil = mk("path", { class: "sil" }, s.g);
+    s.edges = mk("path", { class: "nf lo" }, s.g);
+    s.face = mk("path", { class: "nf lo" }, s.g);
+    s.top = mk("path", { class: "nf" }, s.g);
+  }
+
+  /** Stack s at h coins: silhouette, coin seams on its near face, the top coin's rim and its outline. */
+  function draw(s, h) {
+    const z1 = BASE + h * T, nr = run(s.ring, front);
+    s.sil.setAttribute("d", poly(hull(ringAt(P, s.ring, BASE).concat(ringAt(P, s.ring, z1)))));
+    let e = "";
+    for (let k = 1; BASE + k * T < z1 - T - 0.2; k++) e += open(ringAt(P, nr, BASE + k * T));
+    s.edges.setAttribute("d", e);
+    s.face.setAttribute("d", poly(ringAt(P, s.rim, z1)));
+    s.top.setAttribute("d", poly(ringAt(P, s.ring, z1)) + open(ringAt(P, nr, Math.max(BASE, z1 - T))));
+  }
+
+  // hit columns from the REST pose: centre x, foot and rest top on screen. They never move.
+  const cols = stacks.map((s) => {
+    const [a, b] = spot(s.i), q = rot({ u: a, v: b, nu: 0, nv: 0 });
+    return { x: P(q.u, q.v, 0)[0], y0: P(q.u, q.v, BASE + REST[s.i] * T)[1] - R - 14, y1: P(q.u, q.v, 0)[1] + R * 1.2 };
+  });
+  /** The stack whose rest column holds the point; -1 outside them all. */
+  function hit([x, y]) {
+    let best = -1, bd = G * 0.75 * 2.0;
+    cols.forEach((c, i) => { const d = Math.abs(x - c.x); if (d < bd && y >= c.y0 && y <= c.y1) { bd = d; best = i; } });
+    return best;
+  }
+
+  const B = register(stage, (_dt, now) => {
+    let moving = false;
+    for (const s of stacks) {
+      const h = tval(s.h, now);
+      if (Math.abs(h - s.last) > 1e-3) { draw(s, h); s.last = h; }
+      if (!tdone(s.h, now)) moving = true;
+    }
+    return moving;
+  });
+  bag.add(B.unregister);
+
+  let act = -2;
+  /** Grows the stacks around stack a (-1 settles them back). The stagger spreads from the stack chosen, or the one let go. */
+  function setActive(a) {
+    if (a === act) return;
+    const now = performance.now(), from = a >= 0 ? a : Math.max(act, 0);
+    act = a;
+    for (const s of stacks) {
+      tset(s.h, coinsAt(s.i, a), now, Math.abs(s.i - from) * stag);
+      s.top.classList.toggle("hi", a < 0 ? s.i === N - 1 : s.i === a);
+    }
+    read.textContent = a < 0 ? "rest" : "visit " + (a + 1);
+    B.wake();
+  }
+  setActive(-1);
+
+  bag.add(pointer(stage, { move: (p) => setActive(hit(p)), leave: () => setActive(-1) }));
+  bag.add(() => svg.replaceChildren());
+
+  return {
+    set: (v) => { stag = v; },
+    destroy: bag.dispose,
+  };
+}
+
+hairline({
+  name: "loyalty",
+  means: "Coin stacks rising visit by visit: the stack under the pointer earns more coins, and its neighbours earn less in turn.",
+  rules: [1, 2, 5, 8],
+  range: [0, 45, 90],
+  tour: [[130, 185], [276, 160], [179, 178], null],
+  mount,
+});
+</script>
+<script type="module">
+/**
+ * App: a smartphone lying on its back, screen up, showing a dealer app's home
+ * screen: a wide header card over a 2 × 3 grid of feature tiles. The tile under
+ * the pointer lifts off the glass as a small rounded button and takes the
+ * bright stroke; its neighbours lift less, staggered outward by distance.
+ * The slider is the stagger, in ms.
+ *
+ * Hit test: the pointer is unprojected onto the screen's plane and matched to
+ * the tiles' REST footprints, which never move (rule 01).
+ */
+const {
+  Cam, clamp, facing, fit, open, poly, proj, prism, ringAt, rings, rrect, unproj,
+  tset, tval, tween, tdone, disposer, mk, put, solid, pointer, register,
+} = HL;
+
+const PW = 78, PL = 158, BR = 13, TH = 6;          // the phone's body: width, length, corner, thickness
+const SZ = TH, TT = 1.2, LIFT = 13, RL = 8;        // screen height, tile thickness, lift, rest lift
+const PITCH = 30, REST_T = 2;                      // tile pitch for distance; the tile raised at rest
+
+/** The tiles, far to near: a wide header card, then two columns by three rows. */
+function layout() {
+  const t = [{ x0: 8, y0: 19, x1: PW - 8, y1: 44, name: "head" }];
+  for (let r = 0; r < 3; r++) for (let c = 0; c < 2; c++) {
+    const x0 = c ? PW / 2 + 2.5 : 8, y0 = 50 + r * 30;
+    t.push({ x0, y0, x1: x0 + PW / 2 - 10.5, y1: y0 + 25, name: "tile " + (c + 1) + "·" + (r + 1) });
+  }
+  t.forEach((q) => { q.cx = (q.x0 + q.x1) / 2; q.cy = (q.y0 + q.y1) / 2; });
+  return t;
+}
+
+/** How much of the lift a tile d pitches away takes: 1 under the pointer, a floor far off. */
+const fall = (d) => (d < 0.5 ? 1 : clamp(0.36 - (d - 1) * 0.24, 0, 0.36));
+
+function mount({ stage, svg, read }, value) {
+  const bag = disposer();
+  let stag = value;
+
+  const C = Cam(45, 0.5, 1.88);
+  fit(C, [[0, 0, 0], [PW, 0, 0], [0, PL, 0], [PW, PL, 0], [8, 19, SZ + TT + LIFT], [PW - 8, 19, SZ + TT + LIFT]], 200, 170);
+  const P = proj(C), front = facing(C);
+
+  const g = mk("g", {}, svg);
+  // the body: a thin rounded slab, its silhouette and one crease
+  const [bo, bi] = rings(0, 0, PW, PL, BR, 1.4);
+  put(solid(g), prism(P, front, bo, bi, 0, TH));
+  // the side key, on the near long edge
+  const [ko, ki] = rings(PW - 1, 36, PW + 1.4, 58, 1.2, 0.5);
+  put(solid(g), prism(P, front, ko, ki, 1.6, 4.4));
+  // the glass: one dim outline inset from the bezel, the speaker slot at the far end, the home bar at the near
+  mk("path", { d: poly(ringAt(P, rrect(4, 5, PW - 4, PL - 5, BR - 4, 6), SZ)), class: "nf lo" }, g);
+  mk("path", { d: poly(ringAt(P, rrect(PW / 2 - 9, 8.6, PW / 2 + 9, 11.4, 1.4, 3), SZ)), class: "nf" }, g);
+  mk("path", { d: open([P(PW / 2 - 11, PL - 10, SZ), P(PW / 2 + 11, PL - 10, SZ)]), class: "nf lo" }, g);
+
+  const tiles = layout().map((q) => {
+    const [ring, inner] = rings(q.x0, q.y0, q.x1, q.y1, 4, 1.1);
+    return { ...q, ring, inner, el: solid(g), z: null, last: -1 };
+  });
+
+  function draw(t, h) {
+    if (Math.abs(h - t.last) < 0.01) return;
+    t.last = h;
+    put(t.el, prism(P, front, t.ring, t.inner, SZ, SZ + TT + h));
+  }
+
+  /** The tile nearest the pointer on the glass, by its rest footprint; -1 off the screen. */
+  function hit([sx, sy]) {
+    const [x, y] = unproj(C, sx, sy, SZ);
+    if (x < 3 || x > PW - 3 || y < 12 || y > PL - 14) return -1;
+    let best = -1, bd = Infinity;
+    tiles.forEach((t, i) => {
+      const dx = Math.max(t.x0 - x, 0, x - t.x1), dy = Math.max(t.y0 - y, 0, y - t.y1), d = dx * dx + dy * dy;
+      if (d < bd) { bd = d; best = i; }
+    });
+    return best;
+  }
+
+  const dist = (a, b) => Math.hypot(tiles[a].cx - tiles[b].cx, tiles[a].cy - tiles[b].cy) / PITCH;
+  // rest: tile 2·1 already pressed and bright, the rest flat on the glass: the still frame reads as an app in use
+  tiles.forEach((t, i) => { t.z = tween(i === REST_T ? RL : 0); t.el.sil.classList.toggle("hi", i === REST_T); draw(t, tval(t.z, 0)); });
+  read.textContent = "rest";
+
+  const B = register(stage, (_dt, now) => {
+    let moving = false;
+    tiles.forEach((t) => { draw(t, tval(t.z, now)); if (!tdone(t.z, now)) moving = true; });
+    return moving;
+  });
+  bag.add(B.unregister);
+
+  let act = -1;
+  /** Presses tile a (-1 lets go, back to the rest pose). The stagger spreads out from the tile touched. */
+  function setActive(a) {
+    if (a === act) return;
+    const now = performance.now(), from = a >= 0 ? a : act >= 0 ? act : REST_T, top = a >= 0 ? a : REST_T;
+    act = a;
+    tiles.forEach((t, i) => {
+      tset(t.z, a >= 0 ? LIFT * fall(dist(i, a)) : i === REST_T ? RL : 0, now, dist(i, from) * stag);
+      t.el.sil.classList.toggle("hi", i === top);
+    });
+    read.textContent = a >= 0 ? tiles[a].name : "rest";
+    B.wake();
+  }
+
+  bag.add(pointer(stage, { move: (p) => setActive(hit(p)), leave: () => setActive(-1) }));
+  bag.add(() => svg.replaceChildren());
+
+  return {
+    set: (v) => { stag = v; },
+    destroy: bag.dispose,
+  };
+}
+
+hairline({
+  name: "app",
+  means: "A dealer app on a phone: the feature tile under the pointer lifts off the screen as a button, its neighbours rising less.",
+  rules: [1, 2, 4, 5],
+  range: [0, 40, 80],
+  tour: [[264, 133], [204, 185], [119, 185], null],
+  mount,
+});
+</script>
+<script type="module">
+/**
+ * Kiosk: a showroom totem, a slim slab on a base plate with a screen on its
+ * face, and at its foot a prize wheel on a pedestal. An arm from the kiosk's
+ * face reaches over the wheel's far rim. The pointer pushes the wheel round:
+ * entering flicks it by how far off its centre the hand lands, and every
+ * sideways move pushes again. Friction bleeds the spin, then a detent spring
+ * catches the nearest segment. The segment at the peg holds the bright stroke.
+ * The slider is the coast, in seconds.
+ */
+const {
+  Cam, clamp, facing, fillet, fit, open, poly, proj, prism, put, rings, rrect, seg, solid,
+  spring, stepS, reducedMotion, mk, place, pointer, register, disposer,
+} = HL;
+
+const WX = 60, WY = 6, R = 30, ZD = 30, ZT = 34, SEG = 45, PEG = 180, N = 8;
+const FACE = 5, TOP = 140;
+const GAIN0 = 6, GAIN = 3, VMAX = 900, VMIN = 40;
+
+/** A full round as a ring, centred on (x, y), with enough steps to stay round. */
+const disc = (x, y, r, b) => [rrect(x - r, y - r, x + r, y + r, r, 14), rrect(x - r + b, y - r + b, x + r - b, y + r - b, r - b, 14)];
+
+function mount({ stage, svg, read }, value) {
+  const bag = disposer();
+  let coast = value;
+
+  const C = Cam(45, 0.5, 1.6);
+  fit(C, [[-16, -28, 0], [16, 28, 0], [-5, -20, TOP], [5, 20, TOP], [WX + R, WY, ZT], [WX, WY + R, ZT],
+    [WX - R, WY, ZT], [WX, WY - R, ZT], [WX + 14, WY + 14, 0]], 200, 166);
+  const P = proj(C), front = facing(C);
+  const g = mk("g", {}, svg);
+  const solidOf = (ring, inner, z0, z1) => put(solid(g), prism(P, front, ring, inner, z0, z1));
+
+  // the kiosk: base plate, then the slab standing on it
+  { const [o, i] = rings(-16, -28, 16, 28, 7, 1.6); solidOf(o, i, 0, 5); }
+  { const [o, i] = rings(-FACE, -20, FACE, 20, 4, 1.2); solidOf(o, i, 5, TOP); }
+  // its front face: the screen's bezel, a 2 x 3 grid of tiles, and a coupon slot below
+  const onFace = (ring) => poly(ring.map((q) => P(FACE, q.u, q.v)));
+  mk("path", { d: onFace(rrect(-16, 62, 16, 128, 4, 5)), class: "nf" }, g);
+  let tiles = "";
+  for (let c = 0; c < 2; c++) for (let r = 0; r < 3; r++) {
+    const u0 = -13 + c * 13.5, v0 = 66 + r * 20.5;
+    tiles += onFace(rrect(u0, v0, u0 + 12.5, v0 + 18.5, 2, 4));
+  }
+  mk("path", { d: tiles, class: "nf lo" }, g);
+  mk("path", { d: onFace(rrect(-8, 51, 8, 55, 2, 4)), class: "nf lo" }, g);
+
+  // the wheel's pedestal: a foot and a column, then the wheel itself
+  { const [o, i] = disc(WX, WY, 14, 1.4); solidOf(o, i, 0, 3); }
+  { const [o, i] = disc(WX, WY, 6, 1); solidOf(o, i, 3, ZD); }
+  { const [o, i] = disc(WX, WY, R, 1.6); solidOf(o, i, ZD, ZT); }
+
+  // the wheel's top: rim band and hub stay put, segments turn
+  const at = (r, a) => P(WX + r * Math.cos(a * Math.PI / 180), WY + r * Math.sin(a * Math.PI / 180), ZT);
+  const arc = (r, a0, a1, n) => { const p = []; for (let s = 0; s <= n; s++) p.push(at(r, a0 + (a1 - a0) * s / n)); return p; };
+  mk("path", { d: poly(arc(R - 5, 0, 360, 48)), class: "nf lo" }, g);
+  const spokes = mk("path", { class: "nf lo" }, g);
+  const bands = mk("path", { class: "nf lo" }, g);
+  const lit = mk("path", { class: "nf hi" }, g);
+  // each segment's number, as dots along its middle, 1 to 8
+  const dots = [];
+  for (let k = 0; k < N; k++) for (let j = 0; j <= k; j++) dots.push([k, j, mk("circle", { r: 1.1, class: "dot off" }, g)]);
+  mk("path", { d: poly(arc(4.5, 0, 360, 16)), class: "nf" }, g);
+
+  // the peg: an arm out of the kiosk's face, over the wheel's far rim, ending in a flat tongue
+  { const [o, i] = rings(FACE - 1, WY - 2, WX - R + 1, WY + 2, 1.8, 0.6); solidOf(o, i, ZT + 7, ZT + 10); }
+  const tip = fillet([P(WX - R - 3, WY - 4, ZT + 7), P(WX - R - 3, WY + 4, ZT + 7), P(WX - R + 6, WY, ZT + 7)], [1, 1, 1]);
+  mk("path", { d: poly(tip), class: "sil" }, g);
+
+  let ang = 0, vel = 0, mode = "idle", sp = null, drawn = null, present = false, lastX = null;
+  const atPeg = (a) => (((Math.round((PEG - a) / SEG)) % N) + N) % N;
+
+  function draw() {
+    const key = Math.round(ang * 100);
+    if (key === drawn) return;
+    drawn = key;
+    let s = "", b = "";
+    for (let k = 0; k < N; k++) {
+      const a = ang + k * SEG;
+      s += seg(at(4.5, a + SEG / 2), at(R - 5, a + SEG / 2));
+      if (k % 2 === 0) b += open(arc(R * 0.55, a - SEG / 2 + 5, a + SEG / 2 - 5, 8));
+    }
+    spokes.setAttribute("d", s);
+    for (const [k, j, el] of dots) place(el, at(R - 9.5 - j * 2.6, ang + k * SEG));
+    bands.setAttribute("d", b);
+    const k = atPeg(ang), a = ang + k * SEG;
+    lit.setAttribute("d", poly(arc(R - 7.5, a - SEG / 2 + 4, a + SEG / 2 - 4, 10).concat(arc(6.5, a + SEG / 2 - 10, a - SEG / 2 + 10, 4))));
+    caption();
+  }
+  const caption = () => {
+    const t = present ? "prize " + (atPeg(ang) + 1) : "rest";
+    if (read.textContent !== t) read.textContent = t;
+  };
+
+  const B = register(stage, (dt) => {
+    let moving = false;
+    if (mode === "coast") {
+      ang += vel * dt;
+      vel *= Math.exp(-dt / coast);
+      if (Math.abs(vel) < VMIN || reducedMotion()) {
+        sp = spring(ang); sp.v = reducedMotion() ? 0 : vel;
+        sp.t = Math.round((ang + vel * coast) / SEG) * SEG;
+        mode = "snap";
+      }
+      moving = true;
+    } else if (mode === "snap") {
+      moving = stepS(sp, dt);
+      ang = sp.x;
+      if (!moving) { ang = sp.t; mode = "idle"; }
+    }
+    draw();
+    return moving;
+  });
+  bag.add(B.unregister);
+
+  // the push: a flick by how far off the wheel's centre the hand arrives, then each sideways move
+  const cx = P(WX, WY, ZT)[0];
+  function push(x) {
+    const dx = lastX === null ? (x - cx) * GAIN0 : (x - lastX) * GAIN;
+    lastX = x;
+    if (dx === 0) return;
+    vel = clamp(vel - dx, -VMAX, VMAX);
+    mode = "coast";
+    B.wake();
+  }
+  bag.add(pointer(stage, {
+    move: (p) => { present = true; push(p[0]); caption(); },
+    leave: () => { present = false; lastX = null; caption(); },
+  }));
+  bag.add(() => svg.replaceChildren());
+
+  draw();
+  read.textContent = "rest";
+  return {
+    set: (v) => { coast = v; },
+    destroy: bag.dispose,
+  };
+}
+
+hairline({
+  name: "kiosk",
+  means: "A showroom kiosk with a prize wheel: the pointer spins it, friction slows it, and the segment that stops at the peg lights.",
+  rules: [3, 4, 5, 8],
+  range: [0.25, 0.5, 1],
+  tour: [[300, 230], [180, 250], [260, 210], null],
+  mount,
+});
+</script>
+<script type="module">
+/**
+ * Followup: a meeting table with eight chairs and the month's report on it.
+ * The chair under the pointer pulls out from the table and its back takes the
+ * bright stroke; its neighbours slide out less, staggered outward round the
+ * table by distance. At rest the report is the bright mark and two chairs sit
+ * a little out. The hit test reads the angle of the pointer round the table on
+ * a fixed plane, against the chairs' rest positions. The slider is the stagger.
+ */
+const {
+  Cam, fit, proj, unproj, facing, rrect, circ, rings, prism, ringAt, poly, seg,
+  clamp, tween, tset, tval, tdone, mk, solid, put, register, pointer, disposer,
+} = HL;
+
+// chairs round the table, in order round it: [x, y, outward nx, ny]
+const SEATS = [
+  [-26, -44, 0, -1], [0, -44, 0, -1], [26, -44, 0, -1], [58, 0, 1, 0],
+  [26, 44, 0, 1], [0, 44, 0, 1], [-26, 44, 0, 1], [-58, 0, -1, 0],
+];
+const N = SEATS.length, REST = [0, 4, 0, 0, 0, 9, 0, 2], FALL = [15, 6, 2.5, 0, 0];
+const SH = 9, SZ0 = 14.5, SZ1 = 17, BZ = 35, TZ0 = 23, TZ1 = 26;
+
+/** A rounded rectangle centred on (cx, cy), half extents hx, hy. */
+const box = (cx, cy, hx, hy, r, b) => rings(cx - hx, cy - hy, cx + hx, cy + hy, r, b);
+
+/** Chair i pulled out by o: its legs, seat and back, as path strings. */
+function chairPaths(P, front, i, o) {
+  const [x0, y0, nx, ny] = SEATS[i], cx = x0 + nx * o, cy = y0 + ny * o;
+  const [sr, si] = box(cx, cy, SH, SH, 4, 1.4);
+  const seat = prism(P, front, sr, si, SZ0, SZ1);
+  const bx = cx + nx * (SH - 1.6), by = cy + ny * (SH - 1.6);
+  const [br, bi] = nx ? box(bx, by, 1.6, SH, 1.4, 0.6) : box(bx, by, SH, 1.6, 1.4, 0.6);
+  const back = prism(P, front, br, bi, SZ1, BZ);
+  let legs = "";
+  for (const [u, v] of [[-1, -1], [1, -1], [1, 1], [-1, 1]]) {
+    const lx = cx + u * (SH - 2.5), ly = cy + v * (SH - 2.5);
+    legs += seg(P(lx, ly, 0), P(lx, ly, SZ0));
+  }
+  return { seat, back, legs };
+}
+
+/** A sheet on the table: centre, half size, turn in degrees, height; returns the projected outline and its bar chart. */
+function sheet(P, cx, cy, hx, hy, deg, z) {
+  const c = Math.cos(deg * Math.PI / 180), s = Math.sin(deg * Math.PI / 180);
+  const w = (u, v) => P(cx + u * c - v * s, cy + u * s + v * c, z);
+  const outline = rrect(-hx, -hy, hx, hy, 1.2, 3).map((q) => w(q.u, q.v));
+  // a bar chart printed on the page: four bars of the month, and a rule under them
+  let bars = seg(w(-hx + 3, hy - 4), w(hx - 3, hy - 4));
+  [7, 11, 6, 13].forEach((h, k) => { const u = -hx + 6 + k * 4.5; bars += seg(w(u, hy - 4.5), w(u, hy - 4.5 - h * 0.62)); });
+  return { outline: poly(outline), bars };
+}
+
+function mount({ stage, svg, read }, value) {
+  const bag = disposer();
+  let stag = value;
+
+  // fitted to every chair pulled all the way out, backs standing
+  const C = Cam(45, 0.5, 1.9), ext = [];
+  SEATS.forEach(([x, y, nx, ny]) => { const cx = x + nx * FALL[0], cy = y + ny * FALL[0];
+    for (const z of [0, BZ]) for (const u of [-SH, SH]) for (const v of [-SH, SH]) ext.push([cx + u, cy + v, z]); });
+  fit(C, ext, 200, 166);
+  const P = proj(C), front = facing(C);
+  const g = mk("g", {}, svg);
+
+  // the table: a foot, a pedestal, and a large rounded top
+  const table = mk("g", {}, g);
+  const [fr, fi] = box(0, 0, 18, 12, 10, 1.6);
+  put(solid(table), prism(P, front, fr, fi, 0, 2.4));
+  put(solid(table), prism(P, front, circ(5, 16), circ(4, 16), 2.4, TZ0));
+  const top = rrect(-46, -32, 46, 32, 24, 14), topIn = rrect(-44.4, -30.4, 44.4, 30.4, 22.4, 14);
+  put(solid(table), prism(P, front, top, topIn, TZ0, TZ1));
+
+  // the report: three sheets fanned on the table, the top one with its chart
+  const rep = [sheet(P, -9, -3, 12, 8.5, -10, TZ1 + 0.2), sheet(P, -5, -1, 12, 8.5, 4, TZ1 + 0.5), sheet(P, -1, 1, 12, 8.5, 16, TZ1 + 0.8)];
+  mk("path", { d: rep[0].outline, class: "lo" }, table);
+  mk("path", { d: rep[1].outline, class: "lo" }, table);
+  const mark = mk("path", { d: rep[2].outline, class: "sil hi" }, table);
+  mk("path", { d: rep[2].bars, class: "nf lo" }, table);
+
+  // chairs: those behind the table (x + y < 0) are painted before it, the rest after, far to near
+  const chairs = SEATS.map(([x, y, nx, ny], i) => {
+    const grp = mk("g", {}, g), legs = mk("path", { class: "nf lo" }, grp);
+    const s = solid(grp), b = solid(grp);
+    if (nx + ny > 0) s.g.after(b.g); // a back nearer the viewer than its seat is painted after it
+    else b.g.after(s.g);
+    return { grp, legs, s, b, d: x + y, tw: tween(REST[i]), last: NaN };
+  });
+  chairs.slice().sort((a, b) => a.d - b.d).forEach((ch) => (ch.d < 0 ? table.before(ch.grp) : g.append(ch.grp)));
+
+  function draw(i, o) {
+    const ch = chairs[i];
+    if (o === ch.last) return;
+    ch.last = o;
+    const q = chairPaths(P, front, i, o);
+    ch.legs.setAttribute("d", q.legs);
+    put(ch.s, q.seat); put(ch.b, q.back);
+  }
+
+  const B = register(stage, (_dt, now) => {
+    let moving = false;
+    chairs.forEach((ch, i) => { draw(i, tval(ch.tw, now)); if (!tdone(ch.tw, now)) moving = true; });
+    return moving;
+  });
+  bag.add(B.unregister);
+
+  // hit test, on each chair's REST pose: the pointer is put on the plane of the seat and of the back's middle and top,
+  // and the chair with a sample nearest it wins; planes and samples never move, and the table's middle answers nothing
+  const LV = [SZ1, (SZ1 + BZ) / 2, BZ];
+  const marks = SEATS.map(([x, y, nx, ny], i) => {
+    const o = REST[i], bo = o + SH - 1.6;
+    return [[x + nx * o, y + ny * o], [x + nx * bo, y + ny * bo], [x + nx * bo, y + ny * bo]];
+  });
+  function hit([sx, sy]) {
+    const g3 = LV.map((z) => unproj(C, sx, sy, z));
+    let best = -1, bd = 13;
+    marks.forEach((m, i) => m.forEach(([mx, my], k) => {
+      const d = Math.hypot(g3[k][0] - mx, g3[k][1] - my);
+      if (d < bd) { bd = d; best = i; }
+    }));
+    return best;
+  }
+
+  let act = -1;
+  /** Pulls chair a out (-1 sends every chair back to rest); the stagger spreads round the table from the one chosen. */
+  function setActive(a) {
+    if (a === act) return;
+    const now = performance.now(), from = a >= 0 ? a : act;
+    act = a;
+    chairs.forEach((ch, i) => {
+      const k = Math.abs(i - from), d = Math.min(k, N - k);
+      tset(ch.tw, a < 0 ? REST[i] : clamp(Math.max(FALL[d], REST[i] * 0.5), 0, FALL[0]), now, d * stag);
+      ch.b.sil.classList.toggle("hi", i === a); ch.s.sil.classList.toggle("hi", i === a);
+    });
+    mark.classList.toggle("hi", a < 0);
+    read.textContent = a < 0 ? "rest" : "seat " + (a + 1);
+    B.wake();
+  }
+
+  bag.add(pointer(stage, { move: (p) => setActive(hit(p)), leave: () => setActive(-1) }));
+  bag.add(() => svg.replaceChildren());
+
+  return { set: (v) => { stag = v; }, destroy: bag.dispose };
+}
+
+hairline({
+  name: "followup",
+  means: "A seat at the monthly review: the chair under the pointer pulls out from the table, and its neighbours make room in turn.",
+  rules: [1, 2, 6, 8],
+  range: [0, 45, 90],
+  tour: [[129, 184], [287, 192], [234, 94], null],
+  mount,
+});
+</script>
+
+</body></html>

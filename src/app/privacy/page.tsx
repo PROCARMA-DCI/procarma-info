@@ -430,7 +430,7 @@ export default function PrivacyPolicyPage() {
 
         <footer className="text-center text-muted-foreground mt-16 py-8 border-t">
           <p className="text-lg font-medium">
-            © 2025 PROCARMA Insurance Services. All rights reserved.
+            © 2026 PROCARMA Insurance Services. All rights reserved.
           </p>
           <p className="mt-4 text-base max-w-2xl mx-auto">
             Your privacy is of utmost importance to us, and we are committed to
