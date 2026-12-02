@@ -1,6 +1,7 @@
 // components/BookingModal.tsx
 "use client";
 
+import { Button } from "@/components/ui/button";
 import {
   Dialog,
   DialogContent,
@@ -8,9 +9,8 @@ import {
   DialogTitle,
   DialogTrigger,
 } from "@/components/ui/dialog";
-import { Button } from "@/components/ui/button";
-import { ClassNameType } from "@/utils/types";
 import { cn } from "@/lib/utils";
+import { ClassNameType } from "@/utils/types";
 
 export const BOOKING_URL =
   "https://outlook.office365.com/owa/calendar/Procarma2@procarma.com/bookings/";
@@ -23,7 +23,7 @@ export function BookingModal({ className }: { className?: ClassNameType }) {
         <Button
           className={cn(
             "text-primary-foreground font-bold text-xs md:text-sm",
-            className
+            className,
           )}
         >
           Schedule Demo
