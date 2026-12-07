@@ -1,0 +1,73 @@
+/* Design tokens for the new site. Tokens, font faces and keyframes ONLY: every other style is a Tailwind utility in the JSX.
+   Colours are CSS variables (swapped per theme here) so components just use bg-(--bg) / text-(--ink) / border-(--hair) …
+   Theme: `data-theme="light|dark"` on .rl-root (React, useThemeMode); absent → follows prefers-color-scheme. */
+.rl-root{
+  --bg:#eef1f4; --ink:#35414d; --ink-2:#66727e; --ink-3:#9ba6b1; --hair:rgba(53,65,77,.16);
+  --logo:url("/v2/logo-light.svg"); --accent:#00b8ff; --on-accent:#123140; --panel:rgba(242,245,248,.9); --surface:#ffffff; --is-dark:0; color-scheme:light;
+  --font-head:var(--font-lexend),'Lexend',system-ui,sans-serif; --font-body:var(--font-barlow),'Barlow',system-ui,sans-serif;
+  }
+@media (prefers-color-scheme: dark){
+  .rl-root:not([data-theme="light"]){
+    --bg:#010f11; --ink:#e4eef0; --ink-2:#8ea6ac; --hair:rgba(228,238,240,.14); --surface:#072931;
+    --logo:url("/v2/logo-dark.svg"); --accent:#00b8ff; --on-accent:#01161b; --panel:rgba(7,41,49,.86); --is-dark:1; color-scheme:dark;
+  }
+}
+.rl-root[data-theme="dark"]{
+  --bg:#010f11; --ink:#e4eef0; --ink-2:#8ea6ac; --hair:rgba(228,238,240,.14); --surface:#072931;
+  --logo:url("/v2/logo-dark.svg"); --accent:#00b8ff; --on-accent:#01161b; --panel:rgba(7,41,49,.86); --is-dark:1; color-scheme:dark;
+}
+
+/* nav height; how far the hero sits below it */
+.rl-root{--navH:64px;--drop:40px}
+
+/* Procarma Mono / Procarma Display: extracted from the embedded data URIs of new.html */
+@font-face{font-family:'Procarma Mono';src:url('/v2/fonts/procarma-mono-700.woff2') format('woff2');font-weight:700;font-display:swap}
+@font-face{font-family:'Procarma Mono';src:url('/v2/fonts/procarma-mono-200.woff2') format('woff2');font-weight:200;font-display:swap}
+@font-face{font-family:'Procarma Mono';src:url('/v2/fonts/procarma-mono-300.woff2') format('woff2');font-weight:300;font-display:swap}
+@font-face{font-family:'Procarma Mono';src:url('/v2/fonts/procarma-mono-500.woff2') format('woff2');font-weight:500;font-display:swap}
+@font-face{font-family:'Procarma Mono';src:url('/v2/fonts/procarma-mono-400.woff2') format('woff2');font-weight:400;font-display:swap}
+@font-face{font-family:'Procarma Mono';src:url('/v2/fonts/procarma-mono-600.woff2') format('woff2');font-weight:600;font-display:swap}
+@font-face{font-family:'Procarma Mono';src:url('/v2/fonts/procarma-mono-100.woff2') format('woff2');font-weight:100;font-display:swap}
+@font-face{font-family:'Procarma Display';src:url('/v2/fonts/procarma-display-700.woff2') format('woff2');font-weight:700;font-display:swap}
+@font-face{font-family:'Procarma Display';src:url('/v2/fonts/procarma-display-300.woff2') format('woff2');font-weight:300;font-display:swap}
+@font-face{font-family:'Procarma Display';src:url('/v2/fonts/procarma-display-400.woff2') format('woff2');font-weight:400;font-display:swap}
+
+/* ===== keyframes: hero / intro / topnav / footer / partners / film (F1) ===== */
+@keyframes st-run{0%{stroke-dashoffset:.09;opacity:0}10%{opacity:1}70%{opacity:.85}100%{stroke-dashoffset:-1.05;opacity:0}}
+@keyframes b-track{from{opacity:0;transform:translateX(calc((var(--i) - 3.5) * 10px));filter:blur(3px)}to{opacity:1;transform:none;filter:none}}
+@keyframes b-draw{to{stroke-dashoffset:0}}
+@keyframes b-body{to{stroke-opacity:.04}}
+@keyframes b-scan{0%{transform:translateX(-30px);opacity:0}10%{opacity:1}86%{opacity:1}100%{transform:translateX(1230px);opacity:0}}
+@keyframes b-sheen{from{transform:translateX(-500px)}to{transform:translateX(1450px)}}
+@keyframes auraDrift{from{translate:0 0;scale:1}to{translate:9% -7%;scale:1.12}}
+@keyframes blink{50%{opacity:.25}}
+@keyframes rise{from{opacity:0;transform:translateY(4px)}to{opacity:1;transform:none}}
+@keyframes hint-bounce{0%,24%,52%,100%{transform:translateY(0)}36%{transform:translateY(5px)}62%{transform:translateY(2px)}}
+@keyframes pxa{0%,100%{opacity:.35;transform:scale(.8)}35%{opacity:1;transform:scale(1.25)}60%{opacity:.75;transform:scale(1)}}
+@keyframes ptScroll{from{transform:translateX(-50%)}to{transform:none}}
+@property --fm-a{syntax:'<angle>';inherits:false;initial-value:0deg}
+@keyframes fmGlint{to{--fm-a:360deg}}
+
+/* ===== keyframes: phone stage / lifecycle / benefits / app cards (F2) ===== */
+@keyframes sq-blink{0%,100%{opacity:1}50%{opacity:.1}}
+@keyframes n3pop{from{opacity:0;transform:translateY(-10px) scale(.88)}to{opacity:1;transform:none}}
+@keyframes lcbPop{0%{transform:scale(.4) rotate(-30deg)}60%{transform:scale(1.4) rotate(6deg)}100%{transform:scale(1) rotate(0)}}
+@keyframes lcbInUp{from{transform:translateY(100%);opacity:0}}
+@keyframes lcbInDn{from{transform:translateY(-100%);opacity:0}}
+@keyframes lcbOutUp{to{transform:translateY(-100%);opacity:0}}
+@keyframes lcbOutDn{to{transform:translateY(100%);opacity:0}}
+@keyframes acPulse{
+  0%,100%{box-shadow:0 0 0 1px var(--accent),0 0 0 0 color-mix(in srgb,var(--accent) 55%,transparent),0 26px 60px -28px color-mix(in srgb,var(--accent) 70%,transparent)}
+  50%{box-shadow:0 0 0 1px var(--accent),0 0 0 8px color-mix(in srgb,var(--accent) 0%,transparent),0 26px 60px -28px color-mix(in srgb,var(--accent) 70%,transparent)}}
+
+/* ===== keyframes: dashboard tour / lounge (F3) ===== */
+@keyframes dtDot{50%{transform:translateY(-4px);opacity:.5}}
+@keyframes dtPress{35%{transform:scale(.9);filter:brightness(1.15)}}
+@keyframes dtPop{from{opacity:0;transform:translateY(8px) scale(.96)}to{opacity:1;transform:none}}
+@keyframes dtLit{30%{background:#dff4fd;box-shadow:0 0 0 3px rgba(0,184,255,.22)}}
+@keyframes dtBlink{50%{opacity:.25}}
+@keyframes kLine{to{stroke-dashoffset:0}}
+@keyframes kFill{to{fill-opacity:1}}
+@keyframes kTv{50%{opacity:.35}}
+@keyframes kGlow{50%{opacity:.85}}
+@keyframes kDrop{to{opacity:1;transform:none}}

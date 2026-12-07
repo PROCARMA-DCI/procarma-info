@@ -23,7 +23,7 @@ const eslintConfig = [
   // new-site animation engine: verbatim ports of the original dense canvas / Three.js scripts
   // (`// @ts-nocheck`, terse expression statements). The React layer next to it is linted normally.
   {
-    files: ["src/app/new/_engine/**/*.ts"],
+    files: ["src/app/v2/_engine/**/*.ts"],
     rules: {
       "@typescript-eslint/ban-ts-comment": "off",
       "@typescript-eslint/no-unused-expressions": "off",

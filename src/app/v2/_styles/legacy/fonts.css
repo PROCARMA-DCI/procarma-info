@@ -1,0 +1,11 @@
+/* Procarma Mono / Procarma Display: extracted from the embedded data URIs of new.html */
+@font-face{font-family:'Procarma Mono';src:url('/v2/fonts/procarma-mono-700.woff2') format('woff2');font-weight:700;font-display:swap}
+@font-face{font-family:'Procarma Mono';src:url('/v2/fonts/procarma-mono-200.woff2') format('woff2');font-weight:200;font-display:swap}
+@font-face{font-family:'Procarma Mono';src:url('/v2/fonts/procarma-mono-300.woff2') format('woff2');font-weight:300;font-display:swap}
+@font-face{font-family:'Procarma Mono';src:url('/v2/fonts/procarma-mono-500.woff2') format('woff2');font-weight:500;font-display:swap}
+@font-face{font-family:'Procarma Mono';src:url('/v2/fonts/procarma-mono-400.woff2') format('woff2');font-weight:400;font-display:swap}
+@font-face{font-family:'Procarma Mono';src:url('/v2/fonts/procarma-mono-600.woff2') format('woff2');font-weight:600;font-display:swap}
+@font-face{font-family:'Procarma Mono';src:url('/v2/fonts/procarma-mono-100.woff2') format('woff2');font-weight:100;font-display:swap}
+@font-face{font-family:'Procarma Display';src:url('/v2/fonts/procarma-display-700.woff2') format('woff2');font-weight:700;font-display:swap}
+@font-face{font-family:'Procarma Display';src:url('/v2/fonts/procarma-display-300.woff2') format('woff2');font-weight:300;font-display:swap}
+@font-face{font-family:'Procarma Display';src:url('/v2/fonts/procarma-display-400.woff2') format('woff2');font-weight:400;font-display:swap}

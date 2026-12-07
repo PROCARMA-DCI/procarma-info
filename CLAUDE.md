@@ -14,7 +14,19 @@ npm run lint
 
 Installing packages: `npm install <pkg> --legacy-peer-deps` (`react-loader-spinner` declares a React ≤18 peer; the project is on React 19).
 
-## Layout of the repo
+## Site versions (v1 / v2) — read this first
+
+`src/app/page.tsx` is the site root and renders ONE version: `export { default, metadata } from "./v2/page";`.
+Change `./v2/page` to `./v1/page` to switch what `/` serves. Both stay reachable on their own at `/v1` and `/v2`.
+
+- `src/app/v2/` — the current retention-loop site (formerly `/new`): `page.tsx`, `_components/`, `_data/` (all copy), `_engine/` (canvas/Three.js animation,
+  `// @ts-nocheck`), `_hooks/`, `_styles/`, `_fonts.ts`. Static assets live in `public/v2/`. Everything for v2 goes here.
+- `src/app/v1/` — the previous main site: `page.tsx`, `_page_component/home/` (sections), `_components/` (header, form, carousel, typography, Animation, loader,
+  backtoTop, motionAnimation …), `_hooks/`, `_utils/`. Everything that only v1 uses goes here. (The "Home page flow" below describes v1.)
+- Shared by both: `src/components/Layout`, `src/components/ui` (shadcn), `src/common/BookingModal.tsx`, `src/lib/utils.ts`, `src/utils/types.ts`, root `layout.tsx`, `globals.css`.
+- Import across the alias (`@/app/v1/_components/…`); inside one version use relative paths.
+
+## Layout of the repo (pre-split; v1 paths below now live under `src/app/v1/`)
 
 ```
 src/
