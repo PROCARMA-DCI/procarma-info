@@ -4,4 +4,4 @@
  *   v1 → the previous main site    (src/app/v1)
  * Both versions stay reachable on their own at /v2 and /v1.
  */
-export { default, metadata } from "./v2/page";
+export { default } from "./v2/page";

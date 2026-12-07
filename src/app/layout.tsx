@@ -35,9 +35,13 @@ export const metadata: Metadata = {
       "The first and only Dealer Branded App platform with telematics and AI based customer retention tool. Autoverse combines the power of GPS Telematics and the PROCARMA retention platform making it the most versatile and must have customer retention platforms for Dealerships who want to serve their customers best",
     url: "https://procarma.info/",
     siteName: "Autoverse",
+    images: [
+      { url: "https://procarma.info/og-image.png", width: 1200, height: 630, alt: "PROCARMA" },
+    ],
   },
   twitter: {
     card: "summary_large_image",
+    images: ["https://procarma.info/og-image.png"],
   },
   verification: {
     google: "2xywOhpL5c8lB5oKeiLEJU5tqSBOkvTJ3s-bjxxAlLw",

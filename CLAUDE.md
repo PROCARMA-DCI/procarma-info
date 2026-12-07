@@ -16,7 +16,7 @@ Installing packages: `npm install <pkg> --legacy-peer-deps` (`react-loader-spinn
 
 ## Site versions (v1 / v2) — read this first
 
-`src/app/page.tsx` is the site root and renders ONE version: `export { default, metadata } from "./v2/page";`.
+`src/app/page.tsx` is the site root and renders ONE version: `export { default } from "./v2/page";`.
 Change `./v2/page` to `./v1/page` to switch what `/` serves. Both stay reachable on their own at `/v1` and `/v2`.
 
 - `src/app/v2/` — the current retention-loop site (formerly `/new`): `page.tsx`, `_components/`, `_data/` (all copy), `_engine/` (canvas/Three.js animation,
