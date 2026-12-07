@@ -1,9 +1,10 @@
 // @ts-nocheck
 /**
- * Dashboard tour (#dashTour): a headline, then the dealer dashboard (Figma) rises into a spotlight as line art, fills in and
- * pushes into Total Contracts Sold; it flies out, the Retention Map page lands, and the camera visits the map, the AI chat
- * and the account column while each one animates. Scroll picks the beat; every beat plays as a timed animation.
- * Builds all of its DOM into #dtDash / #dtMap. Verbatim port of the original <script>; only DOM scoping and cleanup were added.
+ * Dashboard tour (#dashTour), v2: a headline, then a flat line-art monitor draws itself on a desk line; the Retention Map builds on
+ * its screen one component at a time and the screen pulses; the camera pans and zooms (never tilts) over the map, AI Beth and the
+ * account column; the screen swipes to the dealer dashboard, which builds card by card and is toured the same way.
+ * Scroll position drives the playhead (sticky stage); the page is never moved or locked.
+ * Builds all of its DOM into #dtDash / #dtMap. Port of the v2 <script>; only DOM scoping and cleanup were added.
  */
 import { K } from './dashTourStyles';
 
@@ -11,6 +12,8 @@ export function initDashTour(root: HTMLElement): () => void {
   const sec = root.querySelector('#dashTour'), stage = root.querySelector('#dtStage'), dash = root.querySelector('#dtDash');
   if (!sec || !dash) return () => {};
   let dead = false, raf = 0;
+  const offs = [];
+  const on = (el, type, fn, opts) => { el.addEventListener(type, fn, opts); offs.push(() => el.removeEventListener(type, fn, opts)); };
   dash.replaceChildren();   // start from an empty canvas (a remount must not stack a second dashboard)
   const reduced = matchMedia('(prefers-reduced-motion: reduce)').matches;
   const C = { navy: '#0a6f99', blue: '#0a7aa8', cyan: '#00b8ff', sky: '#86d9f7', teal: '#13c4ac', amber: '#ffbe55', red: '#c8102e', orange: '#f26a3d', black: '#4a5663', slate: '#a7b4c2', ink: '#4c566a', mute: '#7d8698', tile: '#f2f5f5', orangeBtn: '#fca62b' };
@@ -134,7 +137,7 @@ export function initDashTour(root: HTMLElement): () => void {
     const S = [[C.teal, 'Active', 46, 1242], [C.blue, 'Pending Remittance', 24, 642], [C.orange, 'Cancelled', 15, 21], [C.black, 'Matured', 8, 10], [C.amber, 'Pending Matured', 7, 6], [C.slate, 'Suspended', 7, 6]];
     const num = donut(c, 65, 95, 216, [S[0], S[1], S[2], S[3], S[4], S[5]].map(s => [s[0], s[2]]), '', 'Total');
     const rows = legend(c, 360, 116, S.map(s => [s[0], s[1], s[2], s[3]]));
-    cards.status.play = () => { counter('status', num, 4256, 1500, int, 200); setLegend('status', rows, pct, int); };
+    cards.status.play = () => { counter('status', num, 4256, 1500, int, 200); setLegend('status', rows, pct, int); }; cards.status.num = num; cards.status.rows = rows;
     cards.status.final = () => { num.textContent = '4,256'; rows.forEach(r => { r.va.textContent = pct(r.a); r.vb.textContent = int(r.b); }); };
   }
   // ── bar charts (bar x positions and heights straight from the Figma layers; baseline at the "0" gridline)
@@ -175,7 +178,7 @@ export function initDashTour(root: HTMLElement): () => void {
     const num = donut(c, 65, 107, 217, [[C.navy, 152090], [C.cyan, 703930], [C.sky, 191540]], '', 'Total Reserve', true);
     const rows = legend(c, 360, 154, [[null, '<b class="' + K('dt-strong') + '">Contract Reserve</b>', 6624, 1076310], [C.navy, 'Service Redeemed', 1952, 152090], [C.cyan, 'Service Pending', 33488, 703930], [C.sky, 'Matured Contracts', 3272, 191540]], 32, [213, 298]);
     const usd = v => '$' + fmt(v, 2);
-    cards.res.play = () => { counter('res', num, 1076310, 1700, usd, 200); setLegend('res', rows, int, usd); };
+    cards.res.play = () => { counter('res', num, 1076310, 1700, usd, 200); setLegend('res', rows, int, usd); }; cards.res.num = num; cards.res.rows = rows;
     cards.res.final = () => { num.textContent = usd(1076310); rows.forEach(r => { r.va.textContent = int(r.a); r.vb.textContent = usd(r.b); }); };
     const a = card('app', 1317, 2116, 254, 360); a.append(tile(18, 16, 'off')); a.append(h('div', 'dt-h', at(83, 28), 'App Usage'));
     const U = [['iOS', 25.5, 195, 84], ['Android', 8.9, 68, 143], ['Web', 65.7, 503, 202]].map(([t, p, n, y]) => { const r = h('div', 'dt-use', at(40, y, 200), `<em>${t}</em>`); const vp = h('b', '', 'left:61px'), vn = h('b', '', 'left:137px'); r.append(vp); r.append(vn); a.append(r); return { vp, vn, p, n }; });
@@ -299,111 +302,151 @@ export function initDashTour(root: HTMLElement): () => void {
 
   Object.values(cards).forEach(cd => cd.final && cd.final());
 
-  // ════════ line-art outline of page 1, drawn on before the cards fill in ════════
-  const OUT = 'http://www.w3.org/2000/svg';
-  const outline = document.createElementNS(OUT, 'svg'); outline.setAttribute('class', K('dt-outline')); outline.setAttribute('viewBox', '0 0 1920 2533'); outline.setAttribute('width', '1920'); outline.setAttribute('height', '2533'); outline.setAttribute('aria-hidden', 'true');
-  const strokes = [];
-  const addRect = (x, y, w, hh, r, d) => { const e = document.createElementNS(OUT, 'rect'); Object.entries({ x, y, width: w, height: hh, rx: r }).forEach(([k, v]) => e.setAttribute(k, v)); outline.append(e); strokes.push({ e, L: 2 * (w + hh), d }); };
-  const addCirc = (cx, cy, r, d) => { const e = document.createElementNS(OUT, 'circle'); Object.entries({ cx, cy, r }).forEach(([k, v]) => e.setAttribute(k, v)); outline.append(e); strokes.push({ e, L: 2 * Math.PI * r, d }); };
-  const addLine = (x1, y1, x2, y2, d) => { const e = document.createElementNS(OUT, 'path'); e.setAttribute('d', `M${x1} ${y1}L${x2} ${y2}`); outline.append(e); strokes.push({ e, L: Math.hypot(x2 - x1, y2 - y1), d }); };
-  addRect(2, 2, 1916, 2529, 30, 0); addLine(303, 0, 303, 2533, .1); addLine(303, 123, 1920, 123, .15);
-  Object.values(cards).forEach(cd => { if (cd.el.classList.contains('dt-c')) addRect(cd.x, cd.y, cd.w, cd.h, 25, .2 + Math.hypot(cd.x + cd.w / 2 - 960, cd.y + cd.h / 2 - 1266) / 1500 * .55); });
-  [[449, 712], [1188, 712]].forEach(([x, y], i) => addCirc(x + 108, y + 108, 96, .55 + i * .05)); addCirc(557, 2331, 96, .7);
-  [[404, 57, 223], [656, 57, 222], [898, 57, 223], [1141, 57, 171], [1451, 57, 176], [1643, 57, 176]].forEach(([x, y, w], i) => addRect(x, y, w, 46, 10, .3 + i * .03));
-  [304, 418, 466, 524, 580, 634, 692].forEach((y, i) => addLine(63, y + 26, 240, y + 26, .25 + i * .03)); addRect(43, 821, 208, 173, 16, .45);
-  addLine(458, 1457, 1808, 1457, .6); addLine(458, 2013, 1083, 2013, .7); addLine(1198, 2013, 1773, 2013, .72);
-  strokes.forEach(s => { s.e.style.strokeDasharray = `${s.L} ${s.L}`; s.e.style.strokeDashoffset = s.L; });
-  dash.append(outline);
+  // ════════ the monitor: a flat line-art desktop screen standing on a horizon line; both dashboard pages live inside its screen ════════
   dash.prepend(h('div', 'dt-bg'));
+  const SVGN = 'http://www.w3.org/2000/svg', HZ = 1366;                       // world units: the screen is 1920 × 1200 at the origin, the desk line at y = HZ
+  const cam = stage.querySelector('.dt-cam'), world = h('div', 'dt-world'), scr = h('div', 'dt-scr'), flash = h('div', 'dt-flash');
+  const mon = document.createElementNS(SVGN, 'svg');
+  [['class', K('dt-mon')], ['viewBox', '0 0 1920 1200'], ['width', '1920'], ['height', '1200'], ['aria-hidden', 'true']].forEach(([k, v]) => mon.setAttribute(k, v));
+  const LINES = [   // [path, draw start, draw end, ease]: each outline draws out from its centre, both halves together
+    ['M960 1366H3560', 1.35, 2.3, 'o'], ['M960 1366H-1640', 1.35, 2.3, 'o'],                                                          // horizon / desk line
+    ['M960 1236H1918A24 24 0 0 0 1942 1212V2A24 24 0 0 0 1918 -22H960', 1.6, 2.6, 'io'], ['M960 1236H2A24 24 0 0 1 -22 1212V2A24 24 0 0 1 2 -22H960', 1.6, 2.6, 'io'],   // frame
+    ['M960 1202H1910A12 12 0 0 0 1922 1190V10A12 12 0 0 0 1910 -2H960', 1.85, 2.7, 'io'], ['M960 1202H10A12 12 0 0 1 -2 1190V10A12 12 0 0 1 10 -2H960', 1.85, 2.7, 'io'],   // glass
+    ['M880 1236L862 1338', 2.1, 2.5, 'o'], ['M1040 1236L1058 1338', 2.1, 2.5, 'o'],                                                   // neck
+    ['M960 1338H1212A16 16 0 0 1 1228 1354V1366', 2.3, 2.85, 'o'], ['M960 1338H708A16 16 0 0 0 692 1354V1366', 2.3, 2.85, 'o']];      // foot
+  mon.innerHTML = `<defs><linearGradient id="dtDeskG" x1="0" y1="0" x2="0" y2="1"><stop offset="0" class="${K('dt-dk0')}"/><stop offset="1" class="${K('dt-dk1')}"/></linearGradient>
+      <radialGradient id="dtPoolG"><stop offset="0" class="${K('dt-pl0')}"/><stop offset="1" class="${K('dt-pl1')}"/></radialGradient></defs>
+    <rect class="${K('dt-desk')}" x="-1640" y="${HZ}" width="5200" height="900" fill="url(#dtDeskG)"/>
+    <ellipse class="${K('dt-pool')}" cx="960" cy="${HZ + 30}" rx="1300" ry="150" fill="url(#dtPoolG)"/>
+    <path class="${K('dt-bodyf')}" d="M2 -22H1918A24 24 0 0 1 1942 2V1212A24 24 0 0 1 1918 1236H2A24 24 0 0 1 -22 1212V2A24 24 0 0 1 2 -22ZM880 1236L862 1338H1058L1040 1236ZM708 1338H1212A16 16 0 0 1 1228 1354V1366H692V1354A16 16 0 0 1 708 1338Z"/>
+    <g class="${K('dt-ml')}">${LINES.map(l => `<path d="${l[0]}" pathLength="1"/>`).join('')}</g>
+    <circle class="${K('dt-dot')}" cx="960" cy="-9" r="4.5"/><circle class="${K('dt-led')}" cx="1898" cy="1219" r="4"/>`;
+  const lineEls = [...mon.querySelectorAll('.dt-ml path')], monFill = mon.querySelector('.dt-bodyf'), desk = mon.querySelector('.dt-desk'), pool = mon.querySelector('.dt-pool'), mdots = mon.querySelectorAll('.dt-dot,.dt-led');
+  scr.append(map, dash, flash);
+  const rings = [0, 1].map(() => h('div', 'dt-ring'));
+  world.append(mon, scr, ...rings); cam.append(world);
+  const accEl = root.querySelector('#dtAcc');
 
   // ════════ timeline: scroll picks the beat; each beat plays as a timed animation, forward or (faster) in reverse ════════
-  const BEATS = [1.3, 7.6, 10.2, 13.2, 17.2, 20.4, 22.0];          // the playhead time each beat plays up to
+  // 0 headline · 1 monitor draws, the Retention Map builds, the screen pulses · 2 map · 3 AI Beth · 4 account column ·
+  // 5 back out, the screen swipes to the dealer dashboard, which builds · 6 Total Contracts Sold · 7 distribution timeline · 8 services and reserves · 9 back out
+  const BEATS = [1.2, 7.4, 9.7, 12.7, 15.0, 19.2, 21.8, 24.2, 27.2, 28.6];
   const clamp = (v, a = 0, b = 1) => Math.min(b, Math.max(a, v)), seg = (T, a, b) => clamp((T - a) / (b - a));
   const eio = u => u < .5 ? 4 * u * u * u : 1 - (-2 * u + 2) ** 3 / 2, eout = u => 1 - (1 - u) ** 3;
   const back = u => { const c1 = 1.70158, c3 = c1 + 1; return 1 + c3 * (u - 1) ** 3 + c1 * (u - 1) ** 2; };
-  const W = () => stage.clientWidth, H = () => stage.clientHeight;
-  const fit = (box, kw = .66, kh = .62) => { const n = W() < 760; return Math.min(W() * (n ? .94 : kw) / box[0], H() * (n ? .55 : kh) / box[1]); };
-  // camera poses: focus point, scale, tilt
-  const pose = (f, s, r) => ({ f, s, r });
-  const P1 = { over: () => pose([960, 1300], fit([1920, 2533]) * 1.18, [50, 0, -30]), sold: () => pose([745, 797], fit([740, 380]), [22, -12, -6]), away: () => pose([960, 1266], fit([1920, 2533]) * .9, [56, 0, -24]) };
-  const P2c = { over: () => pose([960, 600], fit([1920, 1200], .78, .7), [30, 0, -12]), map: () => pose([1090, 560], fit([760, 860]), [24, -10, -6]),
-    chatTop: () => pose([541, 380], fit([420, 520]), [20, 12, 4]), chatBot: () => pose([541, 860], fit([420, 520]), [20, 12, 4]),
-    accTop: () => pose([1688, 330], fit([440, 430]), [22, -12, 5]), accBot: () => pose([1688, 760], fit([440, 520]), [22, -12, 5]), end: () => pose([960, 600], fit([1920, 1200], .8, .74), [14, 0, -4]) };
-  const mix = (A, B, u) => ({ f: [A.f[0] + (B.f[0] - A.f[0]) * u, A.f[1] + (B.f[1] - A.f[1]) * u], s: Math.exp(Math.log(A.s) + (Math.log(B.s) - Math.log(A.s)) * u) * (1 - .12 * Math.sin(Math.PI * u)), r: A.r.map((v, i) => v + (B.r[i] - v) * u) });
+  const W = () => stage.clientWidth, H = () => stage.clientHeight, narrow = () => W() < 760;
+  let NAV = 64; const readNav = () => { NAV = parseFloat(getComputedStyle(root).getPropertyValue('--navH')) || 64; }; readNav(); on(window, 'resize', readNav);
+  const view = () => { const top = NAV + 12, bot = narrow() ? 20 : 34; return { cx: W() / 2, cy: (top + H() - bot) / 2, w: W(), h: H() - top - bot }; };
+  // camera poses: a focus point in screen units and a scale (pixels per unit). The camera only pans and zooms; it never tilts
+  const wide = () => { const v = view(), s = Math.min(v.w * .92 / 1964, v.h * .97 / 1388); return { f: [960, 672 - (narrow() ? v.h * .07 / s : 0)], s }; };
+  const fitTo = (f, box) => () => { const v = view(), n = narrow(); return { f, s: Math.min(v.w * (n ? .94 : .84) / box[0], v.h * (n ? .6 : .86) / box[1]) }; };
+  const PA = { map: fitTo([1010, 480], [640, 560]), chatTop: fitTo([541, 400], [420, 540]), chatBot: fitTo([541, 860], [420, 560]), accTop: fitTo([1688, 318], [440, 400]), accBot: fitTo([1688, 845], [440, 680]) };
+  const PB = { sold: fitTo([745, 797], [760, 400]), dist: fitTo([1113, 848], [1500, 560]), serv: fitTo([1110, 824], [1500, 560]), res: fitTo([1112, 963], [1500, 400]) };
+  const same = (P, Q) => Math.abs(P.f[0] - Q.f[0]) < .5 && Math.abs(P.f[1] - Q.f[1]) < .5 && Math.abs(P.s - Q.s) < 1e-4;
+  const mix = (P, Q, u) => ({ f: [P.f[0] + (Q.f[0] - P.f[0]) * u, P.f[1] + (Q.f[1] - P.f[1]) * u],
+    s: Math.exp(Math.log(P.s) + (Math.log(Q.s) - Math.log(P.s)) * u) * (same(P, Q) ? 1 : 1 - .1 * Math.sin(Math.PI * u)) });   // a quick swoop out and back in on each move
   const track = (T, keys) => { if (T <= keys[0][0]) return keys[0][1](); for (let i = 1; i < keys.length; i++) if (T <= keys[i][0]) return mix(keys[i - 1][1](), keys[i][1](), eio(seg(T, keys[i - 1][0], keys[i][0]))); return keys[keys.length - 1][1](); };
-  const K1 = [[3.6, P1.over], [5.2, P1.sold], [7.6, P1.sold], [8.8, P1.away]];   // pulls back as it flies out
-  const K2 = [[9.6, P2c.over], [10.2, P2c.over], [11.3, P2c.map], [13.2, P2c.map], [14.3, P2c.chatTop], [15.6, P2c.chatTop], [16.9, P2c.chatBot], [17.2, P2c.chatBot], [18.3, P2c.accTop], [19.4, P2c.accTop], [20.3, P2c.accBot], [21.8, P2c.end]];
-  const css = (P, pre = '') => { const t = now / 1000, d = reduced ? 0 : 1;
-    return `${pre} rotateX(${(P.r[0] + .7 * Math.sin(t * .5) * d).toFixed(3)}deg) rotateY(${(P.r[1] + 1 * Math.sin(t * .37) * d).toFixed(3)}deg) rotateZ(${(P.r[2] + .4 * Math.sin(t * .29) * d).toFixed(3)}deg) scale(${P.s.toFixed(4)}) translate(${(-P.f[0]).toFixed(1)}px,${(-P.f[1]).toFixed(1)}px)`; };
+  const numAt = (T, keys) => { if (T <= keys[0][0]) return keys[0][1]; for (let i = 1; i < keys.length; i++) if (T <= keys[i][0]) return keys[i - 1][1] + (keys[i][1] - keys[i - 1][1]) * eio(seg(T, keys[i - 1][0], keys[i][0])); return keys[keys.length - 1][1]; };
+  const KC = [[7.5, wide], [8.2, PA.map], [9.9, PA.map], [10.6, PA.chatTop], [11.3, PA.chatTop], [12.3, PA.chatBot], [12.8, PA.chatBot], [13.5, PA.accTop], [13.9, PA.accTop], [14.6, PA.accBot], [15.0, PA.accBot], [15.8, wide],
+    [19.3, wide], [20.0, PB.sold], [21.9, PB.sold], [22.6, PB.dist], [24.3, PB.dist], [25.0, PB.serv], [25.8, PB.serv], [26.5, PB.res], [27.3, PB.res], [28.4, wide]];
+  const KS = [[21.9, 0], [22.6, 420], [24.3, 420], [25.0, 1000], [25.8, 1000], [26.5, 1333], [27.3, 1333], [28.4, 0]];   // the dealer dashboard scrolls inside the screen
   const headEl = root.querySelector('#dtHead'), spot = root.querySelector('#dtSpot');
   let now = 0, T = 0, target = 0, flags = {};
   const flag = (k, on, fOn, fOff) => { if (on && !flags[k]) { flags[k] = 1; fOn && fOn(); } else if (!on && flags[k]) { flags[k] = 0; fOff && fOff(); } };
   const setGo = (cd, on) => { cd.el.classList.toggle('dt-reset', !on); cd.el.classList.toggle('go', on); if (on) { void cd.el.offsetWidth; } };
   const lit = (el, u, y = 14) => { el.style.opacity = u.toFixed(3); el.style.transform = u >= 1 ? '' : `translateY(${((1 - u) * y).toFixed(1)}px)`; };
+  // a component arriving on the screen: slides in from its own side with a small overshoot
+  const enter = (el, u, dx = 0, dy = 0, s0 = 1) => { if (u >= 1) { el.style.opacity = ''; el.style.transform = ''; return; }
+    const e = back(clamp(u)); el.style.opacity = clamp(u * 1.8).toFixed(3);
+    el.style.transform = `translate(${(dx * (1 - e)).toFixed(1)}px,${(dy * (1 - e)).toFixed(1)}px) scale(${(s0 + (1 - s0) * Math.min(1, e)).toFixed(4)})`; };
+  lineEls.forEach(l => { l.style.strokeDasharray = '1 1'; });
   Object.values(cards).forEach(cd => { if (cd.el !== cards.sold.el) setGo(cd, false); });
+  const B_ORDER = ['side', 'top', 'filt', 'pol', 'feat', 'logo', 'chat', 'sold', 'status', 'dist', 'sdist', 'sred', 'res', 'app', 'rep'];
+  const usd = v => '$' + fmt(v, 2);
   const render = () => {
-    // headline
-    { const a = eout(seg(T, .05, 1.1)), b = eio(seg(T, 1.35, 2.1)); headEl.style.opacity = (a * (1 - b)).toFixed(3);
-      headEl.style.transform = `translateY(${((1 - a) * 30 - b * 60).toFixed(1)}px) scale(${(.96 + .04 * a).toFixed(3)})`; }
-    // spotlight: up while page 1 rises, eases off for the fly-out, a softer pool under the map
-    spot.style.opacity = (Math.min(1, seg(T, 1.4, 2.4)) * (1 - .65 * seg(T, 7.6, 8.8))).toFixed(3);
-    // page 1: rises from below as line art, fills in, then the camera pushes into Total Contracts Sold
-    const show1 = T < 8.9; dash.style.visibility = show1 ? 'visible' : 'hidden';
-    if (show1) {
-      const rise = eout(seg(T, 1.5, 3.3)), fly = eio(seg(T, 7.6, 8.8)), P = track(T, K1);
-      const pre = `translate3d(${(-fly * W() * .25).toFixed(1)}px, ${((1 - rise) * H() * 1.05 - fly * H() * .95).toFixed(1)}px, ${(fly * -900).toFixed(1)}px) rotateX(${(fly * 26).toFixed(2)}deg) rotateZ(${(fly * -12).toFixed(2)}deg)`;   // recedes up and away
-      dash.style.transform = css(P, pre); dash.style.opacity = (1 - seg(T, 8.2, 8.8)).toFixed(3);
-      strokes.forEach(s => { const u = eio(seg(T, 1.7 + s.d * 1.6, 2.5 + s.d * 1.6)); s.e.style.strokeDashoffset = (s.L * (1 - u)).toFixed(1); });
-      outline.style.opacity = (1 - .85 * seg(T, 3.7, 4.6)).toFixed(3);
-      const fill = seg(T, 3.0, 4.0); dash.querySelector('.dt-bg').style.opacity = eout(fill).toFixed(3);
-      Object.values(cards).forEach(cd => { const d = clamp(Math.hypot(cd.x + cd.w / 2 - 960, cd.y + cd.h / 2 - 1266) / 1500); lit(cd.el, eout(seg(T, 3.0 + d * .5, 3.7 + d * .5)), 18); });
-      flag('fill', T >= 3.6, () => Object.values(cards).forEach(cd => cd.el !== cards.sold.el && setGo(cd, true)), () => Object.values(cards).forEach(cd => cd.el !== cards.sold.el && setGo(cd, false)));
-      // the Total Contracts Sold ring and counts follow the playhead directly, so they also rewind
-      const S = cards.sold; S.el.classList.add('go', 'dt-pure');
-      S.el.querySelectorAll('.dt-seg').forEach((e, i) => { const u = eout(seg(T, 4.7 + i * .13, 5.7 + i * .13)); e.style.strokeDasharray = `${(parseFloat(e.style.getPropertyValue('--len')) * u).toFixed(1)}px 2000px`; });
-      const uc = eout(seg(T, 4.6, 6.0)); S.num.textContent = int(4256 * uc); S.rows.forEach((r, i) => { const v = eout(seg(T, 4.9 + i * .09, 5.8 + i * .09)); r.va.textContent = pct(r.a * v); r.vb.textContent = int(r.b * v); lit(r.va.parentNode, Math.min(1, v * 3), 8); });
-      S.el.classList.toggle('dt-hero', T > 4.2);
+    const v = view(), CP = T < 7.5 ? wide() : track(T, KC);
+    world.style.transform = `translate(${(v.cx - CP.f[0] * CP.s).toFixed(2)}px,${(v.cy - CP.f[1] * CP.s).toFixed(2)}px) scale(${CP.s.toFixed(5)})`;
+    mon.style.setProperty('--sw', (1.3 / CP.s).toFixed(3)); world.style.setProperty('--rw', (2.2 / CP.s).toFixed(3));
+    // headline: where there's room above the monitor (phones, tall windows) it settles there; otherwise it clears off as the monitor draws
+    { const a = eout(seg(T, .05, 1.1)), W0 = wide(), yTop = v.cy + (-22 - W0.f[1]) * W0.s, keep = yTop - NAV > 150, m = eio(seg(T, 1.25, 1.95));
+      const gone = keep ? eio(seg(T, 7.35, 7.75)) : m, ty = keep ? m * ((NAV + yTop) / 2 - H() / 2) : -m * 70;
+      headEl.style.opacity = (a * (1 - gone)).toFixed(3);
+      headEl.style.transform = `translateY(${((1 - a) * 30 + ty).toFixed(1)}px) scale(${((.96 + .04 * a) * (keep ? 1 - .22 * m : 1)).toFixed(3)})`; }
+    // the monitor draws itself in hairline, then fills
+    lineEls.forEach((l, i) => { const [, a, b, e] = LINES[i], u0 = seg(T, a, b), u = e === 'o' ? eout(u0) : eio(u0); l.style.strokeDashoffset = (1 - u).toFixed(4); l.style.opacity = u > 0 ? '' : 0; });
+    monFill.style.opacity = seg(T, 2.5, 3.0).toFixed(3); desk.style.opacity = seg(T, 2.0, 3.0).toFixed(3); mdots.forEach(d => { d.style.opacity = seg(T, 2.6, 2.9).toFixed(3); });
+    scr.style.opacity = seg(T, 2.55, 2.95).toFixed(3);
+    // the pulse once the Retention Map is complete: the screen flashes, the frame lights, two rings of light spread off the monitor
+    const hot = seg(T, 5.95, 6.1) * (1 - seg(T, 6.45, 7.4));
+    mon.style.setProperty('--hot', hot.toFixed(3));
+    flash.style.opacity = (seg(T, 5.98, 6.12) * (1 - eout(seg(T, 6.12, 7.0)))).toFixed(3);
+    rings.forEach((r, i) => { const u = seg(T, 6.02 + i * .28, 7.2 + i * .28), e = eout(u), d = 170 * e;
+      r.style.opacity = u > 0 && u < 1 ? ((1 - u) * .95).toFixed(3) : 0; r.style.transform = `scale(${(1 + 2 * d / 1964).toFixed(4)},${(1 + 2 * d / 1258).toFixed(4)})`; });
+    pool.style.opacity = clamp(.35 * seg(T, 3.0, 3.6) + .65 * hot).toFixed(3);
+    spot.style.opacity = clamp(.45 * seg(T, 1.3, 2.4) + .55 * hot).toFixed(3);
+    // the screen swipes from the Retention Map to the dealer dashboard, which scrolls inside the screen later on
+    const sw = eio(seg(T, 15.85, 16.45)), sy = numAt(T, KS);
+    map.style.visibility = sw < 1 ? 'visible' : 'hidden'; dash.style.visibility = sw > 0 ? 'visible' : 'hidden';
+    map.style.transform = sw > 0 ? `translateX(${(-1920 * sw).toFixed(1)}px)` : '';
+    dash.style.transform = `translate(${(1920 * (1 - sw)).toFixed(1)}px,${(-sy).toFixed(1)}px)`;
+    // ── page A: the Retention Map builds onto the screen one component at a time, each with its own entrance
+    if (sw < 1) {
+      map.querySelector('.dt-bg2').style.opacity = seg(T, 2.95, 3.3).toFixed(3);
+      enter(pn.side.el, seg(T, 3.3, 3.8), -70, 0); enter(pn.head.el, seg(T, 3.5, 4.0), 0, -60);
+      enter(pn.map.el, seg(T, 3.75, 4.3), 0, 40, .96); enter(pn.chat.el, seg(T, 4.05, 4.6), 0, 60);
+      enter(pn.acct.el, seg(T, 4.35, 4.9), 80, 0); enter(pn.prod.el, seg(T, 4.6, 5.15), 80, 0); enter(pn.app2.el, seg(T, 4.85, 5.4), 80, 0);
+      // pins pop outward from downtown Mobile as the map lands, and ripple again when the camera arrives
+      pinEls.forEach(p => { const u = seg(T, 4.0 + p.t0 * .7, 4.45 + p.t0 * .7), w = Math.sin(Math.PI * seg(T, 8.1 + p.t0 * .35, 8.45 + p.t0 * .35));
+        p.e.style.transform = `translate(-50%,-50%) scale(${((u <= 0 ? 0 : back(u)) * (1 + .45 * w)).toFixed(3)})`; p.e.classList.toggle('ring', (u > 0 && u < 1) || w > .05); });
+      accEl.textContent = `${int(1064 * eout(seg(T, 4.0, 5.8)))} accounts`;
+      // Beth greets as the chat lands; the conversation carries on when the camera reaches it
+      lit(chat.a1, seg(T, 4.45, 4.7)); lit(chat.b1, eout(seg(T, 4.45, 4.8)));
+      chat.t1.textContent = chat.greet.slice(0, Math.round(chat.greet.length * seg(T, 4.6, 5.6)));
+      { const u = eout(seg(T, 10.6, 10.9)); chat.u.style.opacity = u.toFixed(3); chat.u.style.transform = `translateX(${((1 - u) * 30).toFixed(1)}px)`; }
+      chat.typing.style.opacity = (seg(T, 11.0, 11.1) * (1 - seg(T, 11.5, 11.6))).toFixed(3);
+      lit(chat.a2, seg(T, 11.0, 11.2)); lit(chat.b2, eout(seg(T, 11.55, 11.85)));
+      chat.rows.forEach((r, i) => { lit(r.r, eout(seg(T, 11.75 + i * .08, 12.05 + i * .08)), 6); r.b.textContent = int(r.v * eout(seg(T, 11.75 + i * .08, 12.35 + i * .08))); });
+      lit(chat.act, eout(seg(T, 12.05, 12.35))); chat.chips.forEach((e, i) => lit(e, eout(seg(T, 12.25 + i * .07, 12.55 + i * .07)), 8));
+      // the account column counts up as it lands
+      acc.arcs.forEach((a, i) => { const u = eout(seg(T, 4.6 + i * .2, 5.4 + i * .2)); a.e.setAttribute('stroke-dasharray', `${(a.len * u).toFixed(1)} ${a.L}`); });
+      acc.num.textContent = int(1064 * eout(seg(T, 4.6, 5.8)));
+      acc.leg.forEach((l, i) => { lit(l.e, eout(seg(T, 4.8 + i * .12, 5.2 + i * .12)), 8); l.b.textContent = int(l.v * eout(seg(T, 4.8 + i * .12, 5.6 + i * .12))); });
+      acc.prod.forEach((r, i) => { lit(r.e, eout(seg(T, 4.9 + i * .07, 5.3 + i * .07)), 8); if (r.n) r.b.textContent = int(r.n * eout(seg(T, 5.0 + i * .07, 5.9))); });
+      acc.app.forEach((a, i) => { lit(a.e, eout(seg(T, 5.15 + i * .1, 5.55 + i * .1)), 8); a.b.textContent = int(a.v * eout(seg(T, 5.15 + i * .1, 5.9))); });
+      const fA = T < 7.9 || T > 15.3 ? null : T < 9.95 ? ['map'] : T < 12.75 ? ['chat'] : ['acct', 'prod', 'app2'];
+      map.classList.toggle('touring', !!fA); Object.entries(pn).forEach(([k, p]) => p.el.classList.toggle('on', !!fA && fA.includes(k)));
     }
-    // page 2: lands, then the camera visits the map, the chat and the account column
-    const show2 = T > 8.0; map.style.visibility = show2 ? 'visible' : 'hidden';
-    if (show2) {
-      const land = eout(seg(T, 8.3, 9.6)), P = track(T, K2);
-      const pre = `translate3d(${((1 - land) * W() * .35).toFixed(1)}px, ${((1 - land) * H() * .9).toFixed(1)}px, ${((1 - land) * -400).toFixed(1)}px) rotateX(${((1 - land) * -16).toFixed(2)}deg) rotateZ(${((1 - land) * 10).toFixed(2)}deg)`;
-      map.style.transform = css(P, pre); map.style.opacity = seg(T, 8.2, 8.7).toFixed(3);
-      Object.values(pn).forEach((p, i) => lit(p.el, eout(seg(T, 8.6 + i * .09, 9.4 + i * .09)), 30));
-      map.querySelector('.dt-bg2').style.opacity = seg(T, 8.3, 9.0).toFixed(3);
-      // pins pop outward from downtown Mobile
-      pinEls.forEach(p => { const u = seg(T, 10.9 + p.t0, 11.35 + p.t0); p.e.style.transform = `translate(-50%,-50%) scale(${(u <= 0 ? 0 : back(u)).toFixed(3)})`; p.e.classList.toggle('ring', u > 0 && u < 1); });
-      root.querySelector('#dtAcc').textContent = `${int(1064 * eout(seg(T, 10.9, 12.6)))} accounts`;
-      // the chat writes itself
-      lit(chat.a1, seg(T, 13.9, 14.2)); lit(chat.b1, eout(seg(T, 13.9, 14.3)));
-      chat.t1.textContent = chat.greet.slice(0, Math.round(chat.greet.length * seg(T, 14.1, 15.0)));
-      { const u = eout(seg(T, 15.1, 15.4)); chat.u.style.opacity = u.toFixed(3); chat.u.style.transform = `translateX(${((1 - u) * 30).toFixed(1)}px)`; }
-      chat.typing.style.opacity = (seg(T, 15.5, 15.6) * (1 - seg(T, 16.05, 16.15))).toFixed(3);
-      lit(chat.a2, seg(T, 15.5, 15.7)); lit(chat.b2, eout(seg(T, 16.1, 16.4)));
-      chat.rows.forEach((r, i) => { lit(r.r, eout(seg(T, 16.3 + i * .08, 16.6 + i * .08)), 6); r.b.textContent = int(r.v * eout(seg(T, 16.3 + i * .08, 16.9 + i * .08))); });
-      lit(chat.act, eout(seg(T, 16.6, 16.9))); chat.chips.forEach((e, i) => lit(e, eout(seg(T, 16.8 + i * .07, 17.1 + i * .07)), 8));
-      // account summary
-      acc.arcs.forEach((a, i) => { const u = eout(seg(T, 18.2 + i * .2, 19.0 + i * .2)); a.e.setAttribute('stroke-dasharray', `${(a.len * u).toFixed(1)} ${a.L}`); });
-      acc.num.textContent = int(1064 * eout(seg(T, 18.2, 19.4)));
-      acc.leg.forEach((l, i) => { lit(l.e, eout(seg(T, 18.5 + i * .12, 18.9 + i * .12)), 8); l.b.textContent = int(l.v * eout(seg(T, 18.5 + i * .12, 19.3 + i * .12))); });
-      acc.prod.forEach((r, i) => { lit(r.e, eout(seg(T, 19.2 + i * .08, 19.6 + i * .08)), 8); if (r.n) r.b.textContent = int(r.n * eout(seg(T, 19.3 + i * .08, 20.1))); });
-      acc.app.forEach((a, i) => { lit(a.e, eout(seg(T, 19.9 + i * .1, 20.3 + i * .1)), 8); a.b.textContent = int(a.v * eout(seg(T, 19.9 + i * .1, 20.6))); });
-      // depth of field on page 2: the area being visited stays sharp
-      const focus = T < 10.6 || T > 20.6 ? null : T < 13.5 ? ['map'] : T < 17.5 ? ['chat'] : ['acct', 'prod', 'app2'];
-      map.classList.toggle('touring', !!focus); Object.entries(pn).forEach(([k, p]) => p.el.classList.toggle('on', !!focus && focus.includes(k)));
+    // ── page B: the dealer dashboard arrives, builds card by card, then the camera visits its charts
+    if (sw > 0) {
+      B_ORDER.forEach((k, i) => { const t0 = 16.45 + Math.min(i, 9) * .14 + (i > 9 ? .1 : 0), u = seg(T, t0, t0 + .5);
+        if (k === 'side') enter(cards[k].el, u, -70, 0); else if (k === 'top') enter(cards[k].el, u, 0, -60); else enter(cards[k].el, u, 0, 50); });
+      const goSet = ks => on => ks.forEach(k => setGo(cards[k], on));
+      const g1 = ['side', 'top', 'filt', 'pol', 'feat', 'logo', 'chat', 'status'], g2 = ['dist'], g3 = ['sdist', 'sred'], g4 = ['res', 'app', 'rep'];
+      flag('b1', T >= 17.9, () => goSet(g1)(true), () => goSet(g1)(false)); flag('b2', T >= 22.35, () => goSet(g2)(true), () => goSet(g2)(false));
+      flag('b3', T >= 24.75, () => goSet(g3)(true), () => goSet(g3)(false)); flag('b4', T >= 26.25, () => goSet(g4)(true), () => goSet(g4)(false));
+      { const St = cards.status, u = eout(seg(T, 17.9, 19.0)); St.num.textContent = int(4256 * u); St.rows.forEach((r, i) => { const w = eout(seg(T, 18.0 + i * .09, 18.9 + i * .09)); r.va.textContent = pct(r.a * w); r.vb.textContent = int(r.b * w); }); }
+      // Total Contracts Sold: its ring and counts follow the playhead directly, so they also rewind
+      const S = cards.sold; S.el.classList.add('go', 'dt-pure');
+      S.el.querySelectorAll('.dt-seg').forEach((e, i) => { const u = eout(seg(T, 20.0 + i * .13, 21.0 + i * .13)); e.style.strokeDasharray = `${(parseFloat(e.style.getPropertyValue('--len')) * u).toFixed(1)}px 2000px`; });
+      { const uc = eout(seg(T, 19.9, 21.3)); S.num.textContent = int(4256 * uc); S.rows.forEach((r, i) => { const w = eout(seg(T, 20.2 + i * .09, 21.1 + i * .09)); r.va.textContent = pct(r.a * w); r.vb.textContent = int(r.b * w); lit(r.va.parentNode, Math.min(1, w * 3), 8); }); }
+      S.el.classList.toggle('dt-hero', T > 19.6 && T < 22.0);
+      { const R2 = cards.res, u = eout(seg(T, 26.25, 27.2)); R2.num.textContent = usd(1076310 * u); R2.rows.forEach((r, i) => { const w = eout(seg(T, 26.35 + i * .09, 27.1 + i * .09)); r.va.textContent = int(r.a * w); r.vb.textContent = usd(r.b * w); }); }
+      const fB = T < 19.7 || T > 27.6 ? null : T < 22.0 ? ['sold'] : T < 24.4 ? ['dist'] : T < 25.9 ? ['sdist', 'sred'] : ['res', 'app', 'rep'];
+      dash.classList.toggle('touring', !!fB); Object.entries(cards).forEach(([k, cd]) => cd.el.classList.toggle('on', !!fB && fB.includes(k)));
     }
   };
-  // beat from scroll; the playhead runs toward it in real time (rewinds faster); reduced motion jumps straight there
-  const beatTarget = () => { const r = sec.getBoundingClientRect(), span = Math.max(1, r.height - innerHeight);
-    if (r.top > innerHeight * .35) return 0; const p = clamp(-r.top / span); return BEATS[Math.min(BEATS.length - 1, Math.floor(p * BEATS.length))]; };
-  let last = 0, ema = 16, slow = 0;
+  // scroll drives the sequence: the stage is sticky, and how far you are through the section picks the playhead.
+  // Nothing moves the page or blocks scrolling; the playhead eases toward the scroll position (and rewinds when you scroll back up).
+  const END = 28.6, HEAD = .04;   // the first few % of the scroll is the headline alone
+  let last = 0;
   const loop = t => { if (dead) return; const dt = last ? Math.min(.1, (t - last) / 1000) : 0; last = t; now = t;
     const r = sec.getBoundingClientRect(), vis = r.bottom > 0 && r.top < innerHeight;
-    if (vis) { target = beatTarget();
-      if (reduced) T = target; else if (T < target) T = Math.min(target, T + dt * (target - T > 4 ? 3 : 1.6)); else if (T > target) T = Math.max(target, T - dt * 3.5);
+    if (vis) {
+      const span = Math.max(1, r.height - innerHeight), p = Math.min(1, Math.max(0, (-r.top / span - HEAD) / (.97 - HEAD)));
+      const target = p * END;
+      if (reduced) T = target; else T += Math.max(-dt * 8, Math.min(dt * 8, (target - T) * Math.min(1, dt * 5)));
       render();
-      if (map.classList.contains('touring')) { ema += (dt * 1000 - ema) * .1; slow = ema > 28 ? slow + 1 : 0; if (slow > 45) map.classList.add('lite'); } }
+    }
     raf = requestAnimationFrame(loop); };
   raf = requestAnimationFrame(loop);
 
@@ -411,11 +454,13 @@ export function initDashTour(root: HTMLElement): () => void {
     if (dead) return;
     dead = true;
     cancelAnimationFrame(raf);
+    offs.forEach((f) => f());
     // timers started by the cards' play() hooks (typing, button presses, the sidebar pill)
     Object.values(cards).forEach(cd => cd.anims.forEach(a => { if (typeof a === 'number') clearTimeout(a); }));
     if (cards.side && cards.side.stop) cards.side.stop();
-    // hand the containers back empty, exactly as React rendered them
+    // hand the containers back empty and in their React-rendered place, exactly as React rendered them
     dash.replaceChildren(); map.replaceChildren();
+    cam.replaceChildren(dash, map);
     dash.style.cssText = ''; map.style.cssText = ''; headEl.style.cssText = ''; spot.style.cssText = '';
     map.classList.remove('touring', 'lite');
   };

@@ -1,5 +1,5 @@
 /**
- * Tailwind utilities for the dashboard tour. The dealer dashboard / Retention Map are built by dashTour.ts out of
+ * Tailwind utilities for the dashboard tour (v2: monitor + screen). The dealer dashboard / Retention Map are built by dashTour.ts out of
  * absolutely positioned Figma boxes, so every legacy `.dt-*` class maps to a literal utility string here.
  *
  * K('dt-btn dt-orange') expands each legacy token to its utilities and ALSO keeps the token itself as a hook class:
@@ -15,7 +15,7 @@ export const DASH =
   "[font-family:'Avenir_Next','Avenir','Nunito_Sans',system-ui,sans-serif] " +
   "[&>div]:absolute [&>div]:transition-[filter,box-shadow] [&>div]:duration-[.6s] [&>div]:ease-[ease] " +
   // while the camera visits one card the others blur back
-  "[&.touring>div:not(.on):not(.dt-bg)]:[filter:blur(2.5px)_opacity(.45)] " +
+  "[&.touring>div:not(.on):not(.dt-bg)]:[filter:opacity(.42)] " +
   "[&.lite.touring>div:not(.on):not(.dt-bg)]:[filter:opacity(.35)] " +
   "max-[759px]:[&.touring>div:not(.on):not(.dt-bg)]:[filter:opacity(.32)] " +
   "[&.touring>.dt-c.on]:shadow-[0_0_0_2px_rgba(0,184,255,.35),0_28px_70px_-24px_rgba(0,85,120,.4)]";
@@ -35,10 +35,36 @@ const S: Record<string, string> = {
   "dt-top": "bg-white [&>*]:absolute",
   "dt-mapc": "overflow-hidden rounded-[20px]!",
   "dt-chat": "rounded-2xl! shadow-[0_10px_30px_rgba(0,55,76,.12)]!",
-  "dt-outline":
-    "absolute left-0 top-0 pointer-events-none overflow-visible fill-none stroke-(--ink) stroke-[4.5] " +
-    "[stroke-linecap:round] [stroke-linejoin:round] " +
-    "[filter:drop-shadow(0_0_10px_color-mix(in_srgb,var(--accent)_45%,transparent))]",
+  // ───────── monitor (v2): a flat line-art desktop screen on a desk line; both dashboard pages play inside its screen
+  "dt-world": "absolute left-0 top-0 w-[1920px] h-[1200px] origin-[0_0]",
+  "dt-mon": "absolute left-0 top-0 overflow-visible pointer-events-none",
+  "dt-ml":
+    "[&_path]:fill-none [&_path]:[stroke:color-mix(in_srgb,var(--accent)_calc(var(--hot,0)*100%),var(--ink))] " +
+    "[&_path]:[stroke-opacity:calc(.55_+_.45_*_var(--hot,0))] [&_path]:[stroke-width:calc(var(--sw,2)*1px)] " +
+    "[&_path]:[stroke-linecap:round] [&_path]:[stroke-linejoin:round] " +
+    "[&_path:nth-child(5)]:[stroke-opacity:calc(.3_+_.7_*_var(--hot,0))] [&_path:nth-child(6)]:[stroke-opacity:calc(.3_+_.7_*_var(--hot,0))] " +
+    "[&_path:nth-child(1)]:[stroke-opacity:.45] [&_path:nth-child(2)]:[stroke-opacity:.45]",
+  "dt-bodyf": "[fill:color-mix(in_srgb,var(--ink)_7%,var(--bg))] opacity-0",
+  "dt-desk": "opacity-0",
+  "dt-dk0": "[stop-color:var(--ink)] [stop-opacity:.07]",
+  "dt-dk1": "[stop-color:var(--ink)] [stop-opacity:0]",
+  "dt-pool": "opacity-0",
+  "dt-pl0": "[stop-color:var(--accent)] [stop-opacity:calc(.3_+_.2_*_var(--is-dark))]",
+  "dt-pl1": "[stop-color:var(--accent)] [stop-opacity:0]",
+  "dt-dot": "[fill:color-mix(in_srgb,var(--ink)_40%,var(--bg))] opacity-0",
+  "dt-led": "fill-(--accent) opacity-0",
+  "dt-scr":
+    "absolute left-0 top-0 w-[1920px] h-[1200px] rounded-xl overflow-hidden opacity-0 " +
+    "bg-[radial-gradient(ellipse_80%_70%_at_30%_20%,#0f3340,#05161c_70%)] " +
+    "[&>.dt-dash]:left-0 [&>.dt-dash]:top-0 [&_.dt-bg]:rounded-none! [&_.dt-bg]:shadow-none!",
+  "dt-flash":
+    "absolute inset-0 pointer-events-none opacity-0 " +
+    "bg-[radial-gradient(ellipse_75%_70%_at_50%_50%,rgba(255,255,255,.5),rgba(0,184,255,.3)_55%,rgba(0,184,255,.7))] " +
+    "shadow-[inset_0_0_160px_40px_rgba(0,184,255,.85)]",
+  "dt-ring":
+    "absolute -left-[22px] -top-[22px] w-[1964px] h-[1258px] rounded-[26px] pointer-events-none opacity-0 " +
+    "[border:calc(var(--rw,2)*1px)_solid_var(--accent)] " +
+    "[box-shadow:0_0_calc(var(--rw,2)*16px)_color-mix(in_srgb,var(--accent)_75%,transparent),inset_0_0_calc(var(--rw,2)*10px)_color-mix(in_srgb,var(--accent)_50%,transparent)]",
   "dt-base": "left-0 top-0",
 
   // ───────── sidebar

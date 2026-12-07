@@ -56,7 +56,8 @@ const styles = {
     "[transition:opacity_.6s_ease_calc(.3s_+_var(--i)_*_.08s),translate_.7s_ease_calc(.3s_+_var(--i)_*_.08s),border-color_.3s,scale_.6s_cubic-bezier(.3,1.35,.5,1),box-shadow_.5s_ease]",
     "[#lounge.in_&]:opacity-100 [#lounge.in_&]:translate-y-0",
     "max-[759px]:min-h-0! max-[759px]:rounded-[20px]! max-[759px]:px-[14px]! max-[759px]:pt-[14px]! max-[759px]:pb-4!",
-    "max-[759px]:[&_.dnum]:block! max-[759px]:[&_p]:block! max-[759px]:[&_p]:text-xs",
+    // kiosk cards carry no card numbers
+    "[&_.dnum]:hidden! max-[759px]:[&_p]:block! max-[759px]:[&_p]:text-xs",
     "max-[759px]:[&_.ac-art]:block! max-[759px]:[&_.ac-art]:h-12 max-[759px]:[&_.ac-art]:mt-2 max-[759px]:[&_.ac-art]:mb-[10px]",
     "max-[759px]:[&_h3]:mt-auto max-[759px]:[&_h3]:mb-1 max-[759px]:[&_h3]:text-sm",
   ].join(" "),

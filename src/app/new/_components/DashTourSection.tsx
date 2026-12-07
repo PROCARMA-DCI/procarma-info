@@ -3,7 +3,7 @@ import { DASH } from "../_engine/dashTourStyles";
 
 /** #dtDash / #dtMap are built by the engine (dashboard + Retention Map line art); React renders them empty. */
 export const DashTourSection = ({ dashTour }: { dashTour: DashTourContent }) => (
-  <section id="dashTour" aria-label={dashTour.sectionLabel} className="relative h-[800vh]">
+  <section id="dashTour" aria-label={dashTour.sectionLabel} className="relative h-[900vh]">
     <div
       id="dtStage"
       className="stage dt-stage sticky top-0 h-screen overflow-hidden bg-(--bg) pointer-events-auto"
@@ -18,7 +18,7 @@ export const DashTourSection = ({ dashTour }: { dashTour: DashTourContent }) => 
           "radial-gradient(ellipse_40%_16%_at_50%_88%,color-mix(in_srgb,var(--accent)_calc(10%+8%*var(--is-dark)),transparent),transparent_70%)]"
         }
       />
-      <div className="dt-cam absolute inset-0 [perspective:2000px] overflow-hidden">
+      <div className="dt-cam absolute inset-0 overflow-hidden">
         <div className={`dt-dash ${DASH}`} id="dtDash" aria-hidden="true" />
         <div className={`dt-dash dt-rm ${DASH}`} id="dtMap" aria-hidden="true" />
       </div>
