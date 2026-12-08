@@ -185,7 +185,7 @@ let lcbTk;
  const lcBar = $('lcBar'), lcbTape = lcBar.querySelector('.lcb-tape'), lcbWin = lcBar.querySelector('.lcb-win'), lcbFill = lcBar.querySelector('.lcb-fill'), lcbCur = lcBar.querySelector('.lcb-cursor'), lcbPts = [...lcBar.querySelectorAll('.lcb-pts li')];
  lcbTk = lcBar.querySelector('.lcb-tk');
 // Tailwind classes for the nodes this file creates (ticks) and swaps (the ticker chip); `.on` / `.in-*` states are toggled below
-const TK_BASE = 'lcb-tk absolute inset-0 grid place-items-center font-semibold text-[11px] leading-none tracking-[.04em] text-(--accent) whitespace-nowrap font-(family-name:--font-body)';
+const TK_BASE = 'lcb-tk absolute inset-0 grid place-items-center font-semibold text-[11px] leading-none tracking-[.04em] text-(--accent) whitespace-nowrap font-[family-name:var(--font-body)]';
 const TK_ANIM = { 'in-up': 'animate-[lcbInUp_.55s_cubic-bezier(.3,1.6,.5,1)_both]', 'in-dn': 'animate-[lcbInDn_.55s_cubic-bezier(.3,1.6,.5,1)_both]', 'out-up': 'animate-[lcbOutUp_.35s_ease-in_both]', 'out-dn': 'animate-[lcbOutDn_.35s_ease-in_both]' };
 const TICK_BASE = 'lcb-tick absolute bottom-0 -ml-[.75px] origin-bottom scale-y-[.7] rounded-[1px] bg-[color-mix(in_srgb,var(--ink)_24%,transparent)] [transition:scale_.5s_cubic-bezier(.3,2,.45,1),background_.25s_ease] [&.on]:scale-y-[1.2] [&.on]:bg-(--accent)';
 const TICK_SIZE = { plain: 'h-1 w-[1.5px]', mid: 'h-[7px] w-[1.5px]', num: 'h-2 w-[7px] -ml-[3.5px] rounded-none [clip-path:var(--hex)]' };

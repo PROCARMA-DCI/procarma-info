@@ -46,7 +46,7 @@ const styles = {
     "ac-art mb-4 mt-[14px] block h-[72px] w-full",
     "[@media(hover:hover)]:[transition:filter_.4s_ease] [@media(hover:hover)]:group-hover/ac:brightness-[1.18]",
   ),
-  title: "mb-[6px] mt-auto font-(family-name:--font-head) text-[length:clamp(15px,1.15vw,18px)] font-medium leading-[1.2]",
+  title: "mb-[6px] mt-auto font-[family-name:var(--font-head)] text-[length:clamp(15px,1.15vw,18px)] font-medium leading-[1.2]",
   body: "m-0 text-[13px] leading-[1.45] text-(--ink-2)",
 };
 

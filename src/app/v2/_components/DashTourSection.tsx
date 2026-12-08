@@ -26,7 +26,7 @@ export const DashTourSection = ({ dashTour }: { dashTour: DashTourContent }) => 
         id="dtHead"
         className="dt-head absolute inset-0 grid place-items-center z-[3] pointer-events-none px-6 text-center"
       >
-        <h2 className="m-0 max-w-[14ch] font-(family-name:--font-head) text-[length:clamp(36px,5.6vw,84px)] font-medium leading-[1.04] tracking-[-.02em] text-(--ink)">
+        <h2 className="m-0 max-w-[14ch] font-[family-name:var(--font-head)] text-[length:clamp(36px,5.6vw,84px)] font-medium leading-[1.04] tracking-[-.02em] text-(--ink)">
           {dashTour.heading}
         </h2>
       </div>

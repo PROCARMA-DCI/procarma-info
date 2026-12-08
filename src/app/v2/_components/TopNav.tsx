@@ -35,7 +35,7 @@ const styles = {
     "nav-right flex items-center justify-self-end gap-3.5 max-[480px]:gap-2.5",
   cta: cn(
     "nav-cta group/btn inline-flex h-10 items-center gap-2 whitespace-nowrap rounded-[10px] bg-(--accent) px-[18px] text-[14px] leading-none font-semibold no-underline",
-    "font-(family-name:--font-body) text-(--on-accent)",
+    "font-[family-name:var(--font-body)] text-(--on-accent)",
     "shadow-[0_0_0_1px_color-mix(in_srgb,var(--accent)_60%,transparent),0_10px_28px_-12px_var(--accent)]",
     "[transition:transform_.2s_cubic-bezier(.22,1,.36,1),box-shadow_.25s,filter_.2s]",
     "hover:brightness-[1.08] hover:shadow-[0_0_0_1px_var(--accent),0_12px_32px_-10px_var(--accent)] active:[transform:scale(.97)]",

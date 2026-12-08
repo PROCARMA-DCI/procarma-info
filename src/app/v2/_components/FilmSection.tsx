@@ -54,8 +54,8 @@ const styles = {
   ),
   playIcon: "ml-[6%] h-[38%] w-[38%] fill-white",
   title: "absolute left-[clamp(18px,2.4vw,34px)] bottom-[clamp(16px,2.2vw,30px)] grid gap-1 text-left",
-  titleMain: "text-[clamp(15px,1.4vw,20px)] leading-[1.2] font-medium font-(family-name:--font-head)",
-  titleSub: "text-[13px] leading-[1.3] font-normal not-italic font-(family-name:--font-body) text-[#8fc9dd]",
+  titleMain: "text-[clamp(15px,1.4vw,20px)] leading-[1.2] font-medium font-[family-name:var(--font-head)]",
+  titleSub: "text-[13px] leading-[1.3] font-normal not-italic font-[family-name:var(--font-body)] text-[#8fc9dd]",
   floor:
     "absolute inset-x-[8%] -bottom-[70px] h-[90px] rounded-[50%] pointer-events-none blur-[10px] [background-image:radial-gradient(ellipse_at_50%_30%,color-mix(in_srgb,var(--accent)_calc(16%_+_14%_*_var(--is-dark)),transparent),transparent_70%)]",
 };

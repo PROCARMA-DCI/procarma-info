@@ -17,8 +17,8 @@ const CLS = {
     'min-[760px]:[&:not(.active):not(.done)]:opacity-55',
   head: 'step-head flex w-full cursor-pointer items-center gap-[14px] px-5 py-4 outline-none max-[759px]:px-3 max-[759px]:py-[7px] ' +
     '[@media(min-width:760px)_and_(max-height:700px)]:px-[18px] [@media(min-width:760px)_and_(max-height:700px)]:py-2.5 ' + FOCUS,
-  name: 'name text-[17px] leading-[1.25] font-medium font-(family-name:--font-head) text-(--ink-2) transition-colors duration-300 group-[.active]/step:text-(--ink) max-[759px]:text-[13px]',
-  state: 'state ml-auto inline-flex flex-none items-center gap-1.5 rounded-[11px] border border-(--hair) px-[11px] text-[12px] leading-[21px] font-medium font-(family-name:--font-body) text-(--ink-2) ' +
+  name: 'name text-[17px] leading-[1.25] font-medium font-[family-name:var(--font-head)] text-(--ink-2) transition-colors duration-300 group-[.active]/step:text-(--ink) max-[759px]:text-[13px]',
+  state: 'state ml-auto inline-flex flex-none items-center gap-1.5 rounded-[11px] border border-(--hair) px-[11px] text-[12px] leading-[21px] font-medium font-[family-name:var(--font-body)] text-(--ink-2) ' +
     'transition-[background-color,color,border-color] duration-[400ms] ' +
     'group-[.done]/step:border-[color-mix(in_srgb,var(--accent)_45%,transparent)] group-[.done]/step:text-(--accent) ' +
     "group-[.active]/step:border-(--accent) group-[.active]/step:bg-(--accent) group-[.active]/step:text-white " +

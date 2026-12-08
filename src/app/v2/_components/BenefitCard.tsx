@@ -36,11 +36,11 @@ const styles = {
   dnum: "dnum block h-[34px] w-[60px] flex-none",
   tag: [
     "rounded-xl border border-[color:color-mix(in_srgb,var(--ink)_14%,transparent)] px-3",
-    "font-(family-name:--font-body) text-[12px] font-medium leading-[23px] text-(--ink-2)",
+    "font-[family-name:var(--font-body)] text-[12px] font-medium leading-[23px] text-(--ink-2)",
   ].join(" "),
   art: "bn-art mb-[26px] mt-[22px] block h-[150px] w-full [@media(hover:hover)]:[transition:filter_.4s_ease] [@media(hover:hover)]:group-hover/bc:brightness-[1.18]",
   title:
-    "mb-[10px] mt-auto font-(family-name:--font-head) text-[length:clamp(22px,1.9vw,28px)] font-medium leading-[1.15] tracking-[-.01em]",
+    "mb-[10px] mt-auto font-[family-name:var(--font-head)] text-[length:clamp(22px,1.9vw,28px)] font-medium leading-[1.15] tracking-[-.01em]",
   body: "m-0 mb-4 text-[15px] leading-[1.55] text-(--ink-2)",
   facts: "m-0 flex list-none flex-wrap gap-[7px] p-0",
   fact: "rounded-xl border border-(--hair) px-[11px] py-px text-[12.5px] leading-[21px]",

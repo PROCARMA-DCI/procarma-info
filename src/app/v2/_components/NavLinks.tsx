@@ -3,7 +3,7 @@ import type { NavItem } from "../_data/types";
 
 const link = [
   "relative block whitespace-nowrap rounded-lg px-3.5 py-[9px] text-[14px] leading-none font-medium no-underline",
-  "font-(family-name:--font-body) text-(--ink-2) transition-colors duration-200",
+  "font-[family-name:var(--font-body)] text-(--ink-2) transition-colors duration-200",
   "hover:bg-[color-mix(in_srgb,var(--ink)_6%,transparent)] hover:text-(--ink)",
   "focus-visible:outline focus-visible:outline-1 focus-visible:outline-offset-[3px] focus-visible:outline-(--accent)",
   // the current section gets a small square marker

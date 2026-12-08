@@ -2,7 +2,7 @@ import type { PhoneContent, PhoneNote } from "../_data/types";
 import { cn } from "@/lib/utils";
 import { cssVars } from "./cssVars";
 
-const FONT_HEAD = "font-(family-name:--font-head)";
+const FONT_HEAD = "font-[family-name:var(--font-head)]";
 const mono = "font-[family-name:'Procarma_Mono',ui-monospace,monospace]";
 
 const styles = {
@@ -102,7 +102,7 @@ const bar = {
     "group-[.now]/pt:before:bg-white!",
   ),
   label: cn(
-    "mt-[9px] whitespace-nowrap font-(family-name:--font-body) text-[12px] font-medium leading-none tracking-[.02em] text-(--ink-2) [transition:color_.3s]",
+    "mt-[9px] whitespace-nowrap font-[family-name:var(--font-body)] text-[12px] font-medium leading-none tracking-[.02em] text-(--ink-2) [transition:color_.3s]",
     "group-[.on]/pt:text-(--ink) group-[.now]/pt:font-semibold group-[.now]/pt:text-(--accent)!",
   ),
   miles: cn(

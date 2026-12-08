@@ -7,7 +7,7 @@ const styles = {
   canvas: "absolute inset-0 block size-full",
   intro: [
     "absolute left-1/2 top-1/2 z-[3] m-0 w-max max-w-[94vw] text-center opacity-0 pointer-events-none",
-    "font-(family-name:--font-head) text-[length:clamp(44px,7.4vw,128px)] font-semibold leading-[1.02] tracking-[-.025em]",
+    "font-[family-name:var(--font-head)] text-[length:clamp(44px,7.4vw,128px)] font-semibold leading-[1.02] tracking-[-.025em]",
     "[transform:translate(-50%,-50%)] will-change-[transform,opacity,filter]",
   ].join(" "),
   copy: [
@@ -17,7 +17,7 @@ const styles = {
     "max-[759px]:left-[14px] max-[759px]:right-[14px] max-[759px]:w-auto",
   ].join(" "),
   head: [
-    "m-0 mb-4 max-w-[15ch] opacity-0 font-(family-name:--font-head) font-semibold",
+    "m-0 mb-4 max-w-[15ch] opacity-0 font-[family-name:var(--font-head)] font-semibold",
     "text-[length:clamp(32px,4vw,56px)] leading-[1.08] tracking-[-.015em]",
     "max-[759px]:mb-2 max-[759px]:text-[26px]",
   ].join(" "),

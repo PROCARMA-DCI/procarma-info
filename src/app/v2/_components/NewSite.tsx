@@ -25,7 +25,7 @@ const styles = {
   root: cn(
     "rl-root intro -mt-4 min-h-full overflow-x-clip bg-(--bg) text-(--ink) antialiased",
     "pt-[env(safe-area-inset-top,0px)] pb-[env(safe-area-inset-bottom,0px)]",
-    "text-[13px] leading-normal font-normal font-(family-name:--font-body)",
+    "text-[13px] leading-normal font-normal font-[family-name:var(--font-body)]",
   ),
 };
 
@@ -52,8 +52,8 @@ export const NewSite = () => {
       <IntroLoader label={content.site.introAriaLabel} />
       <HeroLayer hero={content.hero} />
 
-      <main id="scroller">
-        <div id="heroSpace" aria-hidden="true" />
+      <main id="scroller" className="pointer-events-none relative z-[5]">
+        <div id="heroSpace" className="h-screen" aria-hidden="true" />
         <PhoneStage phone={content.phone} />
         <PartnersSection partners={content.partners} />
         <BenefitsSection benefits={content.benefits} />

@@ -38,7 +38,7 @@ const styles = {
   ].join(" "),
   copy: "relative z-[1] col-start-2 max-[1099px]:col-start-1",
   head: [
-    "m-0 mb-3 max-w-[20ch] font-(family-name:--font-head) font-semibold tracking-[-.015em]",
+    "m-0 mb-3 max-w-[20ch] font-[family-name:var(--font-head)] font-semibold tracking-[-.015em]",
     "text-[length:clamp(28px,2.9vw,44px)] leading-[1.1] max-[759px]:text-[26px]",
     "opacity-0 translate-y-[14px] transition-[opacity,translate] duration-700 ease-[ease]",
     "[#lounge.in_&]:opacity-100 [#lounge.in_&]:translate-y-0",

@@ -489,7 +489,7 @@ const LC = V(sx, 0, sz);
 const svcNode = new Node(.34, .5), dealerNode = new Node(.34, .5);
 
 const siteLabel = document.createElement('div');
- siteLabel.className = 'site-label fixed left-0 top-0 z-[2] pointer-events-none whitespace-nowrap text-[12px] leading-normal font-normal font-(family-name:--font-head) text-(--ink-2) will-change-transform';
+ siteLabel.className = 'site-label fixed left-0 top-0 z-[2] pointer-events-none whitespace-nowrap text-[12px] leading-normal font-normal font-[family-name:var(--font-head)] text-(--ink-2) will-change-transform';
  siteLabel.style.display = 'none';
  labelsEl.append(siteLabel);
 
