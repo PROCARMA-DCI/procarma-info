@@ -51,11 +51,6 @@
 /* ===== keyframes: phone stage / lifecycle / benefits / app cards (F2) ===== */
 @keyframes sq-blink{0%,100%{opacity:1}50%{opacity:.1}}
 @keyframes n3pop{from{opacity:0;transform:translateY(-10px) scale(.88)}to{opacity:1;transform:none}}
-@keyframes lcbPop{0%{transform:scale(.4) rotate(-30deg)}60%{transform:scale(1.4) rotate(6deg)}100%{transform:scale(1) rotate(0)}}
-@keyframes lcbInUp{from{transform:translateY(100%);opacity:0}}
-@keyframes lcbInDn{from{transform:translateY(-100%);opacity:0}}
-@keyframes lcbOutUp{to{transform:translateY(-100%);opacity:0}}
-@keyframes lcbOutDn{to{transform:translateY(100%);opacity:0}}
 @keyframes acPulse{
   0%,100%{box-shadow:0 0 0 1px var(--accent),0 0 0 0 color-mix(in srgb,var(--accent) 55%,transparent),0 26px 60px -28px color-mix(in srgb,var(--accent) 70%,transparent)}
   50%{box-shadow:0 0 0 1px var(--accent),0 0 0 8px color-mix(in srgb,var(--accent) 0%,transparent),0 26px 60px -28px color-mix(in srgb,var(--accent) 70%,transparent)}}

@@ -179,49 +179,6 @@ function drawOdo(q, vis) {
   g.globalAlpha = 1;
 }
 
-// checkpoint bar under the title: a ticker tape of the miles (0 → 45,000) slides under a fixed hexagon cursor, springing from one
-// checkpoint to the next; only the stretch around the cursor shows. Ticks light as they pass under it, and a chip names the checkpoint
-let lcbTk;
- const lcBar = $('lcBar'), lcbTape = lcBar.querySelector('.lcb-tape'), lcbWin = lcBar.querySelector('.lcb-win'), lcbFill = lcBar.querySelector('.lcb-fill'), lcbCur = lcBar.querySelector('.lcb-cursor'), lcbPts = [...lcBar.querySelectorAll('.lcb-pts li')];
- lcbTk = lcBar.querySelector('.lcb-tk');
-// Tailwind classes for the nodes this file creates (ticks) and swaps (the ticker chip); `.on` / `.in-*` states are toggled below
-const TK_BASE = 'lcb-tk absolute inset-0 grid place-items-center font-semibold text-[11px] leading-none tracking-[.04em] text-(--accent) whitespace-nowrap font-[family-name:var(--font-body)]';
-const TK_ANIM = { 'in-up': 'animate-[lcbInUp_.55s_cubic-bezier(.3,1.6,.5,1)_both]', 'in-dn': 'animate-[lcbInDn_.55s_cubic-bezier(.3,1.6,.5,1)_both]', 'out-up': 'animate-[lcbOutUp_.35s_ease-in_both]', 'out-dn': 'animate-[lcbOutDn_.35s_ease-in_both]' };
-const TICK_BASE = 'lcb-tick absolute bottom-0 -ml-[.75px] origin-bottom scale-y-[.7] rounded-[1px] bg-[color-mix(in_srgb,var(--ink)_24%,transparent)] [transition:scale_.5s_cubic-bezier(.3,2,.45,1),background_.25s_ease] [&.on]:scale-y-[1.2] [&.on]:bg-(--accent)';
-const TICK_SIZE = { plain: 'h-1 w-[1.5px]', mid: 'h-[7px] w-[1.5px]', num: 'h-2 w-[7px] -ml-[3.5px] rounded-none [clip-path:var(--hex)]' };
-const TICK_NUM = "absolute left-1/2 top-[calc(100%_+_11px)] [transform:translateX(-50%)] whitespace-nowrap text-[9px] font-semibold leading-none tracking-[.06em] text-(--ink-2) font-[family-name:'Procarma_Mono',ui-monospace,monospace]";
-lcbTk.className = TK_BASE;
-
-const LCB_MAX = 45000, LCB_PTS = [0, 10000, 25000, 45000].map(v => v / LCB_MAX), LCB_LEN = 1500, LCB_STEP = 1250;
-   // px of tape for the whole run; a tick every 1,250 mi
-const lcbTicks = [];
-
-for (let m = 0; m <= LCB_MAX; m += LCB_STEP) { const t = document.createElement('i'), big = m % 15000 === 0, mid = m % 5000 === 0;
-  t.className = TICK_BASE + ' ' + (big ? TICK_SIZE.num : mid ? TICK_SIZE.mid : TICK_SIZE.plain); t.style.left = (m / LCB_MAX * LCB_LEN).toFixed(1) + 'px';
-  if (big && m > 0 && m < LCB_MAX) { const n = document.createElement('span'); n.className = TICK_NUM; n.textContent = m / 1000 + 'K'; t.append(n); }   // number markers every 15,000 mi
-  lcBar.querySelector('.lcb-ticks').append(t); lcbTicks.push([m / LCB_MAX, t]); }
-
-let lcbX = 0, lcbV = 0, lcbT = 0, lcbNow = -1;
-
-function drawBar(q, vis) {
-  const op = sstep(.27, .31, q) * vis; lcBar.style.opacity = op.toFixed(3); lcBar.style.transform = `translateX(-50%) translateY(${((1 - sstep(.27, .31, q)) * 14).toFixed(1)}px)`;
-  const now = performance.now(), dt = lcbT ? Math.min(.05, (now - lcbT) / 1000) : 0; lcbT = now;
-  const tgt = milesAtQ(q) / LCB_MAX;
-  if (op < .005 || ctx.reduced) { lcbX = tgt; lcbV = 0; }
-  else for (let k = 0; k < 2; k++) { const h = dt / 2; lcbV += (190 * (tgt - lcbX) - 15 * lcbV) * h; lcbX += lcbV * h; }   // under-damped spring: a little overshoot at each stop
-  const x = Math.max(-.02, Math.min(1.02, lcbX)), half = lcbWin.clientWidth / 2;
-  lcbTape.style.transform = `translateX(${(half - x * LCB_LEN).toFixed(1)}px)`;
-  lcbFill.style.transform = `scaleX(${Math.max(0, x).toFixed(4)})`;
-  lcbCur.style.transform = `translateX(-50%) scaleX(${(1 + Math.min(.6, Math.abs(lcbV) * .7)).toFixed(3)})`;
-  lcbTicks.forEach(([v, t]) => t.classList.toggle('on', v <= x + .002));
-  let cur = 0; LCB_PTS.forEach((v, i) => { if (x >= v - .004) cur = i; });
-  lcbPts.forEach((p, i) => { p.classList.toggle('on', x >= LCB_PTS[i] - .004 && q > .3); p.classList.toggle('now', i === cur && q > .3); });
-  if (cur !== lcbNow) {                                                    // ticker: the old name slides up and out, the new one springs in from below
-    const dir = cur > lcbNow ? 1 : -1; lcbNow = cur; const old = lcbTk, nu = old.cloneNode(); nu.textContent = lcbPts[cur].querySelector('span').textContent;
-    nu.className = TK_BASE + ' ' + (dir > 0 ? TK_ANIM['in-up'] : TK_ANIM['in-dn']); old.className = TK_BASE + ' ' + (dir > 0 ? TK_ANIM['out-up'] : TK_ANIM['out-dn']); old.after(nu);
-    ctx.timeout(() => old.remove(), 600); lcbTk = nu; }
-}
-
 // chapters: where the sequence rests while the reader takes in each headline
 const LC_STOPS = [.4, .6, .78, 1];
 
@@ -279,7 +236,6 @@ function updateDrive(now) {
     lcNotes[i].classList.toggle('on', q > st.inQ + .035 && op > .2);
   });
   drawOdo(q, vis);
-  drawBar(q, vis);
   if (q > .97) afterEl.classList.add('in');
 }
 

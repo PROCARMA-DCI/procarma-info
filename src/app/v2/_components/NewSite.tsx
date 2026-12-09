@@ -47,20 +47,31 @@ export const NewSite = () => {
         nunitoSans.variable,
       )}
     >
+      {/* Copy for every section below: _data/<file>.ts (see _data/README.md) */}
+      {/* NAV            -> _data/site.ts */}
       <TopNav site={content.site} />
       <ScrollHint label={content.site.scrollHintLabel} />
       <IntroLoader label={content.site.introAriaLabel} />
+      {/* HERO           -> _data/hero.ts */}
       <HeroLayer hero={content.hero} />
 
       <main id="scroller" className="pointer-events-none relative z-[5]">
         <div id="heroSpace" className="h-screen" aria-hidden="true" />
+        {/* PHONE + "Every mile after the sale" -> _data/phone.ts */}
         <PhoneStage phone={content.phone} />
+        {/* PARTNERS       -> _data/partners.ts */}
         <PartnersSection partners={content.partners} />
+        {/* BENEFITS       -> _data/benefits.ts */}
         <BenefitsSection benefits={content.benefits} />
+        {/* DEALER APP     -> _data/app.ts */}
         <DealerAppSection app={content.app} />
+        {/* KIOSK/LOUNGE   -> _data/lounge.ts */}
         <LoungeSection lounge={content.lounge} />
+        {/* DASHBOARD TOUR -> _data/dashTour.ts */}
         <DashTourSection dashTour={content.dashTour} />
+        {/* VIDEO          -> _data/film.ts */}
         <FilmSection film={content.film} />
+        {/* FOOTER         -> _data/site.ts */}
         <SiteFooter site={content.site} />
       </main>
     </div>

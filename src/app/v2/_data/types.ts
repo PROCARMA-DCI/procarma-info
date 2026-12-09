@@ -74,13 +74,6 @@ export interface PhoneStep {
   note: PhoneNote;
 }
 
-export interface PhoneBarPoint {
-  /** Position along the timeline, 0–1 (custom property --x). */
-  x: string;
-  label: string;
-  miles: string;
-}
-
 export interface PhoneContent {
   sectionLabel: string;
   canvasLabel: string;
@@ -88,7 +81,6 @@ export interface PhoneContent {
   stageHeading: string;
   stageBody: string;
   lifecycleHeading: string;
-  barPoints: PhoneBarPoint[];
   steps: PhoneStep[];
 }
 

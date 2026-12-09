@@ -121,7 +121,7 @@ function disposeThree(ctx: any) {
 }
 
 /** Containers React renders empty and the engine fills; elements it rewrites; classes it toggles. */
-const FILLED = ["#steps", "#labels", "#intro-svg", "#brand svg", "#streaks svg", ".lcb-ticks"];
+const FILLED = ["#steps", "#labels", "#intro-svg", "#brand svg", "#streaks svg"];
 const ENGINE_CLASSES = ["in", "typed", "live", "on", "now", "go", "gone", "active", "done", "fresh"];
 
 interface DomSnapshot {
@@ -133,8 +133,8 @@ interface DomSnapshot {
 
 function snapshotDom(root: HTMLElement): DomSnapshot {
   const html = new Map<Element, string>();
-  // text the typing effect splits into per-character spans, and the lifecycle chip the engine swaps nodes in
-  [".stage-copy h2", ".stage-copy p", ".lcb-chip"].forEach((sel) => {
+  // text the typing effect splits into per-character spans
+  [".stage-copy h2", ".stage-copy p"].forEach((sel) => {
     root.querySelectorAll(sel).forEach((el) => html.set(el, el.innerHTML));
   });
   const steps = root.querySelector("#steps");
@@ -161,7 +161,7 @@ function restoreDom(root: HTMLElement, s: DomSnapshot) {
   }
   const steps = root.querySelector("#steps");
   if (steps && s.stepsClass !== null) steps.className = s.stepsClass;
-  root.querySelectorAll("#benefits, #after, .lc-note, .lc-step, .lcb-pts li, .ac-card, #brand, #intro, .stage-copy h2, .stage-copy p").forEach((el) => {
+  root.querySelectorAll("#benefits, #after, .lc-note, .lc-step, .ac-card, #brand, #intro, .stage-copy h2, .stage-copy p").forEach((el) => {
     el.classList.remove(...ENGINE_CLASSES);
   });
 }

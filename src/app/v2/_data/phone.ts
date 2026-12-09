@@ -8,12 +8,6 @@ export const phone: PhoneContent = {
   stageHeading: "Retention that lives in their pocket",
   stageBody: "Your dealership, in a branded app your customers open every week.",
   lifecycleHeading: "Every mile after the sale",
-  barPoints: [
-    { x: "0", label: "Sale", miles: "0 mi" },
-    { x: ".2222", label: "Oil change", miles: "10,000 mi" },
-    { x: ".5556", label: "GPS", miles: "25,000 mi" },
-    { x: "1", label: "Trade-in", miles: "45,000 mi" },
-  ],
   steps: [
     {
       id: "lcStep0",
