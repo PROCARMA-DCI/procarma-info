@@ -1,0 +1,122 @@
+/* Phone layout (<760px) + phone-only helpers for v3 — plain CSS, every selector scoped under .rl-root.
+   Ported from the design file's mobile block. Unlayered, so it deliberately overrides the Tailwind utilities
+   the components carry for the desktop layout. State classes the engine toggles live on the root element:
+   .mhero (mobile hero), .dt-playing (dashboard sequence running), .flowview (an ordinary section is on screen). */
+@media (max-width:759px){
+  .rl-root.mhero #steps{display:block;left:12px;right:12px;width:auto;top:auto;transform:none;bottom:calc(92px + env(safe-area-inset-bottom,0px));height:var(--mh-h,150px)}
+  .rl-root.mhero #steps > li{position:absolute;left:0;right:0;bottom:0;opacity:0;transform:translateX(112%);transition:transform .6s cubic-bezier(.3,1.2,.5,1),opacity .45s ease;pointer-events:none}
+  .rl-root.mhero #steps > li.mh-now{opacity:1;transform:none;pointer-events:auto}
+  .rl-root.mhero #steps > li.mh-prev{transform:translateX(-112%)}
+  .rl-root.mhero .step-body{grid-template-rows:1fr}
+  .rl-root.mhero .cp-label{display:none}
+  .rl-root.mhero #streaks{left:12px;right:12px;width:auto;transform:none}
+  .rl-root.mhero #steps > li{opacity:0}
+  .rl-root.mhero #steps > li.mh-now{opacity:1}
+  .rl-root.mhero .step .step-head{padding:14px 16px 6px}
+  .rl-root.mhero .step .name{font-size:20px;font-weight:600;line-height:1.2;letter-spacing:-.01em;color:var(--ink)}
+  .rl-root.mhero .step .state{font-size:11px}
+  .rl-root.mhero .step .step-row{margin:4px 16px 14px}
+  .rl-root.mhero .step-body p{font-size:13.5px;line-height:1.5}
+  .rl-root .mh-dots{position:fixed;z-index:4;left:50%;transform:translateX(-50%);bottom:calc(106px + env(safe-area-inset-bottom,0px) + var(--mh-h,150px));display:flex;gap:6px;transition:opacity .4s}
+  .rl-root .mh-dots i{position:relative;display:block;width:22px;height:3px;border-radius:2px;overflow:hidden;background:color-mix(in srgb,var(--ink) 18%,transparent);transition:width .45s cubic-bezier(.3,1.4,.5,1)}
+  .rl-root .mh-dots i.on{width:38px}
+  .rl-root .mh-dots b{position:absolute;inset:0;background:var(--accent);transform-origin:0 50%;transform:scaleX(0)}
+  .rl-root #steps.pre ~ .mh-dots,.rl-root.intro .mh-dots{opacity:0}
+}
+.rl-root:not(.mhero) .mh-dots{display:none}
+.rl-root .lc-bar{display:none!important}
+@media (max-width:759px){
+  .rl-root .lc-step{top:calc(var(--navH) + 4.5vh + env(safe-area-inset-top,0px));bottom:calc(82px + env(safe-area-inset-bottom,0px));left:20px;right:20px;width:auto;display:flex;flex-direction:column}
+  .rl-root .lc-step > .lc-note{margin-top:auto}
+  .rl-root #lcStep1 > .lc-note{order:-1;margin-top:0;margin-bottom:auto}
+  .rl-root .lc-step h2{font-size:30px;margin-bottom:10px}
+  .rl-root .lc-step > p{font-size:14.5px;line-height:1.5;margin:0 0 4px}
+  .rl-root .lc-title{left:50%;width:calc(100% - 48px);text-align:center}
+  .rl-root .lc-title h2{font-size:34px;font-weight:600;line-height:1.1;text-wrap:balance}
+}
+@media (max-width:759px){
+  .rl-root{--shB:calc(76px + env(safe-area-inset-bottom,0px))}
+  .rl-root .stage{height:100vh;height:100svh}
+  .rl-root.flowview #scrollHint{opacity:0 !important;pointer-events:none !important}
+  .rl-root #brand{display:none !important}
+  .rl-root .stage-copy,.rl-root #appCopy,.rl-root #lounge .lg-copy{background:color-mix(in srgb,var(--panel) 80%,transparent);border:1px solid color-mix(in srgb,var(--ink) 9%,transparent);border-radius:18px;-webkit-backdrop-filter:blur(12px);backdrop-filter:blur(12px);box-shadow:0 14px 34px -22px color-mix(in srgb,var(--ink) 45%,transparent);box-sizing:border-box}
+  .rl-root .stage-copy{top:auto;bottom:var(--shB);left:12px;right:12px;max-width:none;padding:16px 18px 18px}
+  .rl-root .stage-copy h2{font-size:24px;line-height:1.15;margin:0 0 6px}
+  .rl-root .stage-copy p{font-size:14px;line-height:1.45;margin:0}
+  .rl-root .lc-step h2{font-size:26px;margin-bottom:6px}
+  .rl-root .lc-step > p{font-size:14px;line-height:1.45}
+  .rl-root #appCopy{bottom:var(--shB);left:12px;right:12px;padding:14px 16px 14px}
+  .rl-root #appCopy .ac-head{font-size:18px;line-height:1.2;margin:0 0 12px}
+  .rl-root #appCards,.rl-root #lgCards{display:grid;grid-template-columns:minmax(0,1fr);gap:0}
+  .rl-root #appCards > li,.rl-root #lgCards > li{grid-area:1/1;display:grid;grid-template-columns:52px minmax(0,1fr);grid-template-rows:auto auto;column-gap:14px;align-content:center;min-height:0;padding:0;background:none;border:0;box-shadow:none;animation:none;scale:none;filter:opacity(0);transform:translateX(22px);transition:filter .35s ease,transform .5s cubic-bezier(.3,1.2,.5,1)}
+  .rl-root #appCards > li.live,.rl-root #appCards:not(:has(.live)) > li:first-child,.rl-root #lgCards > li.live,.rl-root #lgCards:not(:has(.live)) > li:first-child{filter:none;transform:none}
+  .rl-root #appCards > li::after,.rl-root #lgCards > li::after{display:none}
+  .rl-root #lounge #lgCards > li{translate:none;scale:none}
+  .rl-root #appCards .aura,.rl-root #lgCards .aura{display:none}
+  .rl-root #appCards .ac-art,.rl-root #lgCards .ac-art{display:block;grid-row:1/3;width:52px;height:52px;margin:0;align-self:center}
+  .rl-root #appCards .ac-card h3,.rl-root #lgCards .ac-card h3{margin:0 0 3px;font-size:16px;align-self:end}
+  .rl-root #appCards .ac-card p,.rl-root #lgCards .ac-card p{display:block;margin:0;font-size:13.5px;line-height:1.4;align-self:start}
+  .rl-root .sh-dash{display:flex;gap:5px;margin-top:6px;margin-bottom:-6px}
+  .rl-root .sh-dash button{flex:1;height:24px;padding:0;border:0;background:none;cursor:pointer;display:flex;align-items:center;-webkit-tap-highlight-color:transparent;touch-action:manipulation}
+  .rl-root .sh-dash button::before{content:'';flex:1;height:3px;border-radius:2px;background:color-mix(in srgb,var(--ink) 13%,transparent);transition:background .3s,height .2s}
+  .rl-root .sh-dash button.on::before{background:var(--accent)}
+  .rl-root .sh-dash button:active::before{height:5px}
+  .rl-root #lounge .lg-copy{padding:16px 16px 14px;margin-top:6px}
+  .rl-root #lounge .ac-head{font-size:22px}
+  .rl-root #lounge .ac-sub{font-size:13.5px;margin-bottom:12px}
+  .rl-root #dashTour{height:auto}
+  .rl-root #dtStage{touch-action:pan-y}
+  .rl-root .dt-cap{display:block;position:absolute;left:0;right:0;bottom:0;z-index:6;text-align:center;padding:44px 20px calc(16px + env(safe-area-inset-bottom,0px));background:linear-gradient(to bottom,color-mix(in srgb,var(--bg) 0%,transparent),var(--bg) 38%)}
+  .rl-root .dtc-stack{display:grid}
+  .rl-root .dtc{grid-area:1/1;opacity:0;transform:translateY(6px);transition:opacity .35s,transform .45s cubic-bezier(.3,1.2,.5,1);pointer-events:none}
+  .rl-root .dtc.on{opacity:1;transform:none;pointer-events:auto}
+  .rl-root .dtc h3{margin:0 0 4px;font:600 19px/1.2 var(--font-head);color:var(--ink)}
+  .rl-root .dtc p{margin:0 auto;max-width:31ch;font-size:13.5px;line-height:1.4;color:var(--ink-2);min-height:2.8em}
+  .rl-root .dtc-dots{display:flex;justify-content:center;align-items:center;gap:2px;margin-top:6px}
+  .rl-root .dtc-dots button{width:22px;height:28px;padding:0;border:0;background:none;display:grid;place-items:center;cursor:pointer;-webkit-tap-highlight-color:transparent;touch-action:manipulation}
+  .rl-root .dtc-dots button::before{content:'';width:6px;height:6px;border-radius:3px;background:color-mix(in srgb,var(--ink) 18%,transparent);transition:width .3s,background .3s}
+  .rl-root .dtc-dots button.on::before{width:18px;background:var(--accent)}
+}
+@media (min-width:760px){
+  .rl-root .dt-cap,.rl-root .sh-dash{display:none}
+}
+.rl-root .pt-track{will-change:transform;-webkit-backface-visibility:hidden;backface-visibility:hidden;animation-name:ptScroll3}
+@keyframes ptScroll3{from{transform:translate3d(-50%,0,0)}to{transform:translate3d(0,0,0)}}
+.rl-root .pt-set img{filter:invert(1) contrast(.46) brightness(.92) !important}
+.rl-root[data-theme="dark"] .pt-set img{filter:none !important}
+@media (prefers-color-scheme:dark){
+  .rl-root:not([data-theme="light"]) .pt-set img{filter:none !important}
+}
+.rl-root .bn-arrow.placed{margin:0;translate:-50% -50%}
+.rl-root .bn-arrow.placed:active{transform:scale(.9)}
+@media (max-width:759px){
+  .rl-root #appCopy .ac-head{display:none}
+  .rl-root #appCopy{padding:16px 16px 14px}
+  .rl-root #appCards > li{grid-template-columns:104px minmax(0,1fr);column-gap:16px}
+  .rl-root #appCards .ac-art{width:104px;height:72px}
+  .rl-root #appCards .ac-card h3{font-size:18px;margin-bottom:4px}
+  .rl-root #appCards .ac-card p{font-size:14.5px;line-height:1.45}
+}
+@media (max-width:759px){
+  .rl-root #appCopy{opacity:0;transform:translateY(56px) !important;transition:opacity .5s ease,transform .8s cubic-bezier(.22,1.25,.36,1);pointer-events:none}
+  .rl-root #appCopy.m-up{opacity:1;transform:none !important;pointer-events:auto}
+  .rl-root.editing #appCopy{opacity:1;transform:none !important;pointer-events:auto}
+  .rl-root .dt-outline{filter:none}
+  .rl-root .dt-flash{box-shadow:none}
+  .rl-root .bn-view{-webkit-mask-image:linear-gradient(90deg,transparent 0,#000 6%,#000 94%,transparent 100%);mask-image:linear-gradient(90deg,transparent 0,#000 6%,#000 94%,transparent 100%)}
+}
+@media (max-width:599px){
+  .rl-root .bn-card{width:78vw}
+}
+.rl-root .pt-marquee{overflow-x:auto;overflow-y:hidden;overscroll-behavior-x:contain;scrollbar-width:none;-webkit-overflow-scrolling:touch}
+.rl-root .pt-marquee::-webkit-scrollbar{display:none}
+.rl-root .pt-track{animation:none !important;transform:none !important;will-change:auto}
+.rl-root .pt-set{flex:none}
+.rl-root .pt-set img{flex:none;max-width:none}
+.rl-root .sq-dot{display:inline-block;width:.15em;height:.15em;margin-left:.07em;background:var(--accent);box-shadow:0 0 .35em color-mix(in srgb,var(--accent) 70%,transparent);animation:sqBlink 1.1s steps(1,end) infinite}
+@keyframes sqBlink{0%{opacity:1}55%{opacity:.12}}
+@media (prefers-reduced-motion:reduce){
+  .rl-root .sq-dot{animation:none}
+}
+/* the scroll arrow stays out of the way while the dashboard sequence plays */
+.rl-root.dt-playing #scrollHint{opacity:0 !important;pointer-events:none !important}

@@ -52,3 +52,7 @@ export function BookingModal({ className }: { className?: ClassNameType }) {
     </Dialog>
   );
 }
+
+/** Booking page opened by the v3 "Schedule demo" pop-up window. */
+export const BOOKING_POPUP_URL =
+  "https://bookings.cloud.microsoft/book/Procarma2@procarma.com/?ismsaljsauthenabled=true";

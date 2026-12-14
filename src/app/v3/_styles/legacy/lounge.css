@@ -1,0 +1,166 @@
+/* dealership kiosk / waiting room — scoped under .rl-root; ported from new.html */
+/* ───────── lounge: the waiting-room drawing framed close on the kiosk (left, feathering out under the cards), six looping kiosk cards on the right ───────── */
+.rl-root #lounge{position:relative;pointer-events:auto;background:var(--bg);min-height:100vh;display:grid;align-items:center;padding:clamp(80px,12vh,140px) clamp(20px,4vw,72px);overflow:hidden;
+  --k-skin:color-mix(in srgb,#e9c9b2 60%,var(--surface));--k-pants:color-mix(in srgb,var(--ink) 45%,var(--bg));--k-hair:color-mix(in srgb,var(--ink) 74%,var(--bg));--k-out:color-mix(in srgb,var(--ink) 72%,transparent)}
+.rl-root .lg-wrap{position:relative;display:grid;grid-template-columns:1fr minmax(0,46%);width:100%;max-width:1640px;margin:0 auto;min-height:min(78vh,760px);align-items:center}
+.rl-root .lg-art{position:absolute;left:clamp(-40px,-2vw,0px);top:50%;transform:translateY(-50%);width:76%;z-index:0;pointer-events:none;
+  -webkit-mask-image:linear-gradient(90deg,#000 0,#000 58%,transparent 86%),linear-gradient(180deg,transparent 0,#000 9%,#000 88%,transparent 100%);-webkit-mask-composite:source-in;
+  mask-image:linear-gradient(90deg,#000 0,#000 58%,transparent 86%),linear-gradient(180deg,transparent 0,#000 9%,#000 88%,transparent 100%);mask-composite:intersect}
+.rl-root .lg-copy{grid-column:2;position:relative;z-index:1}
+.rl-root .lg-scene{display:block;width:100%;height:auto;overflow:visible}
+.rl-root .lg-scene path,.rl-root .lg-scene circle{vector-effect:non-scaling-stroke;stroke-linejoin:round;stroke-linecap:round}
+.rl-root .k-f{stroke:color-mix(in srgb,var(--ink) 60%,transparent);stroke-width:1.1}
+.rl-root .k-l{fill:none;stroke:color-mix(in srgb,var(--ink) 55%,transparent);stroke-width:1.1}
+.rl-root .k-thin{stroke-width:.8;opacity:.6}
+.rl-root .k-top{fill:color-mix(in srgb,var(--surface) 60%,var(--bg))}
+.rl-root .k-sx{fill:color-mix(in srgb,var(--ink) 7%,var(--bg))}
+.rl-root .k-sy{fill:color-mix(in srgb,var(--ink) 13%,var(--bg))}
+.rl-root .k-wall{fill:color-mix(in srgb,var(--ink) 5%,var(--bg))}
+.rl-root .k-wall2{fill:color-mix(in srgb,var(--ink) 8%,var(--bg))}
+.rl-root .k-floor{fill:color-mix(in srgb,var(--ink) 3%,var(--bg))}
+.rl-root .k-tile{fill:color-mix(in srgb,var(--ink) 6%,var(--bg));stroke:none}
+.rl-root .k-glass{fill:color-mix(in srgb,var(--accent) 12%,var(--bg))}
+.rl-root .k-door{fill:color-mix(in srgb,var(--ink) 9%,var(--bg))}
+.rl-root .k-tv{fill:color-mix(in srgb,var(--accent) 22%,var(--bg))}
+.rl-root .k-ui{stroke:var(--accent);stroke-width:2.4;opacity:.9}
+@keyframes kTv{50%{opacity:.35}}
+.rl-root .k-dot{fill:color-mix(in srgb,var(--accent) 55%,var(--ink))}
+.rl-root .k-leaf{stroke:color-mix(in srgb,var(--accent) 45%,var(--ink));stroke-width:2.6}
+.rl-root .k-f.k-acc{fill:var(--accent)}
+.rl-root .k-f.k-cap.k-top{fill:var(--accent)}
+/* people */
+.rl-root .lg-scene .k-person path{vector-effect:none}
+.rl-root .k-person .k-lo{fill:none;stroke:var(--k-out)}
+.rl-root .k-person path:not(.k-shape):not(.k-lo){fill:none}
+.rl-root .k-person .k-skin:not(.k-shape){stroke:var(--k-skin)}
+.rl-root .k-person .k-shirt:not(.k-shape){stroke:var(--accent)}
+.rl-root .k-person .k-pants:not(.k-shape){stroke:var(--k-pants)}
+.rl-root .k-shape{stroke:var(--k-out);stroke-width:1}
+.rl-root .k-shape.k-skin{fill:var(--k-skin)}
+.rl-root .k-shape.k-shirt{fill:var(--accent)}
+.rl-root .k-shape.k-hair{fill:var(--k-hair)}
+.rl-root .k-shape.k-shoe{fill:color-mix(in srgb,var(--ink) 62%,var(--bg))}
+.rl-root .k-lapbase{fill:color-mix(in srgb,var(--ink) 14%,var(--surface))}
+.rl-root .k-laplid{fill:color-mix(in srgb,var(--ink) 34%,var(--bg))}
+.rl-root .k-lapdot{fill:var(--accent)}
+.rl-root .k-lapglow{fill:var(--accent);opacity:.16;filter:blur(7px);animation:kLap 2.6s ease-in-out infinite}
+@keyframes kLap{50%{opacity:.3}}
+.rl-root .k-sit{opacity:0;transition:opacity .8s ease 1.7s}
+.rl-root #lounge.in .k-sit{opacity:1}
+/* kiosk screen (placeholder mockup until the real screen image is in) */
+.rl-root .k-screen{transition:fill .8s ease}
+.rl-root .k-glow{fill:var(--accent);opacity:0;filter:blur(16px);transition:opacity 1s ease}
+.rl-root .k-kui{opacity:0;transition:opacity .7s ease .3s}
+.rl-root .k-s-bg{fill:#f5fbfe}
+.rl-root .k-s-bar{fill:var(--accent)}
+.rl-root .k-s-ink{fill:#fff}
+.rl-root .k-s-card{fill:color-mix(in srgb,var(--accent) 16%,#fff)}
+.rl-root .k-s-txt{fill:color-mix(in srgb,var(--accent) 55%,#35414d)}
+.rl-root .k-s-txt2{fill:#a9bac6}
+.rl-root .k-s-btn{fill:#fff;stroke:color-mix(in srgb,var(--accent) 30%,#fff);stroke-width:.8;transition:fill .25s,stroke .25s}
+.rl-root .k-s-btn.on{fill:color-mix(in srgb,var(--accent) 20%,#fff);stroke:var(--accent)}
+.rl-root .k-tap{fill:none;stroke:var(--accent);stroke-width:1.6;opacity:0}
+.rl-root .k-pool{fill:var(--accent);opacity:0;filter:blur(18px);transition:opacity 1.2s ease}
+.rl-root .k-cust{opacity:0;transition:opacity .8s ease .3s}
+.rl-root #lounge.lit .k-screen{fill:var(--accent)}
+.rl-root #lounge.lit .k-glow{opacity:.55;animation:kGlow 3s ease-in-out infinite}
+.rl-root #lounge.lit .k-kui{opacity:1}
+.rl-root #lounge.lit .k-pool{opacity:.22}
+.rl-root #lounge.lit .k-cust{opacity:1}
+@keyframes kGlow{50%{opacity:.85}}
+/* draw-in: strokes trace on, then fills come up; the kiosk's parts drop into place in turn */
+.rl-root .lg-scene .k-f,.rl-root .lg-scene .k-l{stroke-dasharray:1;stroke-dashoffset:1}
+.rl-root .lg-scene .k-f,.rl-root .lg-scene .k-tile,.rl-root .lg-scene .k-dot{fill-opacity:0}
+.rl-root #lounge.in .lg-scene .k-f,.rl-root #lounge.in .lg-scene .k-l{animation:kLine .7s ease var(--d) forwards,kFill .5s ease calc(var(--d) + .3s) forwards}
+.rl-root #lounge.in .lg-scene .k-tile,.rl-root #lounge.in .lg-scene .k-dot{animation:kFill .6s ease var(--d) forwards}
+.rl-root #lounge.in .lg-scene .k-tvui .k-ui{animation:kLine .9s ease var(--d) forwards,kTv 3.4s ease-in-out calc(var(--d) + 1s) infinite}
+@keyframes kLine{to{stroke-dashoffset:0}}
+@keyframes kFill{to{fill-opacity:1}}
+.rl-root .k-kp{opacity:0;transform:translateY(-46px)}
+.rl-root #lounge.in .k-kp{animation:kDrop .7s cubic-bezier(.2,1.3,.4,1) calc(1.5s + var(--i) * .16s) both}
+@keyframes kDrop{to{opacity:1;transform:none}}
+.rl-root #lounge .ac-head,.rl-root #lounge .ac-sub{opacity:0;translate:0 14px;transition:opacity .7s ease,translate .7s ease}
+.rl-root #lounge.in .ac-head,.rl-root #lounge.in .ac-sub{opacity:1;translate:0 0}
+.rl-root #lounge.in .ac-sub{transition-delay:.12s}
+.rl-root #lounge .ac-card{min-height:min(23vh,230px);opacity:0;translate:0 18px;transition:opacity .6s ease calc(.3s + var(--i) * .08s),translate .7s ease calc(.3s + var(--i) * .08s),border-color .3s,scale .6s cubic-bezier(.3,1.35,.5,1),box-shadow .5s ease}
+.rl-root #lounge.in .ac-card{opacity:1;translate:0 0}
+.rl-root .still .lg-scene .k-f,.rl-root .still .lg-scene .k-l{stroke-dashoffset:0;animation:none !important}
+.rl-root .still .lg-scene .k-f,.rl-root .still .lg-scene .k-tile,.rl-root .still .lg-scene .k-dot{fill-opacity:1;animation:none !important}
+.rl-root .still .k-kp{opacity:1;transform:none;animation:none !important}
+@media (max-width:1099px){.rl-root .lg-wrap{grid-template-columns:1fr;min-height:0}.rl-root .lg-art{position:relative;top:auto;left:auto;transform:none;width:100%;margin:-4vh 0 0;
+  -webkit-mask-image:linear-gradient(180deg,transparent 0,#000 8%,#000 82%,transparent 100%);mask-image:linear-gradient(180deg,transparent 0,#000 8%,#000 82%,transparent 100%)}.rl-root .lg-copy{grid-column:1}}
+@media (max-width:759px){.rl-root #lounge{padding:72px 14px}.rl-root #lounge .ac-head{font-size:26px}.rl-root #lounge .ac-sub{display:block;font-size:14.5px}.rl-root #lounge .ac-card{min-height:0;padding:14px 14px 16px}.rl-root #lounge .ac-card .dnum,.rl-root #lounge .ac-card p{display:block}.rl-root #lounge .ac-art{display:block;height:48px;margin:8px 0 10px}.rl-root #lounge .ac-card h3{margin:auto 0 4px;font-size:14px}.rl-root #lounge .ac-card p{font-size:12px}}
+/* lounge, round 3: line-art people, an all-blue slim kiosk, and the menu screen */
+.rl-root #lounge{--k-fill:color-mix(in srgb,var(--surface) 88%,var(--bg));--k-hairf:color-mix(in srgb,var(--ink) 16%,var(--surface))}
+.rl-root .k-shape{fill:var(--k-fill);stroke:var(--k-out);stroke-width:.9}
+.rl-root .k-shape.k-hairc{fill:var(--k-hairf)}
+.rl-root .k-shape.k-shoe{fill:color-mix(in srgb,var(--ink) 30%,var(--surface))}
+.rl-root .k-det{fill:none;stroke:var(--k-out);stroke-width:.6;opacity:.75}
+.rl-root .k-person .k-cloth{stroke:var(--k-fill)}
+.rl-root .k-f.k-kb{stroke:color-mix(in srgb,var(--accent) 55%,var(--ink))}
+.rl-root .k-f.k-kb.k-top{fill:color-mix(in srgb,var(--accent) 40%,var(--surface))}
+.rl-root .k-f.k-kb.k-sx{fill:color-mix(in srgb,var(--accent) 78%,var(--surface))}
+.rl-root .k-f.k-kb.k-sy{fill:color-mix(in srgb,var(--accent) 70%,var(--ink))}
+.rl-root .k-f.k-kb.k-cap.k-top{fill:color-mix(in srgb,var(--accent) 55%,#fff)}
+.rl-root .lg-scene .k-kui path{vector-effect:none}
+.rl-root .k-s-bg{fill:#e9eef2}
+.rl-root .k-s-sun{fill:#ffcd0a}
+.rl-root .k-s-cloud{fill:#fff}
+.rl-root .k-s-ink{fill:#fff}
+.rl-root .k-s-ink2{fill:rgba(255,255,255,.6)}
+.rl-root .k-s-road{fill:rgba(255,255,255,.08)}
+.rl-root .k-s-head{fill:#fff}
+.rl-root .k-s-car{fill:var(--accent);stroke:#0b4a6e;stroke-width:.5}
+.rl-root .k-s-carw{fill:none;stroke:#cfefff;stroke-width:.8}
+.rl-root .k-s-wheel{fill:#14262c;stroke:#cfd8dc;stroke-width:.6}
+.rl-root .k-s-tab{fill:#5f7480}
+.rl-root .k-s-tile{fill:#fff;stroke:#d7e0e6;stroke-width:.5;transition:fill .25s,stroke .25s}
+.rl-root .k-s-tile.on{fill:color-mix(in srgb,var(--accent) 18%,#fff);stroke:var(--accent);stroke-width:.9}
+.rl-root .k-s-icon{fill:color-mix(in srgb,var(--accent) 85%,#fff);stroke:#0b4a6e;stroke-width:.45;stroke-linejoin:round;stroke-linecap:round}
+.rl-root .k-s-iconp{fill:none;stroke:var(--accent);stroke-width:1.1}
+.rl-root .k-s-plus{fill:color-mix(in srgb,var(--accent) 22%,#fff)}
+.rl-root .k-s-lbl{fill:#6d8592}
+/* lounge, round 4: foliage, the solid kiosk and its big-button screen */
+.rl-root #lounge{--k-leafc:color-mix(in srgb,#7fae8f 52%,var(--surface));--k-leafd:color-mix(in srgb,#5f9373 58%,var(--surface));--k-leafo:color-mix(in srgb,#a2b7a2 55%,var(--surface))}
+.rl-root .lg-scene .k-plant path,.rl-root .lg-scene .k-plant ellipse{vector-effect:none}
+.rl-root .k-plant{opacity:0;transition:opacity 1s ease var(--d)}
+.rl-root #lounge.in .k-plant{opacity:1}
+.rl-root .k-lf{fill:var(--k-leafc);stroke:var(--k-out);stroke-width:.7}
+.rl-root .k-lf.k-lfd{fill:var(--k-leafd)}
+.rl-root .k-lf.k-lfo{fill:var(--k-leafo);stroke-width:.5}
+.rl-root .k-rib{fill:none;stroke:var(--k-out);stroke-width:.45;opacity:.55}
+.rl-root .k-stem{fill:none;stroke:color-mix(in srgb,#7a6a58 55%,var(--ink));stroke-width:1.3}
+.rl-root .k-stem.k-vine{stroke:color-mix(in srgb,#5f9373 60%,var(--ink));stroke-width:.7}
+.rl-root .k-pot{fill:color-mix(in srgb,var(--ink) 5%,var(--surface));stroke:var(--k-out);stroke-width:.8}
+.rl-root .k-pot.k-rim{fill:color-mix(in srgb,var(--surface) 85%,var(--bg))}
+.rl-root .k-pot.k-potT{fill:color-mix(in srgb,#c98a64 34%,var(--surface))}
+.rl-root .k-pot.k-potT.k-rim{fill:color-mix(in srgb,#c98a64 22%,var(--surface))}
+.rl-root .k-soil{fill:color-mix(in srgb,#5b4a3c 42%,var(--surface));stroke:none}
+.rl-root .k-s-dark{fill:#2b3a44}
+.rl-root .k-s-grey{fill:#a3b3be}
+.rl-root .k-s-btn{fill:#fff;stroke:#d5dee5;stroke-width:.7;transition:fill .2s,stroke .2s}
+.rl-root .k-s-btn.on{fill:color-mix(in srgb,var(--accent) 16%,#fff);stroke:var(--accent);stroke-width:1.3}
+.rl-root .k-s-ic{fill:var(--accent)}
+.rl-root .k-s-icw{fill:#fff}
+.rl-root .k-s-icl{fill:none;stroke:#fff;stroke-width:1.6;stroke-linecap:round}
+.rl-root .k-s-ov{fill:#0b2530;opacity:0}
+.rl-root .k-s-card{fill:#fff}
+.rl-root .k-s-halo{fill:color-mix(in srgb,var(--accent) 16%,#fff)}
+.rl-root .k-s-big{font:700 12px/1 var(--font-head),sans-serif;fill:#22313a;text-anchor:middle}
+.rl-root .k-s-small{font:500 5.2px var(--font-body),sans-serif;fill:#6d8592;text-anchor:middle}
+/* lounge, round 5: redrawn people, vessels for the plants */
+.rl-root .k-sh{fill:color-mix(in srgb,var(--ink) 9%,transparent);stroke:none}
+.rl-root .k-phone{fill:color-mix(in srgb,var(--ink) 55%,var(--surface))}
+.rl-root .k-phglow{fill:var(--accent);opacity:.22;filter:blur(4px)}
+.rl-root .k-vase{stroke:var(--k-out);stroke-width:.8}
+.rl-root .k-vstone{fill:color-mix(in srgb,var(--ink) 9%,var(--surface))}
+.rl-root .k-vslate{fill:color-mix(in srgb,var(--ink) 30%,var(--surface))}
+.rl-root .k-vase.k-vrim.k-vstone{fill:color-mix(in srgb,var(--ink) 4%,var(--surface))}
+.rl-root .k-vase.k-vrim.k-vslate{fill:color-mix(in srgb,var(--ink) 20%,var(--surface))}
+.rl-root .k-vshade{fill:url(#kVsh);stroke:none}
+.rl-root .k-vband{fill:none;stroke:var(--accent);stroke-width:1.1;opacity:.85}
+.rl-root .lg-scene .k-plant ellipse,.rl-root .lg-scene .k-person ellipse{vector-effect:none}
+.rl-root .k-nos{stroke:none}
+.rl-root .k-oline{fill:none;stroke:var(--k-out);stroke-width:.9}
+.rl-root .lg-scene .k-person{display:none}
+/* people are off for now; remove this line to bring them back */

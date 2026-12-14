@@ -14,12 +14,13 @@ npm run lint
 
 Installing packages: `npm install <pkg> --legacy-peer-deps` (`react-loader-spinner` declares a React ≤18 peer; the project is on React 19).
 
-## Site versions (v1 / v2) — read this first
+## Site versions (v1 / v2 / v3) — read this first
 
 `src/app/page.tsx` is the site root and renders ONE version: `export { default } from "./v2/page";`.
 Change `./v2/page` to `./v1/page` to switch what `/` serves. Both stay reachable on their own at `/v1` and `/v2`.
 
-- `src/app/v2/` — the current retention-loop site (formerly `/new`): `page.tsx`, `_components/`, `_data/` (all copy), `_engine/` (canvas/Three.js animation,
+- `src/app/v3/` — the updated retention-loop site (design file "The retention loop 121126.html"). Same layout and conventions as v2 (a copy of it, then updated); assets in `public/v3/`. Extras: `_styles/mobile.css` (phone layout, scoped under `.rl-root`; state classes `mhero`, `dt-playing`, `flowview` live on the root element, not `body`), `_hooks/useMobileLayout.ts` (phone helpers: flow view, app/kiosk dashes, product-card centring, draggable partners), `MV` phone-framing constants in `_engine/constants.ts`, "Schedule demo" opens the booking page in a pop-up window (`BookingDialog`). Everything for v3 goes here.
+- `src/app/v2/` — the previous retention-loop site (formerly `/new`): `page.tsx`, `_components/`, `_data/` (all copy), `_engine/` (canvas/Three.js animation,
   `// @ts-nocheck`), `_hooks/`, `_styles/`, `_fonts.ts`. Static assets live in `public/v2/`. Everything for v2 goes here.
 - `src/app/v1/` — the previous main site: `page.tsx`, `_page_component/home/` (sections), `_components/` (header, form, carousel, typography, Animation, loader,
   backtoTop, motionAnimation …), `_hooks/`, `_utils/`. Everything that only v1 uses goes here. (The "Home page flow" below describes v1.)
