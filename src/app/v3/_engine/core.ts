@@ -53,7 +53,7 @@ renderer.localClippingEnabled = true;
    // used by the building <-> living-room redraw
 const DPR = window.devicePixelRatio || 1;
 
-let quality = innerWidth < 760 ? Math.min(2, DPR) : Math.min(3, Math.max(2, DPR * 1.5));
+let quality = innerWidth < 760 ? Math.min(2, DPR) : 2;
 Object.defineProperty(ctx, "quality", { get: () => quality, set: v => { quality = v; }, configurable: true });
 
 renderer.setPixelRatio(quality);

@@ -15,13 +15,13 @@ const icon =
 const sun = `${icon} sun left-3 group-aria-[checked=false]/tt:stroke-(color:--on-accent) group-aria-[checked=false]/tt:[stroke-width:1.5]`;
 const moon = `${icon} moon right-3 group-aria-[checked=true]/tt:stroke-(color:--on-accent) group-aria-[checked=true]/tt:[stroke-width:1.5]`;
 
-export const ThemeToggle = () => {
+export const ThemeToggle = ({ id, className }: { id?: string; className?: string }) => {
   const { ref, isDark, toggle } = useThemeMode<HTMLButtonElement>();
   return (
     <button
       ref={ref}
-      id="themeToggle"
-      className={root}
+      id={id}
+      className={className ? `${root} ${className}` : root}
       type="button"
       role="switch"
       aria-checked={isDark}

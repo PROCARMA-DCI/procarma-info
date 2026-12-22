@@ -29,6 +29,8 @@ export interface FooterCredit {
 export interface SiteContent {
   brandLabel: string;
   navAriaLabel: string;
+  /** Label of the theme switch row inside the phone menu. */
+  themeLabel: string;
   nav: NavItem[];
   demoCta: { label: string; href: string };
   scrollHintLabel: string;

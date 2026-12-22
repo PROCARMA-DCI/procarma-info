@@ -9,13 +9,9 @@ export const dashTour: DashTourContent = {
   stops: [
     { title: "Retention Map", body: "Every customer account, plotted live across your market." },
     { title: "Your market, mapped", body: "See where owners cluster and who to reach next." },
-    { title: "AI retention assistant", body: "Ask about expiring contracts, reserves or upsell opportunities." },
-    { title: "Total accounts", body: "Contracts, services used and guest sign-ups at a glance." },
     { title: "Dealer dashboard", body: "Policies, features and contracts on one screen." },
     { title: "Contracts sold", body: "Every product sold, broken out by type." },
     { title: "Contract distribution", body: "Contracts by type, month by month." },
-    { title: "Service redemption", body: "What has been redeemed and what is still pending." },
-    { title: "Reserves + claims", body: "The total reserve and how it breaks down." },
     { title: "One platform for everything", body: "The Retention Map and the dealer dashboard, working together." },
   ],
 };

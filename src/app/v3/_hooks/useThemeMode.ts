@@ -39,7 +39,13 @@ export function useThemeMode<T extends HTMLElement>() {
     };
     sync();
     mq.addEventListener("change", sync);
-    return () => mq.removeEventListener("change", sync);
+    // a second switch (the phone menu) changes the attribute too: follow it
+    const mo = new MutationObserver(sync);
+    mo.observe(root, { attributes: true, attributeFilter: ["data-theme"] });
+    return () => {
+      mq.removeEventListener("change", sync);
+      mo.disconnect();
+    };
   }, []);
 
   const toggle = useCallback(() => {

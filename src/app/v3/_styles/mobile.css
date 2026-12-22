@@ -21,7 +21,7 @@
   .rl-root .mh-dots i{position:relative;display:block;width:22px;height:3px;border-radius:2px;overflow:hidden;background:color-mix(in srgb,var(--ink) 18%,transparent);transition:width .45s cubic-bezier(.3,1.4,.5,1)}
   .rl-root .mh-dots i.on{width:38px}
   .rl-root .mh-dots b{position:absolute;inset:0;background:var(--accent);transform-origin:0 50%;transform:scaleX(0)}
-  .rl-root #steps.pre ~ .mh-dots,.rl-root.intro .mh-dots{opacity:0}
+  .rl-root #steps.pre ~ .mh-dots,.rl-root #steps:not(:has(> li.mh-now)) ~ .mh-dots,.rl-root.intro .mh-dots{opacity:0}
 }
 .rl-root:not(.mhero) .mh-dots{display:none}
 .rl-root .lc-bar{display:none!important}
@@ -120,3 +120,26 @@
 }
 /* the scroll arrow stays out of the way while the dashboard sequence plays */
 .rl-root.dt-playing #scrollHint{opacity:0 !important;pointer-events:none !important}
+
+/* phone nav: menu left, the Procarma mark centred, demo button right; the theme switch lives in the menu */
+.rl-root .nav-icon{display:none;height:32px;width:auto}
+.rl-root .drop-theme{display:none}
+@media (max-width:759px){
+  .rl-root .topnav-in{grid-template-columns:1fr auto 1fr;gap:12px}
+  .rl-root .topnav-in>.nav-right{display:contents}
+  .rl-root .nav-right>#themeToggle{display:none}
+  .rl-root .nav-menu{grid-column:1;grid-row:1;justify-self:start}
+  .rl-root .nav-logo{grid-column:2;grid-row:1;justify-self:center;padding:0;height:44px}
+  .rl-root .nav-cta{grid-column:3;grid-row:1;justify-self:end;height:40px;padding:0 16px}
+  .rl-root .topnav .nav-cta svg.pxa{display:block}
+  .rl-root .nav-logo .brand-mark{display:none}
+  .rl-root .nav-logo .ic-c{display:block}
+  .rl-root[data-theme="dark"] .nav-logo .ic-c{display:none}
+  .rl-root[data-theme="dark"] .nav-logo .ic-w{display:block}
+  .rl-root .topnav.open .nav-drop{display:flex;flex-direction:column}
+  .rl-root .drop-theme{display:flex;order:2;align-items:center;justify-content:space-between;gap:16px;padding:14px 4px 4px;margin-top:6px;border-top:1px solid var(--hair);font:500 16px/1 var(--font-body);color:var(--ink-2)}
+}
+@media (max-width:759px) and (prefers-color-scheme:dark){
+  .rl-root:not([data-theme="light"]) .nav-logo .ic-c{display:none}
+  .rl-root:not([data-theme="light"]) .nav-logo .ic-w{display:block}
+}

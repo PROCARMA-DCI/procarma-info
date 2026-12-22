@@ -1,0 +1,7 @@
+npm notice run procarmainfo@0.1.0 npx
+npm notice run 'next' start -p 4108
+▲ Next.js 16.4.6
+- Local:         http://localhost:4108
+- Network:       http://192.168.18.31:4108
+✓ Ready in 128ms
+✓ Running next.config.ts took 30ms

@@ -21,7 +21,7 @@ function frame(now) {
   ctx.updateFrames(); typeStage(ctx.scrollQ);
   const st = update(ctx.t); if (ctx.heroVisible) renderer.render(scene, cam); updateSteps(st); updateOverlay(st);
   const y = window.scrollY || 0;
-  { const far = ctx.W < 760 && y > trackEl.offsetTop + trackEl.offsetHeight + ctx.H * 1.2;   // phones: free the 3D buffers while the page is far below them
+  { const far = y > trackEl.offsetTop + trackEl.offsetHeight + ctx.H * 1.2;   // free the 3D buffers while the page is far below them
     if (far && !glSlept) { glSlept = true; renderer.setSize(1, 1, false); r2.setSize(1, 1, false); r3.setSize(1, 1, false); } else if (!far && glSlept) { glSlept = false; resize(); } }
   if (y > ctx.H * .25 && y < trackEl.offsetTop + ctx.H * 3.45) { updatePhone2(ctx.scrollQ, now / 1000); r2.render(scene2, cam2); }
   if ((y > trackEl.offsetTop + ctx.H * 2.9 || ctx.lcQ > .001) && y < trackEl.offsetTop + trackEl.offsetHeight) { updateDrive(now / 1000); r3.render(scene3, cam3); }

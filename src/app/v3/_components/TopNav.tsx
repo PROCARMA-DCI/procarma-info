@@ -4,6 +4,7 @@ import { cn } from "@/lib/utils";
 import { useRef } from "react";
 import type { SiteContent } from "../_data/types";
 import { useSectionNav } from "../_hooks/useSectionNav";
+import { BrandIcon } from "./BrandIcon";
 import { BrandMark } from "./BrandMark";
 import { BookingDialog } from "./BookingDialog";
 import { NavLinks } from "./NavLinks";
@@ -76,10 +77,11 @@ export const TopNav = ({ site }: { site: SiteContent }) => {
           aria-label={site.brandLabel}
         >
           <BrandMark className="max-[480px]:h-[17px]" />
+          <BrandIcon />
         </a>
         <NavLinks items={site.nav} className={styles.links} />
         <div className={styles.right}>
-          <ThemeToggle />
+          <ThemeToggle id="themeToggle" />
           <BookingDialog
             id="navCta"
             className={styles.cta}
@@ -109,6 +111,11 @@ export const TopNav = ({ site }: { site: SiteContent }) => {
       </div>
       <div className={styles.drop} id="navDrop">
         <NavLinks items={site.nav} variant="drop" />
+        {/* phones only (CSS): the theme switch lives in the menu */}
+        <div className="drop-theme">
+          <span>{site.themeLabel}</span>
+          <ThemeToggle />
+        </div>
       </div>
     </nav>
   );

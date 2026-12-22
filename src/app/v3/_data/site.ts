@@ -3,6 +3,7 @@ import type { SiteContent } from "./types";
 export const site: SiteContent = {
   brandLabel: "Procarma home",
   navAriaLabel: "Main",
+  themeLabel: "Appearance",
   nav: [
     { key: "overview", href: "#overview", label: "Overview" },
     { key: "app", href: "#app", label: "Dealer app" },

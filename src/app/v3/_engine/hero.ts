@@ -183,7 +183,7 @@ function mhSite(i) {
   return MH.box2.clone();
 }
 function mhCards(card, st) {
-  if (!MH.dots) { MH.dots = document.createElement('div'); MH.dots.className = 'mh-dots'; MH.dots.setAttribute('aria-hidden', 'true'); MH.dots.innerHTML = '<i><b></b></i><i><b></b></i><i><b></b></i>'; ctx.root.append(MH.dots); }
+  if (!MH.dots) { MH.dots = document.createElement('div'); MH.dots.className = 'mh-dots'; MH.dots.setAttribute('aria-hidden', 'true'); MH.dots.innerHTML = '<i><b></b></i><i><b></b></i><i><b></b></i>'; ctx.root.querySelector('#steps').after(MH.dots); }
   if (!MH.on) { MH.on = true; ctx.root.classList.add('mhero'); }
   if (card !== MH.card && card >= 0) { MH.card = card; stepEls.forEach((li, i) => { li.classList.toggle('mh-now', i === card); li.classList.toggle('mh-prev', i < card); }); }
   const li = stepEls[Math.max(0, MH.card)]; if (li) ctx.root.style.setProperty('--mh-h', li.offsetHeight + 'px');

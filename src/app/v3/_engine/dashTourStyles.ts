@@ -13,18 +13,17 @@
 export const DASH =
   "absolute left-1/2 top-1/2 origin-[0_0] invisible text-[#4c566a] antialiased leading-[1.25] " +
   "[font-family:'Avenir_Next','Avenir','Nunito_Sans',system-ui,sans-serif] " +
-  "[&>div]:absolute [&>div]:transition-[filter,box-shadow] [&>div]:duration-[.6s] [&>div]:ease-[ease] " +
+  "[&>div]:absolute [&>div]:transition-[box-shadow] [&>div]:duration-[.6s] [&>div]:ease-[ease] " +
   // while the camera visits one card the others blur back
-  "[&.touring>div:not(.on):not(.dt-bg)]:[filter:opacity(.42)] " +
-  "[&.lite.touring>div:not(.on):not(.dt-bg)]:[filter:opacity(.35)] " +
-  "max-[759px]:[&.touring>div:not(.on):not(.dt-bg)]:[filter:opacity(.32)] " +
+  "[&.touring>div:not(.on):not(.dt-bg)]:opacity-[.34] " +
+  "[&.lite.touring>div:not(.on):not(.dt-bg)]:opacity-[.34] " +
   "[&.touring>.dt-c.on]:shadow-[0_0_0_2px_rgba(0,184,255,.35),0_28px_70px_-24px_rgba(0,85,120,.4)]";
 
 const S: Record<string, string> = {
   // ───────── surfaces
   "dt-bg":
     "inset-0 rounded-[30px] bg-[linear-gradient(to_right,#e6ecef_303px,#eef2f4_303px)] " +
-    "shadow-[0_80px_160px_-60px_rgba(0,30,45,.55),0_0_0_1px_rgba(0,55,76,.08)]",
+    "shadow-[0_40px_80px_-44px_rgba(0,30,45,.5),0_0_0_1px_rgba(0,55,76,.08)]",
   "dt-bg2": "bg-[linear-gradient(to_right,#e6ecef_303px,#f0f3f5_303px)]!",
   "dt-c":
     "rounded-[25px] bg-white shadow-[0_4px_15px_rgba(0,55,76,.05)] [&>*]:absolute " +
@@ -59,8 +58,7 @@ const S: Record<string, string> = {
     "[&>.dt-dash]:left-0 [&>.dt-dash]:top-0 [&_.dt-bg]:rounded-none! [&_.dt-bg]:shadow-none!",
   "dt-flash":
     "absolute inset-0 pointer-events-none opacity-0 " +
-    "bg-[radial-gradient(ellipse_75%_70%_at_50%_50%,rgba(255,255,255,.5),rgba(0,184,255,.3)_55%,rgba(0,184,255,.7))] " +
-    "shadow-[inset_0_0_160px_40px_rgba(0,184,255,.85)]",
+    "bg-[radial-gradient(ellipse_75%_70%_at_50%_50%,rgba(255,255,255,.45),rgba(0,184,255,.32)_55%,rgba(0,184,255,.85))]",
   "dt-ring":
     "absolute -left-[22px] -top-[22px] w-[1964px] h-[1258px] rounded-[26px] pointer-events-none opacity-0 " +
     "[border:calc(var(--rw,2)*1px)_solid_var(--accent)] " +

@@ -341,16 +341,17 @@ export function initDashTour(root: HTMLElement): () => void {
   // camera poses: a focus point in screen units and a scale (pixels per unit). The camera only pans and zooms; it never tilts
   const wide = () => { const v = view(), s = Math.min(v.w * (narrow() ? MV.dtW : .92) / 1964, v.h * .97 / 1388); return { f: [960, 672 - (narrow() ? v.h * MV.dtUp / s : 0)], s }; };
   const fitTo = (f, box) => () => { const v = view(), n = narrow(); return { f, s: Math.min(v.w * (n ? .94 : .84) / box[0], v.h * (n ? .6 : .86) / box[1]) }; };
-  const PA = { map: fitTo([1010, 480], [640, 560]), chatTop: fitTo([541, 400], [420, 540]), chatBot: fitTo([541, 860], [420, 560]), accTop: fitTo([1688, 318], [440, 400]), accBot: fitTo([1688, 845], [440, 680]) };
+  const chatA = fitTo([541, 635], [440, 900]), chatN = fitTo([541, 470], [420, 640]);
+  const PA = { chatAll: () => (narrow() ? chatN : chatA)(), map: fitTo([1010, 480], [640, 560]), chatTop: fitTo([541, 400], [420, 540]), chatBot: fitTo([541, 860], [420, 560]), accTop: fitTo([1688, 318], [440, 400]), accBot: fitTo([1688, 845], [440, 680]) };
   const PB = { sold: fitTo([745, 797], [760, 400]), dist: fitTo([1113, 848], [1500, 560]), serv: fitTo([1110, 824], [1500, 560]), res: fitTo([1112, 963], [1500, 400]) };
   const same = (P, Q) => Math.abs(P.f[0] - Q.f[0]) < .5 && Math.abs(P.f[1] - Q.f[1]) < .5 && Math.abs(P.s - Q.s) < 1e-4;
   const mix = (P, Q, u) => ({ f: [P.f[0] + (Q.f[0] - P.f[0]) * u, P.f[1] + (Q.f[1] - P.f[1]) * u],
     s: Math.exp(Math.log(P.s) + (Math.log(Q.s) - Math.log(P.s)) * u) * (same(P, Q) ? 1 : 1 - .1 * Math.sin(Math.PI * u)) });   // a quick swoop out and back in on each move
   const track = (T, keys) => { if (T <= keys[0][0]) return keys[0][1](); for (let i = 1; i < keys.length; i++) if (T <= keys[i][0]) return mix(keys[i - 1][1](), keys[i][1](), eio(seg(T, keys[i - 1][0], keys[i][0]))); return keys[keys.length - 1][1](); };
   const numAt = (T, keys) => { if (T <= keys[0][0]) return keys[0][1]; for (let i = 1; i < keys.length; i++) if (T <= keys[i][0]) return keys[i - 1][1] + (keys[i][1] - keys[i - 1][1]) * eio(seg(T, keys[i - 1][0], keys[i][0])); return keys[keys.length - 1][1]; };
-  const KC = [[7.5, wide], [8.2, PA.map], [9.9, PA.map], [10.6, PA.chatTop], [11.3, PA.chatTop], [12.3, PA.chatBot], [12.8, PA.chatBot], [13.5, PA.accTop], [13.9, PA.accTop], [14.6, PA.accBot], [15.0, PA.accBot], [15.8, wide],
-    [19.3, wide], [20.0, PB.sold], [21.9, PB.sold], [22.6, PB.dist], [24.3, PB.dist], [25.0, PB.serv], [25.8, PB.serv], [26.5, PB.res], [27.3, PB.res], [28.4, wide]];
-  const KS = [[21.9, 0], [22.6, 420], [24.3, 420], [25.0, 1000], [25.8, 1000], [26.5, 1333], [27.3, 1333], [28.4, 0]];   // the dealer dashboard scrolls inside the screen
+  const KC = [[7.5, wide], [8.2, PA.map], [9.9, PA.map], [10.7, wide], [15.8, wide],
+    [19.3, wide], [20.0, PB.sold], [21.9, PB.sold], [22.6, PB.dist], [24.3, PB.dist], [25.2, wide]];
+  const KS = [[21.9, 0], [22.6, 420], [24.3, 420], [25.2, 0]];   // the dealer dashboard scrolls inside the screen
   const headEl = root.querySelector('#dtHead'), spot = root.querySelector('#dtSpot');
   let now = 0, T = 0, target = 0, flags = {};
   const flag = (k, on, fOn, fOff) => { if (on && !flags[k]) { flags[k] = 1; fOn && fOn(); } else if (!on && flags[k]) { flags[k] = 0; fOff && fOff(); } };
@@ -414,7 +415,7 @@ export function initDashTour(root: HTMLElement): () => void {
       acc.leg.forEach((l, i) => { lit(l.e, eout(seg(T, 4.8 + i * .12, 5.2 + i * .12)), 8); l.b.textContent = int(l.v * eout(seg(T, 4.8 + i * .12, 5.6 + i * .12))); });
       acc.prod.forEach((r, i) => { lit(r.e, eout(seg(T, 4.9 + i * .07, 5.3 + i * .07)), 8); if (r.n) r.b.textContent = int(r.n * eout(seg(T, 5.0 + i * .07, 5.9))); });
       acc.app.forEach((a, i) => { lit(a.e, eout(seg(T, 5.15 + i * .1, 5.55 + i * .1)), 8); a.b.textContent = int(a.v * eout(seg(T, 5.15 + i * .1, 5.9))); });
-      const fA = T < 7.9 || T > 15.3 ? null : T < 9.95 ? ['map'] : T < 12.75 ? ['chat'] : ['acct', 'prod', 'app2'];
+      const fA = T < 7.9 || T > 9.95 ? null : ['map'];
       map.classList.toggle('touring', !!fA); Object.entries(pn).forEach(([k, p]) => p.el.classList.toggle('on', !!fA && fA.includes(k)));
     }
     // ── page B: the dealer dashboard arrives, builds card by card, then the camera visits its charts
@@ -432,14 +433,15 @@ export function initDashTour(root: HTMLElement): () => void {
       { const uc = eout(seg(T, 19.9, 21.3)); S.num.textContent = int(4256 * uc); S.rows.forEach((r, i) => { const w = eout(seg(T, 20.2 + i * .09, 21.1 + i * .09)); r.va.textContent = pct(r.a * w); r.vb.textContent = int(r.b * w); lit(r.va.parentNode, Math.min(1, w * 3), 8); }); }
       S.el.classList.toggle('dt-hero', T > 19.6 && T < 22.0);
       { const R2 = cards.res, u = eout(seg(T, 26.25, 27.2)); R2.num.textContent = usd(1076310 * u); R2.rows.forEach((r, i) => { const w = eout(seg(T, 26.35 + i * .09, 27.1 + i * .09)); r.va.textContent = int(r.a * w); r.vb.textContent = usd(r.b * w); }); }
-      const fB = T < 19.7 || T > 27.6 ? null : T < 22.0 ? ['sold'] : T < 24.4 ? ['dist'] : T < 25.9 ? ['sdist', 'sred'] : ['res', 'app', 'rep'];
+      const fB = T < 19.7 || T > 24.4 ? null : T < 22.0 ? ['sold'] : ['dist'];
       dash.classList.toggle('touring', !!fB); Object.entries(cards).forEach(([k, cd]) => cd.el.classList.toggle('on', !!fB && fB.includes(k)));
     }
   };
   // the headline scrolling up starts the whole sequence, which then plays through on its own; the page holds here until it ends.
   // Scrolling back up past the headline stops it and rewinds, so it plays again next time
-  const END = 28.6, RATE = .9, secTop = () => sec.getBoundingClientRect().top + scrollY;
-  const MOB = () => innerWidth < 760, STOPS = [7.4, 9.9, 12.8, 13.9, 19.3, 21.9, 24.3, 25.8, 27.3, 28.6];
+  const dtSpd = T => T > 10.7 && T < 15.6 ? 6 : 1;   // the stretch between the map and the dealer dashboard passes quickly
+  const END = 25.4, RATE = 1, secTop = () => sec.getBoundingClientRect().top + scrollY;
+  const MOB = () => innerWidth < 760, STOPS = [7.4, 9.9, 19.3, 21.9, 24.3, 25.4];
   let mi = 0, mw = 0, mOn = false, mFast = false, capI = -1;
   const capEls = [...root.querySelectorAll('#dtCap .dtc')], dotEls = [...root.querySelectorAll('#dtCap .dtc-dots button')];
   const setCap = i => { if (i === capI) return; capI = i; capEls.forEach((e, k) => e.classList.toggle('on', k === i)); dotEls.forEach((e, k) => { e.classList.toggle('on', k === i); e.setAttribute('aria-current', k === i ? 'step' : 'false'); }); };
@@ -465,13 +467,13 @@ export function initDashTour(root: HTMLElement): () => void {
       if (mOn) { const goal = STOPS[mi];
         if (reduced) T = goal;
         if (T === goal) { mFast = false; if (inView && mi < STOPS.length - 1 && (mw += dt) > 2.6) { mi++; mw = 0; } }
-        else { const sp = (mFast ? 5 : RATE) * dt; T = T < goal ? Math.min(goal, T + sp) : Math.max(goal, T - sp * 1.6); } }
+        else { const sp = (mFast ? 5 : RATE * dtSpd(T)) * dt; T = T < goal ? Math.min(goal, T + sp) : Math.max(goal, T - sp * 1.6); } }
       setCap(mi);
       if (vis) render(); raf = requestAnimationFrame(loop); return; }
     if (!run && !done && r.top <= innerHeight * .35 && r.bottom > innerHeight * .5) {
       setRun(true); if (Math.abs(r.top) > 2) scrollTo({ top: secTop(), behavior: reduced ? 'auto' : 'smooth' }); }
     if ((run || done) && r.top > innerHeight * .6) { setRun(false); done = false; }                    // left upward: reset
-    if (run) { T = reduced ? END : Math.min(END, T + dt * RATE); if (T >= END) { setRun(false); done = true; } }
+    if (run) { T = reduced ? END : Math.min(END, T + dt * RATE * dtSpd(T)); if (T >= END) { setRun(false); done = true; } }
     else if (!done && T > 0) T = Math.max(0, T - dt * 6);
     if (vis) render();
     raf = requestAnimationFrame(loop); };

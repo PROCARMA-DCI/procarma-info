@@ -33,10 +33,10 @@ export const DealerAppSection = ({ app }: { app: AppContent }) => (
       </p>
       <canvas id="ac" role="img" aria-label={app.canvasLabel} className={styles.canvas} />
       <div className={styles.copy} id="appCopy">
-        <h2 className={styles.head} id="acHead">
+        <h2 className={`ac-head ${styles.head}`} id="acHead">
           {app.heading}
         </h2>
-        <p className={styles.sub} id="acSub">
+        <p className={`ac-sub ${styles.sub}`} id="acSub">
           {app.sub}
         </p>
         <ul className={styles.grid} id="appCards" aria-label={app.cardsLabel}>
