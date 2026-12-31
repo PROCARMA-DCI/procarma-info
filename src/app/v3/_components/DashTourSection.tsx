@@ -3,11 +3,15 @@ import { DASH } from "../_engine/dashTourStyles";
 
 /** #dtDash / #dtMap are built by the engine (dashboard + Retention Map line art); React renders them empty. */
 export const DashTourSection = ({ dashTour }: { dashTour: DashTourContent }) => (
-  <section id="dashTour" aria-label={dashTour.sectionLabel} className="relative h-[150vh]">
+  <section id="dashTour" aria-label={dashTour.sectionLabel} className="relative h-[118vh]">
     <div
       id="dtStage"
       className="stage dt-stage sticky top-0 h-screen overflow-hidden bg-(--bg) pointer-events-auto"
     >
+      {/* shown if the visitor keeps scrolling while the sequence plays */}
+      <button type="button" className="dt-skip" id="dtSkip">
+        <span>{dashTour.skipLabel}</span>
+      </button>
       {/* phones: caption + progress dots for the stop-by-stop tour (styled in _styles/legacy/dash-tour.css; hidden >=760px) */}
       <div className="dt-cap" id="dtCap">
         <div className="dtc-stack" aria-live="polite">
@@ -43,7 +47,8 @@ export const DashTourSection = ({ dashTour }: { dashTour: DashTourContent }) => 
         className="dt-head absolute inset-0 grid place-items-center z-[3] pointer-events-none px-6 text-center"
       >
         <h2 className="m-0 max-w-[14ch] font-[family-name:var(--font-head)] text-[length:clamp(36px,5.6vw,84px)] font-medium leading-[1.04] tracking-[-.02em] text-(--ink)">
-          {dashTour.heading}
+          <span>{dashTour.heading}</span>
+          <i className="sq-dot" aria-hidden="true" />
         </h2>
       </div>
       <p className="sr sr-only">{dashTour.description}</p>

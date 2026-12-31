@@ -1,3 +1,4 @@
+import type { HqPerson } from "../_data/types";
 /** Types shared by the React layer and the animation engine. */
 
 export interface LifecycleStep {
@@ -16,6 +17,8 @@ export interface EngineContent {
   /** The three stages shown as cards around the infinity loop (hero). */
   steps: LifecycleStep[];
   canvasText: CanvasText;
+  /** Staff shown on the PROCARMA HQ map. */
+  team: HqPerson[];
 }
 
 export interface EngineOptions {

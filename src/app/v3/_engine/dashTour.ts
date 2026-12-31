@@ -365,6 +365,16 @@ export function initDashTour(root: HTMLElement): () => void {
   Object.values(cards).forEach(cd => { if (cd.el !== cards.sold.el) setGo(cd, false); });
   const B_ORDER = ['side', 'top', 'filt', 'pol', 'feat', 'logo', 'chat', 'sold', 'status', 'dist', 'sdist', 'sred', 'res', 'app', 'rep'];
   const usd = v => '$' + fmt(v, 2);
+  // touch devices: pops and bar growth follow the playhead (see .dt-flat in _styles/mobile.css for why)
+  const FLAT = matchMedia('(max-width:759px),(pointer:coarse)'), setFlat = () => sec.classList.toggle('dt-flat', FLAT.matches);
+  setFlat(); on(FLAT, 'change', setFlat);
+  const fl = { feat: [...dash.querySelectorAll('.dt-feat')], stat: [...cards.status.el.querySelectorAll('.dt-leg')], leg: [...cards.dist.el.querySelectorAll('.dt-leg')],
+    bar: [...cards.dist.el.querySelectorAll('.dt-bar')].map(e => ({ e, d: parseFloat(e.style.getPropertyValue('--d')) || 0 })) };
+  const flatMoves = () => {
+    fl.feat.forEach((e, i) => lit(e, eout(seg(T, 17.7 + i * .06, 18.3 + i * .06)), 8));
+    fl.stat.forEach((e, i) => lit(e, eout(seg(T, 18.0 + i * .09, 18.6 + i * .09)), 8));
+    fl.leg.forEach((e, i) => lit(e, eout(seg(T, 22.35 + i * .09, 22.85 + i * .09)), 8));
+    fl.bar.forEach(({ e, d }) => { const u = seg(T, 22.4 + d * .065, 23.0 + d * .065); e.style.transform = u >= 1 ? '' : `scaleY(${(u <= 0 ? 0 : back(u)).toFixed(3)})`; }); };
   const render = () => {
     const v = view(), CP = T < 7.5 ? wide() : track(T, KC);
     world.style.transform = `translate(${(v.cx - CP.f[0] * CP.s).toFixed(2)}px,${(v.cy - CP.f[1] * CP.s).toFixed(2)}px) scale(${CP.s.toFixed(5)})`;
@@ -427,6 +437,7 @@ export function initDashTour(root: HTMLElement): () => void {
       flag('b1', T >= 17.9, () => goSet(g1)(true), () => goSet(g1)(false)); flag('b2', T >= 22.35, () => goSet(g2)(true), () => goSet(g2)(false));
       flag('b3', T >= 24.75, () => goSet(g3)(true), () => goSet(g3)(false)); flag('b4', T >= 26.25, () => goSet(g4)(true), () => goSet(g4)(false));
       { const St = cards.status, u = eout(seg(T, 17.9, 19.0)); St.num.textContent = int(4256 * u); St.rows.forEach((r, i) => { const w = eout(seg(T, 18.0 + i * .09, 18.9 + i * .09)); r.va.textContent = pct(r.a * w); r.vb.textContent = int(r.b * w); }); }
+      if (FLAT.matches) flatMoves();
       // Total Contracts Sold: its ring and counts follow the playhead directly, so they also rewind
       const S = cards.sold; S.el.classList.add('go', 'dt-pure');
       S.el.querySelectorAll('.dt-seg').forEach((e, i) => { const u = eout(seg(T, 20.0 + i * .13, 21.0 + i * .13)); e.style.strokeDasharray = `${(parseFloat(e.style.getPropertyValue('--len')) * u).toFixed(1)}px 2000px`; });
@@ -439,7 +450,7 @@ export function initDashTour(root: HTMLElement): () => void {
   };
   // the headline scrolling up starts the whole sequence, which then plays through on its own; the page holds here until it ends.
   // Scrolling back up past the headline stops it and rewinds, so it plays again next time
-  const dtSpd = T => T > 10.7 && T < 15.6 ? 6 : 1;   // the stretch between the map and the dealer dashboard passes quickly
+  const dtSpd = T => (T < 7.4 ? 2.2 : T < 10.7 ? 1.5 : T < 15.6 ? 14 : T < 19.3 ? 2.2 : 1.6) * (innerWidth < 760 ? 1.25 : 1);   // whole sequence: about 12 seconds
   const END = 25.4, RATE = 1, secTop = () => sec.getBoundingClientRect().top + scrollY;
   const MOB = () => innerWidth < 760, STOPS = [7.4, 9.9, 19.3, 21.9, 24.3, 25.4];
   let mi = 0, mw = 0, mOn = false, mFast = false, capI = -1;
@@ -450,14 +461,20 @@ export function initDashTour(root: HTMLElement): () => void {
   { let sx = null, sy = 0; on(stage, 'touchstart', e => { sx = e.touches[0].clientX; sy = e.touches[0].clientY; }, { passive: true });
     on(stage, 'touchend', e => { if (sx == null || !MOB()) return; const dx = e.changedTouches[0].clientX - sx, dy = e.changedTouches[0].clientY - sy; sx = null;
       if (Math.abs(dx) > 40 && Math.abs(dx) > Math.abs(dy) * 1.3) goStop(mi + (dx < 0 ? 1 : -1)); }, { passive: true }); }
-  let last = 0, run = false, done = false;
-  const setRun = v => { run = v; root.classList.toggle('dt-playing', v); };
+  let last = 0, run = false, done = false, drawn = '';
+  const setRun = v => { run = v; if (v) runAt = performance.now(); else skipEl.classList.remove('on'); root.classList.toggle('dt-playing', v); };
+  // keep scrolling for about a second and a half while it plays (or press the pill) and it lets go, straight to the footer
+  const skipEl = root.querySelector('#dtSkip'), HOLD = 1500; let runAt = 0, try0 = 0, tryN = 0, hideT = 0;
+  const skip = () => { setRun(false); done = true; T = END; const f = root.querySelector('#siteFoot'); scrollTo({ top: f.getBoundingClientRect().top + scrollY - 64, behavior: reduced ? 'auto' : 'smooth' }); };
+  const intent = () => { const n = performance.now(); if (!run || n - runAt < 900) return; if (n - tryN > 900) try0 = n; tryN = n;   // the first moment is ignored: it is the flick that brought them here
+    skipEl.style.setProperty('--p', Math.min(1, (n - try0) / HOLD)); skipEl.classList.add('on'); clearTimeout(hideT); hideT = setTimeout(() => skipEl.classList.remove('on'), 1800); if (n - try0 >= HOLD) skip(); };
+  on(skipEl, 'click', skip);
   const holding = () => run && scrollY >= secTop() - 4;
-  on(window, 'wheel', e => { if (holding() && e.deltaY > 0) e.preventDefault(); }, { passive: false });
+  on(window, 'wheel', e => { if (holding() && e.deltaY > 0) { e.preventDefault(); intent(); } }, { passive: false });
   { let ty = null; on(window, 'touchstart', e => { ty = e.touches[0].clientY; }, { passive: true });
-    on(window, 'touchmove', e => { if (ty != null && holding() && e.touches[0].clientY < ty) e.cancelable && e.preventDefault(); }, { passive: false }); }
-  on(window, 'keydown', e => { if (holding() && ['ArrowDown', 'PageDown', 'End', ' '].includes(e.key) && !e.target.isContentEditable && !/INPUT|TEXTAREA/.test(e.target.tagName)) e.preventDefault(); }, { capture: true });
-  on(window, 'scroll', () => { if (run && scrollY > secTop() + 2) scrollTo({ top: secTop(), behavior: 'instant' }); }, { passive: true });
+    on(window, 'touchmove', e => { if (ty != null && holding() && e.touches[0].clientY < ty) { e.cancelable && e.preventDefault(); intent(); } }, { passive: false }); }
+  on(window, 'keydown', e => { if (holding() && ['ArrowDown', 'PageDown', 'End', ' '].includes(e.key) && !e.target.isContentEditable && !/INPUT|TEXTAREA|BUTTON/.test(e.target.tagName)) { e.preventDefault(); intent(); } }, { capture: true });
+  on(window, 'scroll', () => { if (run && scrollY > secTop() + 2) { scrollTo({ top: secTop(), behavior: 'instant' }); intent(); } }, { passive: true });
   const loop = t => { if (dead) return; const dt = last ? Math.min(.1, (t - last) / 1000) : 0; last = t; now = t;
     const r = sec.getBoundingClientRect(), vis = r.bottom > 0 && r.top < innerHeight;
     if (MOB()) {                                                                                     // phones: no scroll hold; rest at each stop, swipe or tap a dot to move
@@ -466,10 +483,12 @@ export function initDashTour(root: HTMLElement): () => void {
       else if (inView) mOn = true;
       if (mOn) { const goal = STOPS[mi];
         if (reduced) T = goal;
-        if (T === goal) { mFast = false; if (inView && mi < STOPS.length - 1 && (mw += dt) > 2.6) { mi++; mw = 0; } }
+        if (T === goal) { mFast = false; if (inView && mi < STOPS.length - 1 && (mw += dt) > 1.2) { mi++; mw = 0; } }
         else { const sp = (mFast ? 5 : RATE * dtSpd(T)) * dt; T = T < goal ? Math.min(goal, T + sp) : Math.max(goal, T - sp * 1.6); } }
       setCap(mi);
-      if (vis) render(); raf = requestAnimationFrame(loop); return; }
+      const key = T.toFixed(4) + '|' + W() + '|' + H();                                               // at rest nothing moves, so nothing is redrawn
+      if (vis && key !== drawn) { drawn = key; render(); }
+      raf = requestAnimationFrame(loop); return; }
     if (!run && !done && r.top <= innerHeight * .35 && r.bottom > innerHeight * .5) {
       setRun(true); if (Math.abs(r.top) > 2) scrollTo({ top: secTop(), behavior: reduced ? 'auto' : 'smooth' }); }
     if ((run || done) && r.top > innerHeight * .6) { setRun(false); done = false; }                    // left upward: reset
@@ -483,6 +502,7 @@ export function initDashTour(root: HTMLElement): () => void {
     if (dead) return;
     dead = true;
     cancelAnimationFrame(raf);
+    clearTimeout(hideT); skipEl.classList.remove('on'); skipEl.style.cssText = ''; sec.classList.remove('dt-flat');
     root.classList.remove('dt-playing');
     offs.forEach((f) => f());
     // timers started by the cards' play() hooks (typing, button presses, the sidebar pill)

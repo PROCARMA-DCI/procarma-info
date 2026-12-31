@@ -71,7 +71,10 @@ export const LoungeSection = ({ lounge }: { lounge: LoungeContent }) => (
         <svg className={`lg-scene ${SCENE}`} id="lgScene" role="img" aria-label={lounge.sceneLabel} />
       </div>
       <div className={`lg-copy ${styles.copy}`}>
-        <h2 className={styles.head}>{lounge.heading}</h2>
+        <h2 className={styles.head}>
+          <span>{lounge.heading}</span>
+          <i className="sq-dot" aria-hidden="true" />
+        </h2>
         <p className={styles.sub}>{lounge.sub}</p>
         <ul className={styles.grid} id="lgCards" aria-label={lounge.cardsLabel}>
           {lounge.cards.map((card, i) => (

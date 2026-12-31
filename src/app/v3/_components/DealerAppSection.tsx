@@ -29,12 +29,14 @@ export const DealerAppSection = ({ app }: { app: AppContent }) => (
   <section id="after" aria-label={app.sectionLabel} className={styles.section}>
     <div className={styles.stage}>
       <p className={styles.intro} id="appIntro">
-        {app.intro}
+        <span>{app.intro}</span>
+        <i className="sq-dot" aria-hidden="true" />
       </p>
       <canvas id="ac" role="img" aria-label={app.canvasLabel} className={styles.canvas} />
       <div className={styles.copy} id="appCopy">
         <h2 className={`ac-head ${styles.head}`} id="acHead">
-          {app.heading}
+          <span>{app.heading}</span>
+          <i className="sq-dot" aria-hidden="true" />
         </h2>
         <p className={`ac-sub ${styles.sub}`} id="acSub">
           {app.sub}

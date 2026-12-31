@@ -20,11 +20,11 @@ export async function startRetentionEngine({ root, content }: EngineOptions): Pr
   ]);
 
   // modules load together, after the data: keeps three.js out of the initial route bundle
-  const [core, text, loopScene, hero, phone, lifecycle, runtime, intro, benefits, dealerApp, frame, dashTour, footerLoop, ride, lounge] =
+  const [core, text, loopScene, hero, phone, lifecycle, runtime, intro, benefits, dealerApp, frame, dashTour, footerLoop, ride, lounge, hq] =
     await Promise.all([
       import("./core"), import("./text"), import("./loopScene"), import("./hero"), import("./phone"),
       import("./lifecycle"), import("./runtime"), import("./intro"), import("./benefits"), import("./dealerApp"),
-      import("./frame"), import("./dashTour"), import("./footerLoop"), import("./ride"), import("./lounge"),
+      import("./frame"), import("./dashTour"), import("./footerLoop"), import("./ride"), import("./lounge"), import("./hq"),
     ]);
 
   // ---------- shared scope + teardown registry
@@ -83,6 +83,7 @@ export async function startRetentionEngine({ root, content }: EngineOptions): Pr
     [dashTour.initDashTour, footerLoop.initFooterLoop, ride.initRide, lounge.initLounge].forEach((init) => {
       disposers.push(init(root));
     });
+    disposers.push(hq.initHq(root, content.team));
   } catch (err) {
     destroy();
     throw err;

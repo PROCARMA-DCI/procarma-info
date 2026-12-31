@@ -143,3 +143,18 @@
   .rl-root:not([data-theme="light"]) .nav-logo .ic-c{display:none}
   .rl-root:not([data-theme="light"]) .nav-logo .ic-w{display:block}
 }
+
+/* wordmark: the tops of the letters fade out as they reach the header, so it reads as sitting behind it */
+@media (min-width:760px){.rl-root #brand{-webkit-mask-image:linear-gradient(to bottom,transparent calc(var(--navH) + 2px),rgba(0,0,0,.5) calc(var(--navH) + 2.4vw),#000 calc(var(--navH) + 5.6vw));mask-image:linear-gradient(to bottom,transparent calc(var(--navH) + 2px),rgba(0,0,0,.5) calc(var(--navH) + 2.4vw),#000 calc(var(--navH) + 5.6vw))}}
+
+/* dashboard sequence: the header stays readable over the white dashboard, and the "keep scrolling to skip" pill */
+.rl-root.dt-playing .topnav{background:var(--bg) !important}
+.rl-root .dt-skip{position:absolute;left:50%;bottom:26px;z-index:8;transform:translate(-50%,12px);opacity:0;pointer-events:none;transition:opacity .25s,transform .35s cubic-bezier(.3,1.3,.5,1);border:1px solid var(--accent);border-radius:12px;height:44px;padding:0 20px;overflow:hidden;background:var(--surface);color:var(--ink);font:500 15px/1 var(--font-body);cursor:pointer}
+.rl-root .dt-skip::before{content:'';position:absolute;inset:0;background:color-mix(in srgb,var(--accent) 38%,transparent);transform-origin:0 0;transform:scaleX(var(--p,0))}
+.rl-root .dt-skip span{position:relative}
+.rl-root .dt-skip.on{opacity:1;transform:translate(-50%,0);pointer-events:auto}
+
+/* dashboard on touch devices: nothing inside the scaled scene may be a browser-run animation. One animated element in there makes Safari
+   keep the entire 5200 x 2300 scene as separate graphics layers (hundreds of MB), which is what was crashing phones. The timeline draws these moves instead */
+.rl-root .dt-typing i{animation:none !important}
+.rl-root #dashTour.dt-flat .dt-world *,.rl-root #dashTour.dt-flat .dt-world *::before,.rl-root #dashTour.dt-flat .dt-world *::after{animation:none !important;transition:none !important;will-change:auto !important}

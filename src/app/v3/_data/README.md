@@ -1,4 +1,4 @@
-# Where is this text? (v2 site)
+# Where is this text? (v3 site)
 
 All copy lives in this folder. Components only render it. Page order, top to bottom:
 
@@ -14,6 +14,7 @@ All copy lives in this folder. Components only render it. Page order, top to bot
 | Dealership kiosk / lounge                   | `lounge.ts`     | `LoungeSection`                    |
 | "One Platform for Everything" dashboard     | `dashTour.ts`   | `DashTourSection`                  |
 | Video                                       | `film.ts`       | `FilmSection`                      |
+| PROCARMA HQ office map + staff cards       | `hq.ts` (room names and easter eggs are in `_engine/hq.ts`) | `HqSection` |
 | Text drawn INSIDE canvases (phone screens, notifications, intro headline "Evolving Retention") | `canvasText.ts` | engine (`_engine/`) |
 
 ## Finding any text fast

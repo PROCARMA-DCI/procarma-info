@@ -140,8 +140,31 @@ export interface LoungeContent {
 export interface DashTourContent {
   sectionLabel: string;
   heading: string;
+  /** The pill that appears if the visitor keeps scrolling while the sequence plays. */
+  skipLabel: string;
   description: string;
   stops: { title: string; body: string }[];
+}
+
+export interface HqPerson {
+  dept: "Leadership" | "Development" | "Creative" | "Admin" | "BDC / CES" | "Accounting";
+  name: string;
+  role: string;
+  bio: string;
+  email?: string;
+  phone?: string;
+}
+
+export interface HqContent {
+  heading: string;
+  sub: string;
+  mapLabel: string;
+  hint: string;
+  skipLabel: string;
+  exploreLabel: string;
+  eggsLabel: string;
+  carsLabel: string;
+  team: HqPerson[];
 }
 
 export type FilmProvider = "vimeo" | "youtube" | "file";
@@ -171,4 +194,5 @@ export interface RetentionLoopContent {
   lounge: LoungeContent;
   dashTour: DashTourContent;
   film: FilmContent;
+  hq: HqContent;
 }

@@ -16,7 +16,7 @@ export const site: SiteContent = {
   footer: {
     ariaLabel: "Site footer",
     navAriaLabel: "Footer",
-    pitch: "Retention that runs from sale to trade-in.",
+    pitch: "Retention that runs from sale to trade-in",
     demoLabel: "Schedule demo",
     watchLabel: "Watch the overview",
     watchHref: "#video",

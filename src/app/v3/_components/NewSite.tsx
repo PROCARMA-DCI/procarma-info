@@ -8,11 +8,13 @@ import { useMobileLayout } from "../_hooks/useMobileLayout";
 import { useRetentionEngine } from "../_hooks/useRetentionEngine";
 import "../_styles/theme.css";
 import "../_styles/mobile.css";
+import "../_styles/hq.css";
 import { BenefitsSection } from "./BenefitsSection";
 import { DashTourSection } from "./DashTourSection";
 import { DealerAppSection } from "./DealerAppSection";
 import { FilmSection } from "./FilmSection";
 import { HeroLayer } from "./HeroLayer";
+import { HqSection } from "./HqSection";
 import { IntroLoader } from "./IntroLoader";
 import { LoungeSection } from "./LoungeSection";
 import { PartnersSection } from "./PartnersSection";
@@ -74,6 +76,8 @@ export const NewSite = () => {
         <DashTourSection dashTour={content.dashTour} />
         {/* VIDEO          -> _data/film.ts */}
         <FilmSection film={content.film} />
+        {/* OFFICE MAP     -> _data/hq.ts */}
+        <HqSection hq={content.hq} />
         {/* FOOTER         -> _data/site.ts */}
         <SiteFooter site={content.site} />
       </main>

@@ -60,7 +60,10 @@ export const SiteFooter = ({ site }: { site: SiteContent }) => {
   return (
     <footer className={styles.foot} id="siteFoot" aria-label={footer.ariaLabel}>
       <div className={styles.ctaRow}>
-        <h2 className={styles.pitch}>{footer.pitch}</h2>
+        <h2 className={styles.pitch}>
+          <span>{footer.pitch}</span>
+          <i className="sq-dot" aria-hidden="true" />
+        </h2>
         <div className={styles.actions}>
           <BookingDialog
             className={styles.btn}

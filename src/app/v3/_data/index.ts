@@ -5,6 +5,7 @@ import { canvasText } from "./canvasText";
 import { dashTour } from "./dashTour";
 import { film } from "./film";
 import { hero } from "./hero";
+import { hq } from "./hq";
 import { lounge } from "./lounge";
 import { partners } from "./partners";
 import { phone } from "./phone";
@@ -22,10 +23,12 @@ export const retentionLoopContent: RetentionLoopContent = {
   lounge,
   dashTour,
   film,
+  hq,
 };
 
 /** The slice of content the animation engine needs. */
 export const engineContent: EngineContent = {
   steps: hero.steps,
   canvasText,
+  team: hq.team,
 };
